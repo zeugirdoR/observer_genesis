@@ -1,0 +1,394 @@
+{
+  "part1_aesops_fables": {
+    "corpus": {
+      "name": "AesopsFables_ASCII",
+      "train_bytes": 153551,
+      "test_bytes": 35389,
+      "n_train_stories": 250,
+      "n_test_stories": 63,
+      "test_ceiling_fidelity": {
+        "n_samples": 63,
+        "mean_sample_chars": 559.7301587301587,
+        "real_word_rate": 0.9978966346153846,
+        "hellinger_unigram": 0.0,
+        "hellinger_bigram": 0.0,
+        "hellinger_trigram": 0.0,
+        "hellinger_sent_len": 0.0,
+        "surface_structure_rate": 0.997878873771731,
+        "novel_4gram_rate": 0.9673728158342354,
+        "novel_sentence_rate": 0.9969040247678018
+      }
+    },
+    "models": {
+      "Byte_Unigram_M0": {
+        "oos_bpb": 4.4491,
+        "byte_ppl": 21.843,
+        "theory_bits": 551.3,
+        "total_mdl_bits": 679663.0,
+        "fidelity": null,
+        "coherence": {
+          "syntax_acc": 0.5,
+          "syntax_delta_bits": -5.4001247917767615e-15,
+          "entity_coh_pmi_acc": 0.5,
+          "entity_coh_raw_acc": 0.5714285714285714,
+          "entity_pmi_delta_bits": 0.0,
+          "discourse_pmi_acc": 0.5,
+          "discourse_pmi_delta_bits": 0.0,
+          "ood_shuffle_auroc": 0.45055555555555554,
+          "ood_noise_auroc": 0.9580555555555555
+        },
+        "sample_excerpts": []
+      },
+      "gzip_LZ77_L9": {
+        "oos_bpb": 3.0012,
+        "byte_ppl": 8.006,
+        "theory_bits": null,
+        "total_mdl_bits": 468720.0
+      },
+      "Byte_5gram_LM": {
+        "oos_bpb": 2.2323,
+        "byte_ppl": 4.699,
+        "theory_bits": 1075058.2,
+        "total_mdl_bits": 1257549.3,
+        "fidelity": {
+          "n_samples": 80,
+          "mean_sample_chars": 453.5,
+          "real_word_rate": 0.9412359226104534,
+          "hellinger_unigram": 0.4769935136071996,
+          "hellinger_bigram": 0.8779082279056472,
+          "hellinger_trigram": 0.9907535727226212,
+          "hellinger_sent_len": 0.19021474511754588,
+          "surface_structure_rate": 0.7501934523809524,
+          "novel_4gram_rate": 0.992820819623093,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 0.82,
+          "syntax_delta_bits": 9.663124050213272,
+          "entity_coh_pmi_acc": 0.47959183673469385,
+          "entity_coh_raw_acc": 0.5918367346938775,
+          "entity_pmi_delta_bits": -0.09392021890663245,
+          "discourse_pmi_acc": 0.6071428571428571,
+          "discourse_pmi_delta_bits": 1.3894483316731612,
+          "ood_shuffle_auroc": 0.9958333333333333,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "The Frogs\nTWO TRAVELER and nurture. The Lapdog knew me to the Cat, quickly tused share the day he went and against have young Pig well upon his flocks. They agreed to die. A fear.\"",
+          "The Ass in years. Jupiter great after thy excellent at and put off the fare. The Fawn of BY them.\" \"All the bargain the Wild Sow, teeth in my were realized they look it is often fought was pulacing a tall cast of they chase said that the Ass, and the approached only seizing this only and visit forth be and true, dept advised the Fox\nSOME BOYSE-A Mouse requently out in punishmen you also.\""
+        ]
+      },
+      "GPT_nano_3L_186k": {
+        "oos_bpb": 2.2265,
+        "byte_ppl": 4.68,
+        "theory_bits": 747776.0,
+        "total_mdl_bits": 1063208.9,
+        "fidelity": {
+          "n_samples": 80,
+          "mean_sample_chars": 517.9625,
+          "real_word_rate": 0.7691854990583804,
+          "hellinger_unigram": 0.5677662846261239,
+          "hellinger_bigram": 0.9067505383519443,
+          "hellinger_trigram": 0.9942282367058921,
+          "hellinger_sent_len": 0.2144614682042654,
+          "surface_structure_rate": 0.7075520833333334,
+          "novel_4gram_rate": 0.9972141472868217,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 0.76,
+          "syntax_delta_bits": 2.7524505470728546,
+          "entity_coh_pmi_acc": 0.5102040816326531,
+          "entity_coh_raw_acc": 0.5714285714285714,
+          "entity_pmi_delta_bits": 0.10028355710912193,
+          "discourse_pmi_acc": 0.44642857142857145,
+          "discourse_pmi_delta_bits": 1.2636364586837965,
+          "ood_shuffle_auroc": 0.9952777777777778,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "A LETR Fox, the Draveler and the Frogs of in his had a man to safter of the pace was hadown he replied, \"I do and I if you will his sup anignce, for I prepersed what it mittere wearing with and begunnd to a Shephid dailed the own home wen to lasts up the same for samed in with his take persed loning hey the seiful, the Gightermance as the replienced to ning it. The Crowleling to ston. Jupich, at he ruping the fior wi",
+          "THE ERDEREATW oven essing that a Lion and copturned into javer their a Goat saw in dis the of has partinion him the prob, who could dew it him to the make a full of of saft. He was and litted repased, \"I do, will is their the grapde, fell to everher was and I have will about be move to my muchanes, while of I near pillied to ad a confe full. The Owl raying the sprid, \"I am oundeably now faste the of weres stuch him a"
+        ]
+      },
+      "TOI_SoftProse_K24": {
+        "oos_bpb": 2.1894,
+        "byte_ppl": 4.561,
+        "theory_bits": 111905.9,
+        "total_mdl_bits": 401082.8,
+        "fidelity": {
+          "n_samples": 80,
+          "mean_sample_chars": 454.8375,
+          "real_word_rate": 0.8838569291445668,
+          "hellinger_unigram": 0.5157543911329195,
+          "hellinger_bigram": 0.8713875672437631,
+          "hellinger_trigram": 0.9859824818987444,
+          "hellinger_sent_len": 0.2084573180293275,
+          "surface_structure_rate": 0.6649476911976911,
+          "novel_4gram_rate": 0.993954730774638,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 0.89,
+          "syntax_delta_bits": 4.1211916644878235,
+          "entity_coh_pmi_acc": 0.6224489795918368,
+          "entity_coh_raw_acc": 0.5510204081632653,
+          "entity_pmi_delta_bits": 1.223597777708967,
+          "discourse_pmi_acc": 0.8214285714285714,
+          "discourse_pmi_delta_bits": 3.9571447242117395,
+          "ood_shuffle_auroc": 0.8927777777777778,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "had present offer where they would take in his few sacrificules of her to bron his not .\n\nThe Songe was not, she should a young one you have seasonsleave share to attack her and thy his fflow by the rawl the We fect in la a trooppubliclifted the axe.\"",
+          "The SHE of a friends , attentan iller a sackdawk believe one FLES, \"You F a who had dred toises his grief than healways of thennkeeperfortune. The and sat down who Bull\nHoweriately shorns in the pit of ps in company other"
+        ]
+      }
+    },
+    "toi_theory_summary": "=== EVOLVED SOFT-TOI + META-SIMMY PROSE OBSERVER (2-REGIME + MULT CACHE) ===\nBlackboard Vocab: 709 tokens (644 minted merges) | Word-Start HMM States: K=24\nTheory L(T*): 111,905.9 bits | Train Total MDL: 401,082.8 bits\nRegime-1 Base: lex=0.61, skip=0.05, hmm=0.34 | TOI Mult-Cache: beta_sal=0.85, beta_role=16.73, beta_bi=0.47 | Regime-2 char_v1=0.00\n\nTop Emergent Word-Level Soft Latent States (out of K=24, zero English labels!):\n  State Z04: 'to', 'of', 'in', 'with', 'for', 'by', 'on'\n  State Z00: ','\n  State Z01: 'the', 'a', 'his', 'their', 'your', 'my', 'her'\n  State Z03: '\\n', 'The', 'A', '\"', 'He', 'When', 'THE'\n  State Z06: 'he', 'I', 'you', 'they', 'who', 'it', 'she'\n  State Z12: 'that', 'as', 'if', 'when', 'which', 'what', 'for'\n  State Z09: '.', '\"'\n  State Z10: 's', 'c', 'said', 're', 'came', 'f', 'de'\n\nTop Emergent Polysemous / Multi-Role Words (split across soft states):\n  'pre'          (H=3.15 bits) -> Z20:24%, Z17:18%\n  'con'          (H=3.10 bits) -> Z10:20%, Z02:18%, Z20:17%\n  'per'          (H=2.99 bits) -> Z10:24%, Z02:19%\n  'com'          (H=2.98 bits) -> Z10:26%, Z02:17%\n  'pro'          (H=2.85 bits) -> Z21:28%, Z20:22%\n  'one'          (H=2.80 bits) -> Z17:36%, Z21:17%\n  'fell'         (H=2.80 bits) -> Z10:28%, Z19:18%, Z23:18%\n  'for'          (H=2.77 bits) -> Z04:36%, Z12:29%\n  'sha'          (H=2.76 bits) -> Z11:24%, Z02:23%, Z14:18%\n  'des'          (H=2.69 bits) -> Z10:25%, Z19:23%\n\nTop Emergent Persistent Entities (blind within-episode burstiness):\n  che(4.7), Goat(4.6), Horse(4.6), Go(4.6), Eagle(4.3), Hare(4.3), nest(4.2), king(4.2), Wo(4.2), ox(4.2), sheep(4.1), hed(3.9), ves(3.9), sent(3.9)"
+  },
+  "part2_noisy_narrative": {
+    "corpus": {
+      "name": "NoisyNarrative_ASCII_3pct",
+      "train_bytes": 162530,
+      "test_bytes": 40467,
+      "n_train_stories": 260,
+      "n_test_stories": 65,
+      "test_ceiling_fidelity": {
+        "n_samples": 65,
+        "mean_sample_chars": 620.5692307692308,
+        "real_word_rate": 0.9381961423526216,
+        "hellinger_unigram": 0.0,
+        "hellinger_bigram": 0.0,
+        "hellinger_trigram": 0.0,
+        "hellinger_sent_len": 0.0,
+        "surface_structure_rate": 0.9976923076923077,
+        "novel_4gram_rate": 0.3609599553509139,
+        "novel_sentence_rate": 1.0
+      }
+    },
+    "models": {
+      "Byte_Unigram_M0": {
+        "oos_bpb": 4.3191,
+        "byte_ppl": 19.961,
+        "theory_bits": 389.5,
+        "total_mdl_bits": 701934.3,
+        "fidelity": null,
+        "coherence": {
+          "syntax_acc": 0.5,
+          "syntax_delta_bits": 3.4106051316484808e-15,
+          "entity_coh_pmi_acc": 0.5,
+          "entity_coh_raw_acc": 0.609375,
+          "entity_pmi_delta_bits": 0.0,
+          "discourse_pmi_acc": 0.5,
+          "discourse_pmi_delta_bits": 0.0,
+          "ood_shuffle_auroc": 0.5002777777777778,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": []
+      },
+      "gzip_LZ77_L9": {
+        "oos_bpb": 1.0561,
+        "byte_ppl": 2.079,
+        "theory_bits": null,
+        "total_mdl_bits": 192720.0
+      },
+      "Byte_5gram_LM": {
+        "oos_bpb": 0.9228,
+        "byte_ppl": 1.896,
+        "theory_bits": 408524.2,
+        "total_mdl_bits": 503689.9,
+        "fidelity": {
+          "n_samples": 80,
+          "mean_sample_chars": 414.2375,
+          "real_word_rate": 0.9330016583747927,
+          "hellinger_unigram": 0.3014771744299355,
+          "hellinger_bigram": 0.5681414303988452,
+          "hellinger_trigram": 0.8230819107158396,
+          "hellinger_sent_len": 0.5514350627030411,
+          "surface_structure_rate": 0.7770833333333333,
+          "novel_4gram_rate": 0.8625215889464594,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 1.0,
+          "syntax_delta_bits": 47.56921310362682,
+          "entity_coh_pmi_acc": 0.5859375,
+          "entity_coh_raw_acc": 0.984375,
+          "entity_pmi_delta_bits": 1.3356405837936478,
+          "discourse_pmi_acc": 0.6166666666666667,
+          "discourse_pmi_delta_bits": 0.647134690234942,
+          "ood_shuffle_auroc": 1.0,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "One morning iin early and stopped to watch it closely. Looking softly. Vera, waving his back gate toward the bridge, he saw a cleat a light faded, Owen and praised a small lantern, she compass watchmaker who lived beyond tthe saw a crisp winding down the left side the back gate toward the harbor village, placed her friend baker known across the carpenter hurried toward the wind rattled the bridge. A brght red orchard",
+          "As gold everyone how Julian saw to clear sky.\n\nBefore twilight in the hills, and Clara left that bark carved with the fox had rescued the forest. By evening, Owen cquiet meadow while her stubborn goat had rescued the winding down the mill and Elias nad rescued the harbor vllage, placed the edge of the pine forest, Cllage ground. \"Julian bent to light spring, Owen carried appped gently on the branch that blocked the o"
+        ]
+      },
+      "GPT_nano_3L_186k": {
+        "oos_bpb": 0.5115,
+        "byte_ppl": 1.426,
+        "theory_bits": 747776.0,
+        "total_mdl_bits": 816120.4,
+        "fidelity": {
+          "n_samples": 80,
+          "mean_sample_chars": 442.1625,
+          "real_word_rate": 0.8698555676347259,
+          "hellinger_unigram": 0.3804685440890136,
+          "hellinger_bigram": 0.5799448945145969,
+          "hellinger_trigram": 0.7026199660018256,
+          "hellinger_sent_len": 0.30644639545385094,
+          "surface_structure_rate": 0.8209375,
+          "novel_4gram_rate": 0.4729795128246491,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 1.0,
+          "syntax_delta_bits": 23.193088094770214,
+          "entity_coh_pmi_acc": 0.546875,
+          "entity_coh_raw_acc": 1.0,
+          "entity_pmi_delta_bits": 3.78956027321441,
+          "discourse_pmi_acc": 0.5833333333333334,
+          "discourse_pmi_delta_bits": 3.9746377866170066,
+          "ood_shuffle_auroc": 1.0,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "A cool clouds gathered above the ridge, Maya carried a light pack across his back and stepped through the back gate tfirowd aped f wovwlen tatch filled with dried appples. By evening, Vera and Julian reached the canyon, placed the compass safly on the wooden table, and prawy haced the spring float the with gray and old mil whtraven.",
+          "As, kind watherd acrss afely on the odan, pausebeside the harbor village while his glossy roaven trotted ahead. Near the edge of the meadow, Elias saw a cedar bark carved winy symban. Elias thred the grourid over ad said, \"Someone musthave left that saw here before dusk.\" After resting by a cold spring, Tomas handed the rose to Tomas so she could check her pack. That night in the mill, raised a warm light and told ev"
+        ]
+      },
+      "TOI_SoftProse_K24": {
+        "oos_bpb": 0.7906,
+        "byte_ppl": 1.73,
+        "theory_bits": 150245.5,
+        "total_mdl_bits": 263737.5,
+        "fidelity": {
+          "n_samples": 80,
+          "mean_sample_chars": 388.275,
+          "real_word_rate": 0.9768428495669083,
+          "hellinger_unigram": 0.2948008815840164,
+          "hellinger_bigram": 0.5333066275861599,
+          "hellinger_trigram": 0.7128370388357332,
+          "hellinger_sent_len": 0.5912238823804379,
+          "surface_structure_rate": 0.7279117063492063,
+          "novel_4gram_rate": 0.5864869854162821,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 1.0,
+          "syntax_delta_bits": 25.380072494596206,
+          "entity_coh_pmi_acc": 0.890625,
+          "entity_coh_raw_acc": 1.0,
+          "entity_pmi_delta_bits": 4.327441685769861,
+          "discourse_pmi_acc": 0.9666666666666667,
+          "discourse_pmi_delta_bits": 7.965051073053613,
+          "ood_shuffle_auroc": 1.0,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "As cool cloudsey gathered above watch hidden near the bark, she noticed a rare kind of cedar bark that bark the left bend of the vng , where Elias saw a iron saw wrappedlocked in linen, placed the bark safely on the wooden table, and praised the faithful goat.",
+          "\"A bright the path to the grass. \"because as Julian checked the time on the ground. Clara, \"because the path to the forest.\" , keep a careful watch on the watch with her stubborning, Clara and helped his owl.\" Julian , waving his friend and Julian followed the winding road from the valley to Julian so hea could check his pack . Along the way and walked back h her pack. Though the bark felt heavy on his back at first,"
+        ]
+      }
+    },
+    "toi_theory_summary": "=== EVOLVED SOFT-TOI + META-SIMMY PROSE OBSERVER (2-REGIME + MULT CACHE) ===\nBlackboard Vocab: 696 tokens (650 minted merges) | Word-Start HMM States: K=24\nTheory L(T*): 150,245.5 bits | Train Total MDL: 263,737.5 bits\nRegime-1 Base: lex=0.10, skip=0.86, hmm=0.04 | TOI Mult-Cache: beta_sal=2.26, beta_role=8.91, beta_bi=0.00 | Regime-2 char_v1=0.30\n\nTop Emergent Word-Level Soft Latent States (out of K=24, zero English labels!):\n  State Z00: 'the', 'that', 'early', 'this', 't', 'thhe', 'te'\n  State Z01: '.', ',', 'at', 'as', 'how', 'to', 'knowing'\n  State Z05: 'on', 'in', 'toward', 'with', 'placed', 'praised', 'from'\n  State Z16: 'to', 'of', 'across', 'home', 'near', 'red', 'th'\n  State Z03: 'a', 'to', 'heavy', 'wrapped', 's'\n  State Z14: 'Leo', 'Clara', 'Nora', 'Tomas', 'Owen', 'Julian', 'Elias'\n  State Z18: 'his', 'her', 'walked', 'ta', 'here', 'tree', 'lived'\n  State Z19: 'pack', 'dusk', 'sky', 'across', 'will', 'trotted', 'ahead'\n\nTop Emergent Polysemous / Multi-Role Words (split across soft states):\n  'kind'         (H=1.81 bits) -> Z10:37%, Z07:33%, Z12:28%\n  'across'       (H=1.80 bits) -> Z16:40%, Z06:35%, Z19:22%\n  'over'         (H=1.62 bits) -> Z11:55%, Z15:29%\n  'this'         (H=1.52 bits) -> Z00:66%, Z21:27%\n  'left'         (H=1.48 bits) -> Z08:62%, Z20:31%\n  'that'         (H=1.42 bits) -> Z18:62%, Z00:33%\n  'cedar'        (H=1.40 bits) -> Z23:50%, Z07:44%\n  'with'         (H=1.38 bits) -> Z06:53%, Z05:43%\n  'near'         (H=1.37 bits) -> Z16:49%, Z05:47%\n  'goat'         (H=1.33 bits) -> Z19:64%, Z20:32%\n\nTop Emergent Persistent Entities (blind within-episode burstiness):\n  com(3.6), Tom(3.6), hound(2.9), cat(2.8), compass(2.7), satchel(2.7), fox(2.6), owl(2.6), mu(2.6), collie(2.6), raven(2.5), goat(2.4), Vera(2.4), sparrow(2.4)"
+  },
+  "part3_learning_curve_aesop": [
+    {
+      "frac": 0.25,
+      "train_bytes": 35349,
+      "toi_oos": 2.6967,
+      "gpt_oos": 2.663,
+      "ngram5_oos": 2.7436,
+      "toi_mdl": 106876.8,
+      "gpt_mdl": 818510.2,
+      "toi_ent_pmi": 0.602,
+      "gpt_ent_pmi": 0.551
+    },
+    {
+      "frac": 0.5,
+      "train_bytes": 72366,
+      "toi_oos": 2.447,
+      "gpt_oos": 2.4965,
+      "ngram5_oos": 2.4605,
+      "toi_mdl": 205896.2,
+      "gpt_mdl": 910530.3,
+      "toi_ent_pmi": 0.6429,
+      "gpt_ent_pmi": 0.7347
+    },
+    {
+      "frac": 1.0,
+      "train_bytes": 153551,
+      "toi_oos": 2.1894,
+      "gpt_oos": 2.2265,
+      "ngram5_oos": 2.2323,
+      "toi_mdl": 401082.8,
+      "gpt_mdl": 1063208.9,
+      "toi_ent_pmi": 0.6224,
+      "gpt_ent_pmi": 0.5102
+    }
+  ],
+  "part4_random_null": {
+    "n_merges": 0,
+    "hmm_k": 1,
+    "higher_order_contexts": 0,
+    "theory_bits": 486.5,
+    "oos_bpb": 5.0012
+  },
+  "part5_cipher_invariance": {
+    "aesop": {
+      "plain_oos": 2.1894,
+      "cipher_oos": 2.1889,
+      "plain_coherence": {
+        "syntax_acc": 0.89,
+        "syntax_delta_bits": 4.1211916644878235,
+        "entity_coh_pmi_acc": 0.6224489795918368,
+        "entity_coh_raw_acc": 0.5510204081632653,
+        "entity_pmi_delta_bits": 1.223597777708967,
+        "discourse_pmi_acc": 0.8214285714285714,
+        "discourse_pmi_delta_bits": 3.9571447242117395,
+        "ood_shuffle_auroc": 0.8927777777777778,
+        "ood_noise_auroc": 1.0
+      },
+      "cipher_coherence": {
+        "syntax_acc": 0.91,
+        "syntax_delta_bits": 4.070205578441993,
+        "entity_coh_pmi_acc": 0.6224489795918368,
+        "entity_coh_raw_acc": 0.5510204081632653,
+        "entity_pmi_delta_bits": 1.2322707011773013,
+        "discourse_pmi_acc": 0.8214285714285714,
+        "discourse_pmi_delta_bits": 3.9684350037651575,
+        "ood_shuffle_auroc": 0.8925,
+        "ood_noise_auroc": 1.0
+      }
+    },
+    "noisy": {
+      "plain_oos": 0.7906,
+      "cipher_oos": 0.7906,
+      "plain_coherence": {
+        "syntax_acc": 1.0,
+        "syntax_delta_bits": 25.380072494596206,
+        "entity_coh_pmi_acc": 0.890625,
+        "entity_coh_raw_acc": 1.0,
+        "entity_pmi_delta_bits": 4.327441685769861,
+        "discourse_pmi_acc": 0.9666666666666667,
+        "discourse_pmi_delta_bits": 7.965051073053613,
+        "ood_shuffle_auroc": 1.0,
+        "ood_noise_auroc": 1.0
+      },
+      "cipher_coherence": {
+        "syntax_acc": 1.0,
+        "syntax_delta_bits": 25.400948182847245,
+        "entity_coh_pmi_acc": 0.890625,
+        "entity_coh_raw_acc": 1.0,
+        "entity_pmi_delta_bits": 4.312205201877958,
+        "discourse_pmi_acc": 0.9666666666666667,
+        "discourse_pmi_delta_bits": 7.930018835763946,
+        "ood_shuffle_auroc": 1.0,
+        "ood_noise_auroc": 1.0
+      }
+    }
+  }
+}

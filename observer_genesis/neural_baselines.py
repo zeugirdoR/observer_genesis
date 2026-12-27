@@ -300,3 +300,259 @@ def run_gpt_nano_baseline(
         num_parameters=n_params,
         samples=samples,
     )
+
+
+# =============================================================================
+# PHASE 3 PROSE-SCORER WRAPPERS (SUPPORTING EXACT CONDITIONAL SCORING & MINIMAL PAIRS)
+# =============================================================================
+
+class UnigramProseBaseline:
+    """Exact byte-unigram M_0 baseline implementing the Phase 3 ProseModelScorer protocol."""
+
+    def __init__(self, train_bytes: bytes):
+        self.name = "Byte_Unigram_M0"
+        self.V = 128
+        cnt = np.bincount(np.frombuffer(train_bytes, dtype=np.uint8), minlength=self.V).astype(np.float64)
+        active = int(np.sum(cnt > 0))
+        p = (cnt + 0.5) / (float(np.sum(cnt)) + 0.5 * active)
+        p = np.where(cnt > 0, p, 1e-6)
+        p /= np.sum(p)
+        self.p = p
+        self.log2_p = np.log2(p)
+        self.theory_bits = float(0.5 * max(0, active - 1) * math.log2(max(len(train_bytes), 2)))
+        self.train_total_mdl_bits = self.theory_bits + self.score_bytes_bits(train_bytes)
+
+    def score_bytes_bits(self, data: bytes) -> float:
+        if not data:
+            return 0.0
+        arr = np.frombuffer(data, dtype=np.uint8)
+        arr = np.minimum(arr, self.V - 1)
+        return float(-np.sum(self.log2_p[arr]))
+
+    def score_continuation_bits(self, prefix: bytes, continuation: bytes) -> float:
+        return self.score_bytes_bits(continuation)
+
+    def sample_passages(self, n: int, seed: int = 123, max_chars: int = 450) -> List[str]:
+        rng = np.random.default_rng(seed)
+        return [
+            bytes(rng.choice(self.V, size=max_chars, p=self.p).tolist()).decode("ascii", errors="replace")
+            for _ in range(n)
+        ]
+
+
+class ByteNgramProseBaseline:
+    """Un-handicapped interpolated KT/Witten-Bell Byte n-gram LM implementing ProseModelScorer."""
+
+    def __init__(self, train_bytes: bytes, order: int = 5, record_delimiter: str = "\n\n"):
+        self.name = f"Byte_{order}gram_LM"
+        self.order = order
+        self.record_delimiter = record_delimiter
+        tr = list(train_bytes)
+        self.alphabet = sorted(set(tr))
+        self.V = max(len(self.alphabet), 2)
+        self.ctx_counts: List[Dict[Tuple[int, ...], Counter]] = [defaultdict(Counter) for _ in range(order + 1)]
+        self.ctx_totals: List[Dict[Tuple[int, ...], int]] = [defaultdict(int) for _ in range(order + 1)]
+        for i, bt in enumerate(tr):
+            for k in range(order + 1):
+                if i >= k:
+                    ctx = tuple(tr[i - k : i])
+                    self.ctx_counts[k][ctx][bt] += 1
+                    self.ctx_totals[k][ctx] += 1
+
+        n_params = sum(sum(len(c) for c in d.values()) for d in self.ctx_counts)
+        self.num_parameters = n_params
+        self.theory_bits = float(0.5 * n_params * math.log2(max(len(tr), 2)))
+        self.train_total_mdl_bits = self.theory_bits + self.score_bytes_bits(train_bytes)
+
+    def _prob(self, prefix: List[int], bt: int) -> float:
+        p = 1.0 / self.V
+        for k in range(self.order + 1):
+            if len(prefix) < k:
+                break
+            ctx = tuple(prefix[-k:]) if k > 0 else ()
+            tot = self.ctx_totals[k].get(ctx, 0)
+            if tot > 0:
+                c = self.ctx_counts[k][ctx].get(bt, 0)
+                u = len(self.ctx_counts[k][ctx])
+                lam = tot / (tot + 0.5 * u + 1.0)
+                p = lam * (c / tot) + (1.0 - lam) * p
+        return max(p, 1e-9)
+
+    def score_bytes_bits(self, data: bytes) -> float:
+        seq = list(data)
+        bits = 0.0
+        for i, bt in enumerate(seq):
+            pref = seq[max(0, i - self.order) : i]
+            bits += -math.log2(self._prob(pref, bt))
+        return float(bits)
+
+    def score_continuation_bits(self, prefix: bytes, continuation: bytes) -> float:
+        p_seq = list(prefix[-self.order :]) if prefix else []
+        c_seq = list(continuation)
+        full = p_seq + c_seq
+        offset = len(p_seq)
+        bits = 0.0
+        for i in range(offset, len(full)):
+            pref = full[max(0, i - self.order) : i]
+            bits += -math.log2(self._prob(pref, full[i]))
+        return float(bits)
+
+    def sample_passages(self, n: int, seed: int = 123, max_chars: int = 560) -> List[str]:
+        rng = np.random.default_rng(seed)
+        delim_b = self.record_delimiter.encode("ascii")
+        samples: List[str] = []
+        for _ in range(n):
+            buf = list(delim_b)
+            for _step in range(max_chars):
+                pref = buf[max(0, len(buf) - self.order) :]
+                ps = np.array([self._prob(pref, bt) for bt in self.alphabet], dtype=np.float64)
+                ps /= np.sum(ps)
+                nxt = int(self.alphabet[int(rng.choice(len(self.alphabet), p=ps))])
+                buf.append(nxt)
+                if len(buf) > len(delim_b) + 120 and bytes(buf[-len(delim_b) :]) == delim_b:
+                    break
+            samples.append(bytes(buf[len(delim_b) :]).decode("ascii", errors="replace").strip())
+        return samples
+
+
+class GPTNanoProseBaseline:
+    """Un-handicapped GPU Causal Transformer (`GPT-nano`) implementing the Phase 3 ProseModelScorer protocol."""
+
+    def __init__(
+        self,
+        train_bytes: bytes,
+        block_size: int = 384,
+        d_model: int = 64,
+        n_head: int = 4,
+        n_layer: int = 3,
+        train_steps: int = 2500,
+        record_delimiter: str = "\n\n",
+        seed: int = 42,
+    ):
+        torch.manual_seed(seed)
+        np.random.seed(seed)
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        self.block_size = block_size
+        self.record_delimiter = record_delimiter
+
+        # Include all printable ASCII + newline so held-out test bytes never OOV-crash
+        alphabet = sorted(set(train_bytes) | set(range(32, 127)) | {10})
+        self.b2i = {b: i for i, b in enumerate(alphabet)}
+        self.i2b = {i: b for i, b in enumerate(alphabet)}
+        self.V = len(alphabet)
+
+        tr_ids = torch.tensor([self.b2i[b] for b in train_bytes], dtype=torch.long)
+        self.model = _GPTNano(
+            vocab_size=self.V,
+            block_size=block_size,
+            d_model=d_model,
+            n_head=n_head,
+            n_layer=n_layer,
+        ).to(self.device)
+        self.num_parameters = sum(p.numel() for p in self.model.parameters())
+        self.name = f"GPT_nano_{n_layer}L_{self.num_parameters//1000}k"
+
+        opt = torch.optim.AdamW(self.model.parameters(), lr=3e-3, weight_decay=1e-2)
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=train_steps, eta_min=3e-4)
+
+        batch_size = 32
+        max_start = max(1, len(tr_ids) - block_size - 1)
+        self.model.train()
+        for _step in range(train_steps):
+            starts = torch.randint(0, max_start, (batch_size,))
+            x = torch.stack([tr_ids[s : s + block_size] for s in starts]).to(self.device)
+            y = torch.stack([tr_ids[s + 1 : s + block_size + 1] for s in starts]).to(self.device)
+            logits = self.model(x)
+            loss = F.cross_entropy(logits.view(-1, self.V), y.view(-1))
+            opt.zero_grad()
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(self.model.parameters(), 1.0)
+            opt.step()
+            sched.step()
+        self.model.eval()
+
+        # Favorable 4-bit weight quantization for Transformer Two-Part MDL
+        self.theory_bits = float(4.0 * self.num_parameters)
+        self.train_total_mdl_bits = self.theory_bits + self.score_bytes_bits(train_bytes)
+
+    def _encode(self, data: bytes) -> torch.Tensor:
+        return torch.tensor([self.b2i.get(b, 0) for b in data], dtype=torch.long)
+
+    @torch.no_grad()
+    def score_bytes_bits(self, data: bytes) -> float:
+        if not data:
+            return 0.0
+        ids = self._encode(data)
+        n_tok = len(ids)
+        if n_tok == 1:
+            return math.log2(self.V)
+        total_nats = 0.0
+        step = max(32, self.block_size // 4)
+        pos = 0
+        while pos < n_tok - 1:
+            end = min(pos + step, n_tok - 1) if pos > 0 else min(self.block_size, n_tok - 1)
+            start = max(0, end - self.block_size)
+            x = ids[start:end].unsqueeze(0).to(self.device)
+            y = ids[start + 1 : end + 1].unsqueeze(0).to(self.device)
+            logits = self.model(x)
+            offset = pos - start
+            nll = F.cross_entropy(logits[0, offset:], y[0, offset:], reduction="sum")
+            total_nats += float(nll.item())
+            pos = end
+        return float((total_nats / math.log(2.0)) + math.log2(self.V))
+
+    @torch.no_grad()
+    def score_continuation_bits(self, prefix: bytes, continuation: bytes) -> float:
+        if not continuation:
+            return 0.0
+        if not prefix:
+            return self.score_bytes_bits(continuation)
+        p_ids = self._encode(prefix)
+        c_ids = self._encode(continuation)
+        # Keep up to block_size - 1 bytes of prefix so continuation attends directly to prefix!
+        keep_p = p_ids[-(self.block_size - 1) :]
+        full = torch.cat([keep_p, c_ids], dim=0)
+        p_len = len(keep_p)
+        n_tok = len(full)
+        total_nats = 0.0
+        step = max(32, self.block_size // 4)
+        # Score transitions predicting indices [p_len .. n_tok-1] (i.e. input pos from p_len-1 .. n_tok-2)
+        pos = p_len - 1
+        while pos < n_tok - 1:
+            end = min(pos + step, n_tok - 1)
+            start = max(0, end - self.block_size)
+            x = full[start:end].unsqueeze(0).to(self.device)
+            y = full[start + 1 : end + 1].unsqueeze(0).to(self.device)
+            logits = self.model(x)
+            offset = pos - start
+            nll = F.cross_entropy(logits[0, offset:], y[0, offset:], reduction="sum")
+            total_nats += float(nll.item())
+            pos = end
+        return float(total_nats / math.log(2.0))
+
+    @torch.no_grad()
+    def sample_passages(self, n: int, seed: int = 123, max_chars: int = 560) -> List[str]:
+        torch.manual_seed(seed)
+        delim_b = self.record_delimiter.encode("ascii")
+        delim_ids = [self.b2i[b] for b in delim_b if b in self.b2i]
+        ctx = torch.tensor([delim_ids for _ in range(n)], dtype=torch.long, device=self.device)
+        finished = [False] * n
+        out_bufs: List[List[int]] = [[] for _ in range(n)]
+        for _step in range(max_chars):
+            inp = ctx[:, -self.block_size :]
+            logits = self.model(inp)[:, -1, :] / 0.85
+            probs = F.softmax(logits, dim=-1)
+            nxt = torch.multinomial(probs, num_samples=1)
+            ctx = torch.cat([ctx, nxt], dim=1)
+            nxt_list = nxt.squeeze(1).tolist()
+            all_done = True
+            for bi, tid in enumerate(nxt_list):
+                if not finished[bi]:
+                    out_bufs[bi].append(self.i2b[tid])
+                    if len(out_bufs[bi]) > 140 and bytes(out_bufs[bi][-len(delim_b) :]) == delim_b:
+                        finished[bi] = True
+                    else:
+                        all_done = False
+            if all_done:
+                break
+        return [bytes(buf).decode("ascii", errors="replace").strip() for buf in out_bufs]

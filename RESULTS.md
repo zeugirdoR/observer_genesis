@@ -1,6 +1,6 @@
 # `observer_genesis` — Complete Empirical & Symbolic Ledger (`RESULTS.md`)
 
-All results below are generated directly from clean, reproducible runs of `verify_foundations.py`, `experiments/run_ablation.py`, `experiments/run_spacetime_1plus3.py`, `experiments/run_regime_shift.py`, and `experiments/run_language_genesis.py`, with raw JSON outputs preserved in `experiments/*.json`.
+All results below are generated directly from clean, reproducible runs of `verify_foundations.py`, `experiments/run_ablation.py`, `experiments/run_spacetime_1plus3.py`, `experiments/run_regime_shift.py`, `experiments/run_language_genesis.py`, and `experiments/run_prose_genesis.py`, with raw JSON outputs preserved in `experiments/*.json`.
 
 ---
 
@@ -159,3 +159,57 @@ Feeding raw unpacked `0/1` bits (`4,800` train / `3,200` test bits) of `MicroWor
 - **Random Bijective ASCII Cipher-Invariance (proving 0% English/math hardcoding):**
   - **Ciphered `MicroWorld_ASCII`:** `OOS = 0.1693` (plain `0.1693`, exact match!), `Vars = 6` (plain `6`), `0-Halluc = 100.0%`, `QA = 100.0%`, `Novel = 100.0%`.
   - **Ciphered `MathIdentities_ASCII`:** `OOS = 0.3954` (plain `0.3954`, exact match!), `Vars = 2` (plain `2`), `Balanced = 100.0%`, `SymPyTrue = 100.0%`, `Novel = 50.8%`.
+
+---
+
+## 6. Phase 3 — Soft-TOI Open-Domain & Noisy Prose Across 6 Objective Axes (`experiments/run_prose_genesis.py`)
+
+**Architecture (`observer_genesis/prose_observer.py`):** Domain-agnostic, bijective-cipher-invariant 2-regime Soft-TOI engine:
+1. **Stage 1:** Fast span-weighted `Meta-Simmy` Blackboard subword/word tokenizer (`max_merges=1200`, lossless byte fallback on typos/OOV words).
+2. **Stage 2:** Word-start polysemy-aware Soft Hellinger HMM (Spectral SVD + Hellinger seeding + chunked vectorized Baum-Welch EM, sparsity-pruned emissions, competing `K` selected by Two-Part MDL; punctuation hubs update discourse state cleanly).
+3. **Stage 3:** Regime-scoped per-edge local-Fisher MDL-pruned context trees (`0.5 * u_kept * log2(tot) + addr`) — separating post-boundary word starts (Regime 1) from word continuations/endings (Regime 2, refined via exact Kraft-preserving Order-5 byte specialist on single-byte fallback tokens).
+4. **Stage 4:** **Multiplicative Unnormalized TOI Plausibility Episode Cache** (`P_adapt(x) ∝ P_base(x) * (1 + boost_ep(x))`, exact `O(|C_ep|)` normalization, zero stopword penalty) weighted by purely statistical empirical-Bayes within-episode **burstiness** (`P(reappear | seen) / P(seen)`), isolating persistent story entities automatically with zero English hints.
+5. **Stage 5:** Internal 88/12 training holdout calibration of scalar mixing and cache-boost weights (zero test peeking!).
+
+**6-Axis Objective Evaluation Suite (`observer_genesis/prose_metrics.py`):** Exact lossless OOS b/B & Byte PPL (Axis 1); Theory bits, Total Two-Part MDL & learning curve (Axis 2); Free-running Statistical & Hellinger Turing Test (`N=80`, `/usr/share/dict/american-english` Real-Word%, multi-scale `dH1/dH2/dH3/dHlen`, surface structure, 4-gram & sentence novelty — Axis 3); Automated Minimal-Pair Syntax & **PMI-normalized** Entity Continuity and Discourse Continuation (so unigram frequency cancels identically — Axis 4); OOD Shuffle & 15%-Noise AUROC + Null Control (Axis 5); Inspectable soft ontology & Random Bijective ASCII Cipher Invariance (Axis 6).
+
+### Part 1 — Real Human-Written Public-Domain Prose: `AesopsFables_ASCII` (PG #21)
+
+`train = 153,551` bytes (`250` whole fables), `test = 35,389` bytes (`63` held-out whole fables). `GPT-nano` trained on CUDA with full-fable `block_size = 384`, `3` layers, `186,944` params, `2,500` AdamW+cosine steps (`32.0s` GPU vs `8.2s` CPU for TOI):
+
+| Model | OOS b/B | BytePPL | Theory bits | Total MDL | RealW% | `dH1` | `dH2` | `dH3` | `dHlen` | Struct% | Syn% | EntPMI% (`d`) | DiscPMI% (`d`) | OOD_Shuf | OOD_Nois |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `[Test Ceiling]` | — | — | — | — | `99.8%` | `0.000` | `0.000` | `0.000` | `0.000` | `99.8%` | — | — | — | — | — |
+| `Byte_Unigram_M0` | `4.4491` | `21.84` | `551` | `679,663` | — | — | — | — | — | — | `50.0%` | `50.0%` (`+0.00`) | `50.0%` (`+0.00`) | `0.451` | `0.958` |
+| `gzip_LZ77_L9` | `3.0012` | `8.01` | — | `468,720` | — | — | — | — | — | — | — | — | — | — | — |
+| `Byte_5gram_LM` | `2.2323` | `4.70` | `1,075,058` | `1,257,549` | **`94.1%`** | **`0.477`** | `0.878` | `0.991` | **`0.190`** | **`75.0%`** | `82.0%` | `48.0%` (`-0.09`) | `60.7%` (`+1.39`) | **`0.996`** | `1.000` |
+| `GPT_nano_3L_186k` | `2.2265` | `4.68` | `747,776` | `1,063,209` | `76.9%` | `0.568` | `0.907` | `0.994` | `0.214` | `70.8%` | `76.0%` | `51.0%` (`+0.10`) | `44.6%` (`+1.26`) | `0.995` | `1.000` |
+| **`TOI_SoftProse_K24`** | **`2.1894`** | **`4.56`** | **`111,906`** | **`401,083`** | `88.4%` | `0.516` | **`0.871`** | **`0.986`** | `0.208` | `66.5%` | **`89.0%`** | **`62.2%` (`+1.22`)** | **`82.1%` (`+3.96`)** | `0.893` | **`1.000`** |
+
+- **Zero-label emergent Aesop ontology:** `Z04 = [to, of, in, with, for, by, on]`, `Z01 = [the, a, his, their, your, my, her]`, `Z06 = [he, I, you, they, who, it, she]`, `Z12 = [that, as, if, when, which, what, for]`, `Z09 = ['.', '"']`, polysemous `'for'` (`36% Z04` prep / `29% Z12` conj), and blind burstiness entities `Goat, Horse, Eagle, Hare, nest, king, ox, sheep`.
+
+### Part 2 — Controlled Noisy & Polysemous Narrative Bridge: `NoisyNarrative_ASCII_3pct`
+
+`train = 162,530` bytes (`260` whole stories), `test = 40,467` bytes (`65` held-out whole stories), `3.0%` realistic char typo/OCR noise, `9` genuinely polysemous words (`left, saw, light, back, watch, spring, bark, rose, kind`):
+
+| Model | OOS b/B | BytePPL | Theory bits | Total MDL | RealW% | `dH1` | `dH2` | `dH3` | `dHlen` | Struct% | Syn% | EntPMI% (`d`) | DiscPMI% (`d`) | OOD_Shuf | OOD_Nois |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `[Test Ceiling]` | — | — | — | — | `93.8%` | `0.000` | `0.000` | `0.000` | `0.000` | `99.8%` | — | — | — | — | — |
+| `Byte_Unigram_M0` | `4.3191` | `19.96` | `390` | `701,934` | — | — | — | — | — | — | `50.0%` | `50.0%` (`+0.00`) | `50.0%` (`+0.00`) | `0.500` | `1.000` |
+| `gzip_LZ77_L9` | `1.0561` | `2.08` | — | `192,720` | — | — | — | — | — | — | — | — | — | — | — |
+| `Byte_5gram_LM` | `0.9228` | `1.90` | `408,524` | `503,690` | `93.3%` | `0.301` | `0.568` | `0.823` | `0.551` | `77.7%` | `100.0%` | `58.6%` (`+1.34`) | `61.7%` (`+0.65`) | `1.000` | `1.000` |
+| `GPT_nano_3L_186k` | **`0.5115`** | **`1.43`** | `747,776` | `816,120` | `87.0%` | `0.380` | `0.580` | **`0.703`** | **`0.306`** | **`82.1%`** | `100.0%` | `54.7%` (`+3.79`) | `58.3%` (`+3.97`) | `1.000` | `1.000` |
+| **`TOI_SoftProse_K24`** | `0.7906` | `1.73` | **`150,246`** | **`263,738`** | **`97.7%`** | **`0.295`** | **`0.533`** | `0.713` | `0.591` | `72.8%` | **`100.0%`** | **`89.1%` (`+4.33`)** | **`96.7%` (`+7.97`)** | **`1.000`** | **`1.000`** |
+
+- **Honest scientific contrast revealed by the 6-axis suite:** `GPT-nano` memorizes medium-length noisy clause templates across its 384-byte attention window to reach lower raw OOS (`0.5115` vs `0.7906`), but pays **`3.09x` larger Total MDL** (`816k` vs `264k` — worse than `Byte_Unigram`!), degrades lexical spelling (`87.0%` real words vs TOI's **`97.7%` denoised above the `93.8%` noisy ceiling!**), and trails badly on PMI-normalized long-range entity continuity (**`54.7%` vs `89.1%`**) and narrative discourse (**`58.3%` vs `96.7%`**).
+
+### Part 3, Part 4 & Part 5 — Learning Curve, Null Control & Cipher Invariance
+
+- **Aesop's Fables Low-Data Learning Curve (`25% -> 50% -> 100%` train stories):**
+  - `25%` (`35 KB`): `TOI OOS = 2.6967` vs `GPT 2.6630` vs `5-gram 2.7436` | Total MDL **`106,877`** vs `GPT 818,510` (**7.7x smaller!**) | `EntPMI 60.2%` vs `55.1%`.
+  - `50%` (`72 KB`): `TOI OOS =` **`2.4470`** beats BOTH `GPT 2.4965` and `5-gram 2.4605` | Total MDL **`205,896`** vs `GPT 910,530` (**4.4x smaller!**).
+  - `100%` (`153 KB`): `TOI OOS =` **`2.1894`** beats BOTH `GPT 2.2265` and `5-gram 2.2323` | Total MDL **`401,083`** vs `GPT 1,063,209` (**2.65x smaller!**) | `EntPMI 62.2%` vs `51.0%`.
+- **Null Control (`RandomASCII_Null`, true `5.0000` b/B):** **`0`** Blackboard merges, **`K = 1`**, **`0`** higher-order contexts, `486.5` theory bits, `OOS = 5.0012` b/B.
+- **Random Bijective ASCII Cipher-Invariance:**
+  - `NoisyNarrative_ASCII_3pct`: **Exact match** (`OOS = 0.7906` vs `0.7906`, `Syn = 100.0%`, `EntPMI = 89.1%`, `DiscPMI = 96.7%`).
+  - `AesopsFables_ASCII`: `OOS = 2.1889` vs `2.1894` (`0.02%` tie-break variance on equal-count merges), `EntPMI = 62.2%` vs `62.2%`, `DiscPMI = 82.1%` vs `82.1%`, `Syn = 91.0%` vs `89.0%`.

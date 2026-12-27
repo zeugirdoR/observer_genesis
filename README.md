@@ -1,7 +1,7 @@
 # `observer_genesis` — Emergence of an Epistemic Observer & $(1+3)$ Spacetime from the Theory of Ignorance (`TOI`)
 
 **Authors:** Carlos C. Rodríguez (`crod569@gmail.com`, [omega0.xyz](https://omega0.xyz)) & Antigravity  
-**Status:** Active Research Repository · Phase 1 (`1+3` Bit-Observers) & Phase 2 (Raw-ASCII Generative Language/World Models vs. `GPT-nano`) Verified
+**Status:** Active Research Repository · Phase 1 (`1+3` Bit-Observers), Phase 2 (Constrained ASCII World/Math Theories), & Phase 3 (Soft-TOI Open-Domain Noisy Prose vs. `GPT-nano`) Verified
 
 ---
 
@@ -67,14 +67,34 @@ Using the **exact same domain-agnostic 4-stage TOI + `Meta-Simmy` + multi-lineag
 
 ---
 
+## Phase 3 Empirical Highlights — Soft-TOI Open-Domain & Noisy Prose (6-Axis Suite)
+
+Upgrading Phase 2's rigid exact templates to a **2-regime Soft-TOI Competing-Observer Engine** (`observer_genesis/prose_observer.py` — fast span-weighted `Meta-Simmy` Blackboard subword/word tokenizer, polysemy-aware word-start Soft Hellinger HMM, local-Fisher per-edge MDL-pruned context trees, and a **multiplicative TOI plausibility episode cache** weighted by blind within-episode burstiness) and evaluating across a **6-axis objective metric suite** (`observer_genesis/prose_metrics.py`) against un-handicapped `Byte_5gram_LM`, `gzip -9`, and a 3-layer full-context GPU `GPT_nano_3L_186k` (`block_size=384`, `2,500` steps):
+
+| Corpus | Model | OOS (b/B) | Theory Bits | Total MDL | Real-Word% | `dH2` $\downarrow$ | Syntax% | Entity PMI% | Discourse PMI% | Cipher-Inv? |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
+| **`AesopsFables_ASCII`** *(real PG #21 prose)* | `gzip -9` | `3.0012` | — | `468,720` | — | — | — | — | — | — |
+| | `Byte_5gram_LM` | `2.2323` | `1,075,058` | `1,257,549` | `94.1%` | `0.878` | `82.0%` | `48.0%` | `60.7%` | — |
+| | `GPT_nano_3L_186k` (`block=384`) | `2.2265` | `747,776` | `1,063,209` | `76.9%` | `0.907` | `76.0%` | `51.0%` | `44.6%` | — |
+| | **`TOI_SoftProse_K24`** (`8.2s` CPU) | **`2.1894`** | **`111,906`** | **`401,083`** | **`88.4%`** | **`0.871`** | **`89.0%`** | **`62.2%`** | **`82.1%`** | **Yes (`2.1889`)** |
+| **`NoisyNarrative_3pct`** *(3% typos, polysemy)* | `Byte_5gram_LM` | `0.9228` | `408,524` | `503,690` | `93.3%` | `0.568` | `100.0%` | `58.6%` | `61.7%` | — |
+| | `GPT_nano_3L_186k` (`block=384`) | **`0.5115`** | `747,776` | `816,120` | `87.0%` | `0.580` | `100.0%` | `54.7%` | `58.3%` | — |
+| | **`TOI_SoftProse_K24`** (`28s` CPU) | `0.7906` | **`150,246`** | **`263,738`** | **`97.7%`** | **`0.533`** | **`100.0%`** | **`89.1%`** | **`96.7%`** | **Exact (`0.7906`)** |
+| **`RandomASCII_Null`** | **`TOI_SoftProse_K1`** | **`5.0012`** | **`486.5`** | — | — | — | — | **0 merges, `K=1`, 0 higher ctx** | — | — |
+
+- **Zero-Label Emergent Ontology:** Blindly discovers English grammatical roles (`Z04: to, of, in, with, for, by, on`, `Z01: the, a, his, their, my, her`, `Z06: he, I, you, they, who, it, she`), genuine polysemy (`'for'` split `36%` prep / `29%` conj; `'kind'` and `'left'` split across multi-role states), and persistent world entities via blind within-episode burstiness (`Goat, Horse, Eagle, Hare, nest, king, ox, sheep` on Aesop; `hound, cat, compass, satchel, fox, owl, collie, raven, Vera` on NoisyNarrative).
+
+---
+
 ## Repository Layout
 
 - [FOUNDATIONS.md](FOUNDATIONS.md) — Formal 4-postulate axiom system, No-Go theorems, and $(1+3)$ bridge.
-- [RESULTS.md](RESULTS.md) — Complete Phase 1 & Phase 2 verification and empirical ledger across all experiments.
+- [RESULTS.md](RESULTS.md) — Complete Phase 1, Phase 2, & Phase 3 verification and empirical ledger across all experiments.
 - [AUDIT_LEDGER.md](AUDIT_LEDGER.md) — Hostile Referee #2 Anti-Kool-Aid audit, fixed bugs, and open frontiers.
-- `observer_genesis/` — Phase 1 bit-observer core (`toi_geometry.py`, `observer.py`, `fast_kernel.c`, `meta_simmy.py`, `bitstreams.py`, `spacetime_emergence.py`) + Phase 2 raw-ASCII generative theory & benchmark suite (`language_observer.py`, `ascii_corpora.py`, `neural_baselines.py`).
+- `observer_genesis/` — Phase 1 bit-observer core (`toi_geometry.py`, `observer.py`, `fast_kernel.c`, `meta_simmy.py`, `bitstreams.py`, `spacetime_emergence.py`), Phase 2 constrained ASCII theories (`language_observer.py`, `ascii_corpora.py`, `neural_baselines.py`), and Phase 3 open-domain noisy prose & 6-axis metrics (`prose_observer.py`, `prose_corpora.py`, `prose_metrics.py`).
+- `data/` — Public-domain Project Gutenberg eBook #21 (*Three Hundred Aesop's Fables*).
 - `verify_foundations.py` — Exact `SymPy` proofs + quadrature (`< 1e-9`) + C-kernel & unit test suite.
-- `experiments/` — Reproducible scripts (`run_ablation.py`, `run_spacetime_1plus3.py`, `run_regime_shift.py`, `run_language_genesis.py`) and JSON ledgers.
+- `experiments/` — Reproducible scripts (`run_ablation.py`, `run_spacetime_1plus3.py`, `run_regime_shift.py`, `run_language_genesis.py`, `run_prose_genesis.py`) and JSON ledgers.
 
 ---
 
@@ -93,6 +113,9 @@ python3 experiments/run_spacetime_1plus3.py
 # 4. Strict 4-way controlled ablation across all 9 diagnostic worlds (3 seeds, held-out OOS)
 python3 experiments/run_ablation.py
 
-# 5. Phase 2: Raw-ASCII generative theories vs. Byte 5-gram, gzip & GPU GPT-nano + cipher invariance
+# 5. Phase 2: Constrained raw-ASCII world & math theories vs. GPU GPT-nano + cipher invariance
 python3 experiments/run_language_genesis.py
+
+# 6. Phase 3: Soft-TOI open-domain & noisy prose (Aesop's Fables + 3%-noise stories, 6-axis suite)
+python3 experiments/run_prose_genesis.py
 ```
