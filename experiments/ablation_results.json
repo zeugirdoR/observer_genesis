@@ -1,0 +1,480 @@
+{
+  "FairCoin_Null": {
+    "category": "null_control",
+    "true_entropy_rate": 1.0,
+    "true_strides": [],
+    "modes": {
+      "gibbs_isolated": {
+        "mean_oos_bpb": 0.99993,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 2159.43,
+        "mean_d_active": 1.0,
+        "mean_amputation_pct": 0.0,
+        "mean_gen_falsification": 0.18,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "M0_VacuumCoin(d=1)"
+      },
+      "droplet_isolated": {
+        "mean_oos_bpb": 0.99993,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 2159.43,
+        "mean_d_active": 1.0,
+        "mean_amputation_pct": 1.4,
+        "mean_gen_falsification": 0.07,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "M0_VacuumCoin(d=1)"
+      },
+      "droplet_meta_simmy": {
+        "mean_oos_bpb": 0.99993,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 2159.43,
+        "mean_d_active": 1.0,
+        "mean_amputation_pct": 1.7,
+        "mean_gen_falsification": 0.16,
+        "mean_bb_entries": 0.67,
+        "fixed_point_rate": "2/3",
+        "best_discovered_dag": "M0_VacuumCoin(d=1)"
+      },
+      "full_mutual_meta_simmy": {
+        "mean_oos_bpb": 0.99993,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 2159.43,
+        "mean_d_active": 1.0,
+        "mean_amputation_pct": 1.1,
+        "mean_gen_falsification": 0.19,
+        "mean_bb_entries": 0.67,
+        "fixed_point_rate": "1/3",
+        "best_discovered_dag": "M0_VacuumCoin(d=1)"
+      }
+    }
+  },
+  "Rule30_CenterCol_Null": {
+    "category": "null_control",
+    "true_entropy_rate": 1.0,
+    "true_strides": [],
+    "modes": {
+      "gibbs_isolated": {
+        "mean_oos_bpb": 0.99817,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 2158.73,
+        "mean_d_active": 1.0,
+        "mean_amputation_pct": 0.0,
+        "mean_gen_falsification": 0.17,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "0/3",
+        "best_discovered_dag": "M0_VacuumCoin(d=1)"
+      },
+      "droplet_isolated": {
+        "mean_oos_bpb": 0.99817,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 2158.73,
+        "mean_d_active": 1.0,
+        "mean_amputation_pct": 1.7,
+        "mean_gen_falsification": 0.46,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "1/3",
+        "best_discovered_dag": "M0_VacuumCoin(d=1)"
+      },
+      "droplet_meta_simmy": {
+        "mean_oos_bpb": 0.99817,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 2158.73,
+        "mean_d_active": 1.0,
+        "mean_amputation_pct": 1.3,
+        "mean_gen_falsification": 0.09,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "1/3",
+        "best_discovered_dag": "M0_VacuumCoin(d=1)"
+      },
+      "full_mutual_meta_simmy": {
+        "mean_oos_bpb": 0.99817,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 2158.73,
+        "mean_d_active": 1.0,
+        "mean_amputation_pct": 1.3,
+        "mean_gen_falsification": 0.39,
+        "mean_bb_entries": 0.33,
+        "fixed_point_rate": "1/3",
+        "best_discovered_dag": "M0_VacuumCoin(d=1)"
+      }
+    }
+  },
+  "BiasedCoin_0.80": {
+    "category": "elementary",
+    "true_entropy_rate": 0.7219280948873623,
+    "true_strides": [],
+    "modes": {
+      "gibbs_isolated": {
+        "mean_oos_bpb": 0.71266,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1582.42,
+        "mean_d_active": 1.0,
+        "mean_amputation_pct": 0.0,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "M0_VacuumCoin(d=1)"
+      },
+      "droplet_isolated": {
+        "mean_oos_bpb": 0.71266,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1582.42,
+        "mean_d_active": 1.0,
+        "mean_amputation_pct": 1.3,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "M0_VacuumCoin(d=1)"
+      },
+      "droplet_meta_simmy": {
+        "mean_oos_bpb": 0.71266,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1582.42,
+        "mean_d_active": 1.0,
+        "mean_amputation_pct": 1.3,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.67,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "M0_VacuumCoin(d=1)"
+      },
+      "full_mutual_meta_simmy": {
+        "mean_oos_bpb": 0.71266,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1582.42,
+        "mean_d_active": 1.0,
+        "mean_amputation_pct": 1.1,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.33,
+        "fixed_point_rate": "2/3",
+        "best_discovered_dag": "M0_VacuumCoin(d=1)"
+      }
+    }
+  },
+  "Markov1_Alt": {
+    "category": "elementary",
+    "true_entropy_rate": 0.6098403047164005,
+    "true_strides": [
+      1
+    ],
+    "modes": {
+      "gibbs_isolated": {
+        "mean_oos_bpb": 0.60542,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1359.55,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 0.0,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "Observer(taps=[1]; obs=w[0](|S|=2))"
+      },
+      "droplet_isolated": {
+        "mean_oos_bpb": 0.60542,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1359.55,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 41.0,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "Observer(taps=[1]; obs=w[0](|S|=2))"
+      },
+      "droplet_meta_simmy": {
+        "mean_oos_bpb": 0.60542,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1359.55,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 34.2,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.33,
+        "fixed_point_rate": "1/3",
+        "best_discovered_dag": "Observer(taps=[1]; obs=w[0](|S|=2))"
+      },
+      "full_mutual_meta_simmy": {
+        "mean_oos_bpb": 0.60542,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1359.55,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 23.3,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "2/3",
+        "best_discovered_dag": "Observer(taps=[1]; obs=w[0](|S|=2))"
+      }
+    }
+  },
+  "EvenProcess_NonMarkov": {
+    "category": "non_markovian",
+    "true_entropy_rate": 0.6666666666666666,
+    "true_strides": [
+      1
+    ],
+    "modes": {
+      "gibbs_isolated": {
+        "mean_oos_bpb": 0.67657,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1447.78,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 0.0,
+        "mean_gen_falsification": 0.02,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "Observer(taps=[1]; state=1->w[2]; gates=[w2=XOR(w0,w1)]; obs=w[2](|S|=2))"
+      },
+      "droplet_isolated": {
+        "mean_oos_bpb": 0.67657,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1447.78,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 73.2,
+        "mean_gen_falsification": 0.53,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "Observer(taps=[1]; state=1->w[2]; gates=[w2=XOR(w0,w1)]; obs=w[2](|S|=2))"
+      },
+      "droplet_meta_simmy": {
+        "mean_oos_bpb": 0.67657,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1447.78,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 61.4,
+        "mean_gen_falsification": 0.19,
+        "mean_bb_entries": 0.33,
+        "fixed_point_rate": "1/3",
+        "best_discovered_dag": "Observer(taps=[1]; state=1->w[2]; gates=[w2=XOR(w0,w1)]; obs=w[2](|S|=2))"
+      },
+      "full_mutual_meta_simmy": {
+        "mean_oos_bpb": 0.67657,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1449.64,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 57.1,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 1.0,
+        "fixed_point_rate": "0/3",
+        "best_discovered_dag": "Observer(taps=[1]; state=1->w[2]; gates=[w2=XOR(w0,w1)]; obs=w[2](|S|=2))"
+      }
+    }
+  },
+  "CA_Rule90_W11": {
+    "category": "cellular_automaton",
+    "true_entropy_rate": 0.1943918578315762,
+    "true_strides": [
+      10,
+      11,
+      12
+    ],
+    "modes": {
+      "gibbs_isolated": {
+        "mean_oos_bpb": 0.42741,
+        "std_oos_bpb": 0.35263,
+        "mean_base_mdl": 957.97,
+        "mean_d_active": 5.33,
+        "mean_amputation_pct": 0.0,
+        "mean_gen_falsification": 0.55,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "2/3",
+        "best_discovered_dag": "Observer(taps=[2, 12, 10]; obs=w[0, 1, 2](|S|=8))"
+      },
+      "droplet_isolated": {
+        "mean_oos_bpb": 0.30838,
+        "std_oos_bpb": 0.18342,
+        "mean_base_mdl": 704.81,
+        "mean_d_active": 2.67,
+        "mean_amputation_pct": 68.7,
+        "mean_gen_falsification": 0.01,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "Observer(taps=[12, 10]; obs=w[0, 1](|S|=4))"
+      },
+      "droplet_meta_simmy": {
+        "mean_oos_bpb": 0.24658,
+        "std_oos_bpb": 0.09348,
+        "mean_base_mdl": 574.68,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 65.4,
+        "mean_gen_falsification": 0.01,
+        "mean_bb_entries": 0.33,
+        "fixed_point_rate": "1/3",
+        "best_discovered_dag": "Observer(taps=[12, 10]; gates=[w2=XOR(w0,w1)]; obs=w[2](|S|=2))"
+      },
+      "full_mutual_meta_simmy": {
+        "mean_oos_bpb": 0.17895,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 402.27,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 29.5,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 1.0,
+        "fixed_point_rate": "2/3",
+        "best_discovered_dag": "Observer(taps=[10, 12]; gates=[w2=XOR(w0,w1)]; obs=w[2](|S|=2))"
+      }
+    }
+  },
+  "Spatial2D_W7": {
+    "category": "spatial_2d",
+    "true_entropy_rate": 0.4689955935892811,
+    "true_strides": [
+      1,
+      7
+    ],
+    "modes": {
+      "gibbs_isolated": {
+        "mean_oos_bpb": 0.57783,
+        "std_oos_bpb": 0.15928,
+        "mean_base_mdl": 1305.23,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 0.0,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "Observer(taps=[7, 1]; gates=[w2=XOR(w0,w1)]; obs=w[2](|S|=2))"
+      },
+      "droplet_isolated": {
+        "mean_oos_bpb": 0.46521,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1072.63,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 53.6,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "Observer(taps=[1, 7]; gates=[w2=XOR(w0,w1)]; obs=w[2](|S|=2))"
+      },
+      "droplet_meta_simmy": {
+        "mean_oos_bpb": 0.46521,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1072.63,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 36.1,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 1.0,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "Observer(taps=[1, 7]; gates=[w2=XOR(w0,w1)]; obs=w[2](|S|=2))"
+      },
+      "full_mutual_meta_simmy": {
+        "mean_oos_bpb": 0.46521,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 1072.63,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 26.5,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 1.33,
+        "fixed_point_rate": "2/3",
+        "best_discovered_dag": "Observer(taps=[1, 7]; gates=[w2=XOR(w0,w1)]; obs=w[2](|S|=2))"
+      }
+    }
+  },
+  "Spatial3D_AntiMaj_4x4": {
+    "category": "spatial_3d",
+    "true_entropy_rate": 0.40217919020227266,
+    "true_strides": [
+      1,
+      4,
+      16
+    ],
+    "modes": {
+      "gibbs_isolated": {
+        "mean_oos_bpb": 0.4079,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 974.95,
+        "mean_d_active": 8.0,
+        "mean_amputation_pct": 0.0,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "Observer(taps=[16, 1, 4]; obs=w[0, 1, 2](|S|=8))"
+      },
+      "droplet_isolated": {
+        "mean_oos_bpb": 0.40941,
+        "std_oos_bpb": 0.00214,
+        "mean_base_mdl": 983.49,
+        "mean_d_active": 10.67,
+        "mean_amputation_pct": 79.1,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "2/3",
+        "best_discovered_dag": "Observer(taps=[16, 1, 4]; obs=w[0, 1, 2](|S|=8))"
+      },
+      "droplet_meta_simmy": {
+        "mean_oos_bpb": 0.4079,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 974.95,
+        "mean_d_active": 8.0,
+        "mean_amputation_pct": 55.1,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 1.67,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "Observer(taps=[1, 4, 16]; obs=w[0, 1, 2](|S|=8))"
+      },
+      "full_mutual_meta_simmy": {
+        "mean_oos_bpb": 0.4079,
+        "std_oos_bpb": 0.0,
+        "mean_base_mdl": 974.95,
+        "mean_d_active": 8.0,
+        "mean_amputation_pct": 31.4,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 1.67,
+        "fixed_point_rate": "3/3",
+        "best_discovered_dag": "Observer(taps=[1, 4, 16]; obs=w[0, 1, 2](|S|=8))"
+      }
+    }
+  },
+  "Spatial3D_XOR3_4x4": {
+    "category": "spatial_3d",
+    "true_entropy_rate": 0.40217919020227266,
+    "true_strides": [
+      1,
+      4,
+      16
+    ],
+    "modes": {
+      "gibbs_isolated": {
+        "mean_oos_bpb": 0.69034,
+        "std_oos_bpb": 0.22329,
+        "mean_base_mdl": 1574.04,
+        "mean_d_active": 6.67,
+        "mean_amputation_pct": 0.0,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "1/3",
+        "best_discovered_dag": "Observer(taps=[1, 4, 16]; gates=[w3=XOR(w1,w2)]; obs=w[3, 0](|S|=4))"
+      },
+      "droplet_isolated": {
+        "mean_oos_bpb": 0.8019,
+        "std_oos_bpb": 0.28022,
+        "mean_base_mdl": 1762.88,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 4.2,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "2/3",
+        "best_discovered_dag": "Observer(taps=[16, 1, 4]; gates=[w3=NOT(w0),w4=XOR(w1,w3)]; obs=w[2, 4](|S|=4))"
+      },
+      "droplet_meta_simmy": {
+        "mean_oos_bpb": 0.8019,
+        "std_oos_bpb": 0.28022,
+        "mean_base_mdl": 1762.88,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 4.2,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 0.0,
+        "fixed_point_rate": "1/3",
+        "best_discovered_dag": "Observer(taps=[16, 1, 4]; gates=[w3=NOT(w0),w4=XOR(w1,w3)]; obs=w[2, 4](|S|=4))"
+      },
+      "full_mutual_meta_simmy": {
+        "mean_oos_bpb": 0.5447,
+        "std_oos_bpb": 0.19868,
+        "mean_base_mdl": 1261.1,
+        "mean_d_active": 2.0,
+        "mean_amputation_pct": 14.4,
+        "mean_gen_falsification": 0.0,
+        "mean_bb_entries": 1.33,
+        "fixed_point_rate": "2/3",
+        "best_discovered_dag": "Observer(taps=[1, 4, 16]; gates=[w3=XOR(w0,w1),w4=XOR(w3,w2)]; obs=w[4](|S|=2))"
+      }
+    }
+  }
+}
