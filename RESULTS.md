@@ -1,6 +1,6 @@
 # `observer_genesis` — Complete Empirical & Symbolic Ledger (`RESULTS.md`)
 
-All results below are generated directly from clean, reproducible runs of `verify_foundations.py`, `experiments/run_ablation.py`, `experiments/run_spacetime_1plus3.py`, and `experiments/run_regime_shift.py`, with raw JSON outputs preserved in `experiments/*.json`.
+All results below are generated directly from clean, reproducible runs of `verify_foundations.py`, `experiments/run_ablation.py`, `experiments/run_spacetime_1plus3.py`, `experiments/run_regime_shift.py`, and `experiments/run_language_genesis.py`, with raw JSON outputs preserved in `experiments/*.json`.
 
 ---
 
@@ -92,3 +92,70 @@ Starting 6 primordial observers from random Meta-Droplet draws with **no externa
 - **Marginal Entropy Rate** `[gen 0, 5, 10, 17]`: `0.769 -> 0.896 -> 0.991 -> 0.970` bits/bit (stayed near-maximal 1-bit entropy — no constant collapse!).
 - **Mutual Predictability Gain over Vacuum $M_0$**: **`0.0 -> 1.3 -> 196.8 -> 142.7` bits saved per 800-bit exchange!**
 - **Spontaneously Invented Shared Culture:** Blackboard minted shared stencil `[(1, 2)]`; competing observers converged on structured XOR/multi-lag generators (`taps=[1, 2]; w2=XOR(w0,w1)` and `taps=[1, 2, 8]`), spontaneously producing live $(1, 2), (1, 4), (1, 8)$ Lorentzian observer cones purely from mutual observation!
+
+---
+
+## 5. Phase 2 — Evolving Explicit Generative Theories from Raw ASCII vs. `GPT-nano` (`experiments/run_language_genesis.py`)
+
+**Architecture (`observer_genesis/language_observer.py`):** Four-stage domain-agnostic TOI + `Meta-Simmy` + multi-lineage competing-observer engine (zero ASCII character constants, zero English/math hints, strictly selected on **training-only** Two-Part MDL `L(T*) + L(train_bytes | T*)`):
+1. **Stage 1 (`Meta-Simmy` Blackboard Tokenization):** Competing granularity lineages — atomic bytes (`0` merges), hub-protected word islands (statistically detected bilateral separators & wide-spaced terminators via entropy and `p10` gap), collocation phrases, and unconstrained bigram compression.
+2. **Stage 2 (Self-Dual Hellinger Droplet Variable Fusion):** Agnostically fuses tokens with matching Order-1/Order-2 skip-separator Hellinger contexts and cross-window mutual information iff lossless class-bigram Two-Part MDL strictly decreases.
+3. **Stage 3 (Epistemic-Cut Boundary & Schema Extraction):** Detects line/episode delimiters via low cross-window variable overlap (distinguishing record terminators like `\n` from intra-record relational operators like `=`, and excluding paired brackets).
+4. **Stage 4 (Anti-Unification & Dynamic Relational Registers + Horizon-Extinction Semantic Fission):** Extracts within-record polymorphic co-reference laws with pinned constants (`CorefLaw`) and cross-record dynamic key-value registers, transitive carry links, `CoBind` preconditions, and domain scopes — splitting syntactically merged verb classes whenever `EqRead` suffers Horizon Extinction.
+
+### Part 0 — Raw-Bit to Byte-Framing Bridge
+
+Feeding raw unpacked `0/1` bits (`4,800` train / `3,200` test bits) of `MicroWorld_ASCII` directly into Phase 1's bit-observer (`full_mutual_meta_simmy`, `max_lag=16`):
+- **Vacuum OOS:** `0.9882` $\to$ **Evolved OOS:** `0.8230` bits/bit.
+- **Blindly discovered bit-level taps:** **`(6, 7, 8, 10)`** — exact **lag-8 byte framing** discovered automatically from raw bits.
+
+### Part 1 — Corpus 1: `MicroWorld_ASCII` (Grounded Physical Micro-English Stories + QA)
+
+`train = 80,541` bytes (320 stories), `test = 25,112` bytes (100 held-out stories), `120` sampled stories graded by an independent read-only physical simulator oracle (`grade_micro_world_samples`). `GPT-nano` runs un-handicapped on CUDA with full-story context (`block_size = 320`, `3` layers, `d_model = 64`, `4` heads, `174,656` params, `2,000` AdamW+cosine steps, overlapping sliding-window eval, and favorable 4-bit weight quantization for its model bits):
+
+| Model | OOS (bits/B) | Theory Bits | Total MDL (bits) | Gram% | ActOK% | QA% | 0-Halluc% | Novel% |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Byte_Unigram_M0` | `4.3518` | `252.6` | `351,099.8` | — | — | — | — | — |
+| `gzip_LZ77_L9` | `0.5677` | — | `51,688.0` | — | — | — | — | — |
+| `Byte_5gram_LM` | `0.3693` | `13,412.8` | `42,958.7` | `0.0%` | `0.0%` | `12.5%` | `0.0%` | `0.0%` |
+| `GPT_nano_3L_174k` (`block=320`) | `0.2011` | `698,624.0` | `714,303.5` | `88.3%` | `49.2%` | `11.3%` | `1.7%` | `100.0%` |
+| **`TOI_MetaSimmy_Observer`** | **`0.1693`** | **`2,194.4`** | **`15,799.4`** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`100.0%`** |
+
+- **Theory compactness:** **`318.4x` smaller** than `GPT-nano` (`2,194.4` vs. `698,624` bits); **`45.2x` smaller Total Two-Part MDL** than `GPT-nano` and **`3.27x` smaller** than `gzip -9`.
+- **Action-rate diversity audit (120 sampled stories vs. ground truth):** `move=4.92` (gt `4.31`), `place=2.00` (gt `2.00`), `take=0.71` (gt `1.07`), `drop=0.37` (gt `0.62`), `qa=2.00` (gt `2.00`) — genuine multi-step take/carry/move/drop physics with **`240/240` (`100.0%`) QA exactness** and **zero action-avoidance gaming**.
+- **Blindly extracted explicit theory (`15.7s` on CPU):**
+  - Latent variables: `V0 = [garden, kitchen, office, hall]`, `V1 = [Mary, Alice, John, Bob]`, `V2 = [key, book, cup, apple]`, `V3 = [went, walked, moved]`, plus **Horizon-Extinction Semantic Fission** splitting syntactic verbs into `V4 = [grabbed, took]` (Link) vs `V5 = [left, dropped]` (Unlink).
+  - Schemas (`7` templates): `T0: <V1> <V3> to the <V0>.`, `T1: The <V2> is in the <V0>.`, `T2: Where is <V1>? <V0>.`, `T3: Where is the <V2>? <V0>.`, `T4: <V1> <V4> the <V2>.`, `T5: <V1> <V5> the <V2>.`, `T6: <V1> picked up the <V2>.`
+  - Dynamic registers (saved `3,335` bits, `0` violations): `M0: V1 -> V0`, `M1: V2 -> V0`, transitive carry link `L0: V2 attached_to V1 (propagates M0 -> M1)`, multi-template `Link` on `{T4, T6}`, `Unlink` on `T5`, `EqRead` on `{T2, T3}`, `CoBind` preconditions (`free` on `{T4, T6}`, `linked_to_anchor` on `T5`), and domain scopes.
+
+### Part 2 — Corpus 2: `MathIdentities_ASCII` (Polymorphic Ring/Algebraic Identities)
+
+`train = 35,432` bytes (1,200 unique identities), `test = 10,812` bytes (350 held-out identities), `120` sampled equations graded by an independent read-only `SymPy` oracle (`expand(LHS - RHS) == 0`). `GPT-nano` runs on CUDA with `block_size = 96`, `3` layers, `158,272` params, `2,000` steps:
+
+| Model | OOS (bits/B) | Theory Bits | Total MDL (bits) | Balanced% | `SymPy` True% | Novel% |
+|---|---:|---:|---:|---:|---:|---:|
+| `Byte_Unigram_M0` | `3.3459` | `113.3` | `119,726.6` | — | — | — |
+| `gzip_LZ77_L9` | `1.8298` | — | `72,928.0` | — | — | — |
+| `Byte_5gram_LM` | `1.3012` | `62,914.4` | `104,693.3` | `12.5%` | `0.0%` | `0.0%` |
+| `GPT_nano_3L_158k` (`block=96`) | `0.4323` | `633,088.0` | `648,857.8` | `98.3%` | `83.3%` | `79.0%` |
+| **`TOI_MetaSimmy_Observer`** | **`0.3954`** | **`1,349.3`** | **`15,576.6`** | **`100.0%`** | **`100.0%`** | **`63.3%`** |
+
+- **Theory compactness:** **`469.2x` smaller** than `GPT-nano` (`1,349.3` vs. `633,088` bits); **`41.7x` smaller Total Two-Part MDL** than `GPT-nano` and **`4.68x` smaller** than `gzip -9`.
+- **Blindly extracted polymorphic laws (atomic-byte lineage won automatically by training MDL, `5.0s` on CPU):**
+  - `V0 = [a, b, c, d, u, v, x, y]`, `V1 = [+, -]`
+  - All 8 exact ring laws extracted verbatim with pinned operator constants:
+    - `Law(T0): (($0+$1)*($2+$3))=((($0*$2)+($0*$3))+(($1*$2)+($1*$3)))`
+    - `Law(T1): ((($0+$1)+$2)*$3)=((($0*$3)+($1*$3))+($2*$3))`
+    - `Law(T2): (($0*$1)*$2)=($0*($1*$2))`
+    - `Law(T3): ($0*($1+$2))=(($0*$1)+($0*$2))`
+    - `Law(T4): (($0+$1)+$2)=($0+($1+$2))`
+    - `Law(T5): (($0+$1)*$2)=(($0*$2)+($1*$2))`
+    - `Law(T6): (($0+$1)*($0+$1))=((($0*$0)+(2*($0*$1)))+($1*$1))`
+    - `Law(T7): (($0+$1)*($0-$1))=(($0*$0)-($1*$1))`
+
+### Part 3 & Part 4 — Null Control & Random Bijective ASCII Cipher-Invariance Proof
+
+- **`RandomASCII_Null` (32-char uniform ASCII, true `5.0000` bits/byte):** **`0`** Blackboard merges, `Structured = False`, `OOS = 5.0284` bits/byte — zero hallucinated grammar.
+- **Random Bijective ASCII Cipher-Invariance (proving 0% English/math hardcoding):**
+  - **Ciphered `MicroWorld_ASCII`:** `OOS = 0.1693` (plain `0.1693`, exact match!), `Vars = 6` (plain `6`), `0-Halluc = 100.0%`, `QA = 100.0%`, `Novel = 100.0%`.
+  - **Ciphered `MathIdentities_ASCII`:** `OOS = 0.3954` (plain `0.3954`, exact match!), `Vars = 2` (plain `2`), `Balanced = 100.0%`, `SymPyTrue = 100.0%`, `Novel = 50.8%`.

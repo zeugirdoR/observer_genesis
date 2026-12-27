@@ -1,0 +1,179 @@
+{
+  "part0_raw_bit_byte_framing": {
+    "vacuum_oos_bpb": 0.9882,
+    "evolved_oos_bpb": 0.823,
+    "discovered_taps": [
+      6,
+      7,
+      8,
+      10
+    ],
+    "discovered_byte_stride_8": true,
+    "dag": "Observer(taps=[6, 7, 8, 10]; obs=w[0, 1, 2, 3](|S|=16))"
+  },
+  "part1_micro_world": {
+    "train_bytes": 80541,
+    "test_bytes": 25112,
+    "unigram": {
+      "oos_bpb": 4.3518,
+      "total_mdl": 351099.8
+    },
+    "gzip": {
+      "oos_bpb": 0.5677,
+      "total_mdl": 51688.0
+    },
+    "ngram5": {
+      "oos_bpb": 0.3693,
+      "theory_bits": 13412.8,
+      "total_mdl": 42958.7,
+      "oracle": {
+        "n_samples": 120,
+        "grammatical_rate": 0.0,
+        "physically_consistent_rate": 0.0,
+        "action_consistent_rate": 0.0,
+        "qa_correct_rate": 0.125,
+        "novelty_rate": 0.0,
+        "n_qa_checked": 8
+      }
+    },
+    "gpt_nano": {
+      "name": "GPT_nano_3L_174k",
+      "num_params": 174656,
+      "oos_bpb": 0.2011,
+      "theory_bits_4bit": 698624.0,
+      "total_mdl": 714303.5,
+      "oracle": {
+        "n_samples": 120,
+        "grammatical_rate": 0.8833333333333333,
+        "physically_consistent_rate": 0.016666666666666666,
+        "action_consistent_rate": 0.49166666666666664,
+        "qa_correct_rate": 0.11320754716981132,
+        "novelty_rate": 1.0,
+        "n_qa_checked": 212
+      }
+    },
+    "toi_observer": {
+      "oos_bpb": 0.1693,
+      "theory_bits": 2194.4,
+      "total_mdl": 15799.4,
+      "n_vocab_merges": 73,
+      "n_variable_classes": 6,
+      "n_templates": 7,
+      "has_relational_registers": true,
+      "oracle": {
+        "n_samples": 120,
+        "grammatical_rate": 1.0,
+        "physically_consistent_rate": 1.0,
+        "action_consistent_rate": 1.0,
+        "qa_correct_rate": 1.0,
+        "novelty_rate": 1.0,
+        "n_qa_checked": 240
+      },
+      "sample_stories": [
+        "Bob walked to the kitchen.\nBob walked to the hall.\nThe apple is in the office.\nThe key is in the hall.\nAlice walked to the office.\nAlice walked to the garden.\nBob moved to the office.\nBob moved to the garden.\nWhere is Alice? garden.\nWhere is the apple? office.\n\n",
+        "Bob moved to the kitchen.\nMary walked to the garden.\nThe key is in the garden.\nThe key is in the office.\nBob walked to the hall.\nJohn moved to the garden.\nMary moved to the garden.\nMary moved to the hall.\nWhere is Mary? hall.\nWhere is the key? office.\n\n",
+        "Alice moved to the kitchen.\nBob moved to the garden.\nThe book is in the kitchen.\nThe key is in the hall.\nMary moved to the garden.\nJohn walked to the garden.\nAlice walked to the garden.\nBob walked to the office.\nWhere is Bob? office.\nWhere is the key? hall.\n\n"
+      ],
+      "theory_summary": "=== EVOLVED TOI + META-SIMMY GENERATIVE THEORY ===\nVocabulary: 105 tokens (73 minted blackboard merges)\nTheory description length L(T*): 2194.4 bits | Train total MDL: 15799.4 bits\nHeld-out OOS: 0.1693 bits/byte\n\nDiscovered Latent Variable Classes (Hellinger Droplet Fusion):\n  V0 (4 members) = ['garden', 'kitchen', 'office', 'hall']\n  V1 (4 members) = ['Mary', 'Alice', 'John', 'Bob']\n  V2 (4 members) = ['key', 'book', 'cup', 'apple']\n  V3 (3 members) = ['went', 'walked', 'moved']\n  V4 (2 members) = ['grabbed', 'took']\n  V5 (2 members) = ['left', 'dropped']\n\nDiscovered Syntactic Schemas (7 templates):\n  T0: <V1> <V3> to the <V0>.\n  T1: The <V2> is in the <V0>.\n  T2: Where is <V1>? <V0>.\n  T3: Where is the <V2>? <V0>.\n  T4: <V1> <V4> the <V2>.\n  T5: <V1> <V5> the <V2>.\n  T6: <V1> picked up the <V2>.\n\nDiscovered Dynamic Relational Registers (saved 3335 bits, 0 violations):\n  Register M0: V1 -> V0\n  Register M1: V2 -> V0\n  Transitive Link L0: V2 attached_to V1 (propagates M0 -> M1)\n  Write:  on T0 -> M0[slot0] := slot2\n  Write:  on T1 -> M1[slot0] := slot1\n  Link:   on T4 -> L0[slot2] := slot0\n  Link:   on T6 -> L0[slot1] := slot0\n  Unlink: on T5 -> L0[slot2] := None; M1[slot2] := M0[slot0]\n  EqRead: on T2 -> slot1 == M0[slot0]\n  EqRead: on T3 -> slot1 == M1[slot0]\n  CoBind: on T4 -> slot2 obeys (free) against slot0 via (M1, M0, L0)\n  CoBind: on T6 -> slot1 obeys (free) against slot0 via (M1, M0, L0)\n  CoBind: on T5 -> slot2 obeys (linked_to_anchor) against slot0 via (M1, M0, L0)\n  Scope:  on T2 -> slot0 in dom(M0)\n  Scope:  on T3 -> slot0 in dom(M1)\n  Scope:  on T4 -> slot0 in dom(M0)\n  Scope:  on T5 -> slot0 in dom(M0)\n  Scope:  on T6 -> slot0 in dom(M0)"
+    }
+  },
+  "part2_math_identities": {
+    "train_bytes": 35432,
+    "test_bytes": 10812,
+    "unigram": {
+      "oos_bpb": 3.3459,
+      "total_mdl": 119726.6
+    },
+    "gzip": {
+      "oos_bpb": 1.8298,
+      "total_mdl": 72928.0
+    },
+    "ngram5": {
+      "oos_bpb": 1.3012,
+      "theory_bits": 62914.4,
+      "total_mdl": 104693.3,
+      "oracle": {
+        "n_samples": 120,
+        "balanced_syntax_rate": 0.125,
+        "exact_truth_rate": 0.0,
+        "novelty_rate": 0.0,
+        "symbolic_truth_count": 0,
+        "arithmetic_truth_count": 0
+      }
+    },
+    "gpt_nano": {
+      "name": "GPT_nano_3L_158k",
+      "num_params": 158272,
+      "oos_bpb": 0.4323,
+      "theory_bits_4bit": 633088.0,
+      "total_mdl": 648857.8,
+      "oracle": {
+        "n_samples": 120,
+        "balanced_syntax_rate": 0.9833333333333333,
+        "exact_truth_rate": 0.8333333333333334,
+        "novelty_rate": 0.79,
+        "symbolic_truth_count": 100,
+        "arithmetic_truth_count": 0
+      }
+    },
+    "toi_observer": {
+      "oos_bpb": 0.3954,
+      "theory_bits": 1349.3,
+      "total_mdl": 15576.6,
+      "n_vocab_merges": 0,
+      "n_variable_classes": 2,
+      "n_templates": 8,
+      "n_coref_laws": 8,
+      "oracle": {
+        "n_samples": 120,
+        "balanced_syntax_rate": 1.0,
+        "exact_truth_rate": 1.0,
+        "novelty_rate": 0.6333333333333333,
+        "symbolic_truth_count": 120,
+        "arithmetic_truth_count": 0
+      },
+      "sample_equations": [
+        "((d*x)*v)=(d*(x*v))",
+        "((d*u)*y)=(d*(u*y))",
+        "((y+c)*v)=((y*v)+(c*v))",
+        "((c+u)*(d+a))=(((c*d)+(c*a))+((u*d)+(u*a)))",
+        "((y+u)*(a+v))=(((y*a)+(y*v))+((u*a)+(u*v)))",
+        "((d+a)+v)=(d+(a+v))"
+      ],
+      "theory_summary": "=== EVOLVED TOI + META-SIMMY GENERATIVE THEORY ===\nVocabulary: 16 tokens (0 minted blackboard merges)\nTheory description length L(T*): 1349.3 bits | Train total MDL: 15576.6 bits\nHeld-out OOS: 0.3954 bits/byte\n\nDiscovered Latent Variable Classes (Hellinger Droplet Fusion):\n  V0 (8 members) = ['a', 'b', 'c', 'd', 'u', 'v', 'x', 'y']\n  V1 (2 members) = ['+', '-']\n\nDiscovered Syntactic Schemas (8 templates):\n  T0: ((<V0><V1><V0>)*(<V0><V1><V0>))=(((<V0>*<V0>)<V1>(<V0>*<V0>))<V1>((<V0>*<V0>)<V1>(<V0>*<V0>)))\n  T1: (((<V0><V1><V0>)<V1><V0>)*<V0>)=(((<V0>*<V0>)<V1>(<V0>*<V0>))<V1>(<V0>*<V0>))\n  T2: ((<V0>*<V0>)*<V0>)=(<V0>*(<V0>*<V0>))\n  T3: (<V0>*(<V0><V1><V0>))=((<V0>*<V0>)<V1>(<V0>*<V0>))\n  T4: ((<V0><V1><V0>)<V1><V0>)=(<V0><V1>(<V0><V1><V0>))\n  T5: ((<V0><V1><V0>)*<V0>)=((<V0>*<V0>)<V1>(<V0>*<V0>))\n  T6: ((<V0><V1><V0>)*(<V0><V1><V0>))=(((<V0>*<V0>)<V1>(2*(<V0>*<V0>)))<V1>(<V0>*<V0>))\n  T7: ((<V0><V1><V0>)*(<V0><V1><V0>))=((<V0>*<V0>)<V1>(<V0>*<V0>))\n\nDiscovered Within-Record Polymorphic Co-Reference Laws (8 laws):\n  Law(T0): (($0+$1)*($2+$3))=((($0*$2)+($0*$3))+(($1*$2)+($1*$3)))  [free_vars=4, distinct=True, saved=6743 bits]\n  Law(T1): ((($0+$1)+$2)*$3)=((($0*$3)+($1*$3))+($2*$3))  [free_vars=4, distinct=True, saved=4621 bits]\n  Law(T2): (($0*$1)*$2)=($0*($1*$2))  [free_vars=3, distinct=True, saved=1753 bits]\n  Law(T3): ($0*($1+$2))=(($0*$1)+($0*$2))  [free_vars=3, distinct=True, saved=2342 bits]\n  Law(T4): (($0+$1)+$2)=($0+($1+$2))  [free_vars=3, distinct=True, saved=2175 bits]\n  Law(T5): (($0+$1)*$2)=(($0*$2)+($1*$2))  [free_vars=3, distinct=True, saved=2196 bits]\n  Law(T6): (($0+$1)*($0+$1))=((($0*$0)+(2*($0*$1)))+($1*$1))  [free_vars=2, distinct=True, saved=1520 bits]\n  Law(T7): (($0+$1)*($0-$1))=(($0*$0)-($1*$1))  [free_vars=2, distinct=True, saved=1094 bits]"
+    }
+  },
+  "part3_random_null": {
+    "n_vocab_merges": 0,
+    "n_variable_classes": 1,
+    "used_structured_grammar": false,
+    "oos_bpb": 5.0284
+  },
+  "part4_cipher_invariance": {
+    "micro_world_cipher": {
+      "oos_bpb": 0.1693,
+      "n_vars": 6,
+      "oracle": {
+        "n_samples": 120,
+        "grammatical_rate": 1.0,
+        "physically_consistent_rate": 1.0,
+        "action_consistent_rate": 1.0,
+        "qa_correct_rate": 1.0,
+        "novelty_rate": 1.0,
+        "n_qa_checked": 240
+      }
+    },
+    "math_identities_cipher": {
+      "oos_bpb": 0.3954,
+      "n_vars": 2,
+      "oracle": {
+        "n_samples": 120,
+        "balanced_syntax_rate": 1.0,
+        "exact_truth_rate": 1.0,
+        "novelty_rate": 0.5083333333333333,
+        "symbolic_truth_count": 120,
+        "arithmetic_truth_count": 0
+      }
+    }
+  }
+}

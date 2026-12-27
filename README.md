@@ -1,7 +1,7 @@
 # `observer_genesis` — Emergence of an Epistemic Observer & $(1+3)$ Spacetime from the Theory of Ignorance (`TOI`)
 
 **Authors:** Carlos C. Rodríguez (`crod569@gmail.com`, [omega0.xyz](https://omega0.xyz)) & Antigravity  
-**Status:** Active Research Repository · Phase 1 Verified (`SymPy` + `scipy.integrate.quad` + 9-World Controlled Ablations)
+**Status:** Active Research Repository · Phase 1 (`1+3` Bit-Observers) & Phase 2 (Raw-ASCII Generative Language/World Models vs. `GPT-nano`) Verified
 
 ---
 
@@ -45,14 +45,36 @@ Grounded in [omega0.xyz](https://omega0.xyz), *There Is No Time, Only Uncertaint
 
 ---
 
+## Phase 2 Empirical Highlights — Evolving Generative Theories from Raw ASCII vs. `GPT-nano`
+
+Using the **exact same domain-agnostic 4-stage TOI + `Meta-Simmy` + multi-lineage competing-observer engine** (`observer_genesis/language_observer.py` — zero English/math hardcoding, verified via random bijective ASCII ciphers) across raw ASCII streams:
+
+1. **Raw-Bit $\to$ Byte-Framing Bridge:** Feeding raw unpacked `0/1` bits of `MicroWorld_ASCII` into Phase 1's bit-observer blindly discovered `taps = (6, 7, 8, 10)` — exact **lag-8 byte framing** (`0.9882 -> 0.8230` OOS bits/bit).
+2. **Grounded Micro-English World (`MicroWorld_ASCII`, 80.5 KB train / 25.1 KB test):** Blindly crystallized all 19 words, fused 6 latent variable classes (including **Horizon-Extinction Semantic Fission** of syntactic verbs into causal `Link = {grabbed, took}` vs `Unlink = {dropped, left}`), 7 sentence templates, and exact zero-violation carrying physics registers (`M0: AGENT->ROOM`, `M1: OBJ->ROOM`, transitive carry link `L0: OBJ->AGENT`, `CoBind` preconditions, and `EqRead` QA laws).
+3. **Polymorphic Ring Identities (`MathIdentities_ASCII`, 35.4 KB train / 10.8 KB test):** Automatically selected the atomic-byte competing lineage by training-only Two-Part MDL and extracted all 8 $\forall$-quantified algebraic axioms verbatim (`Law(T0)..Law(T7)`), verified by an independent read-only `SymPy` oracle (`expand(LHS - RHS) == 0`).
+
+| Corpus | Model | OOS (bits/B) | Theory Bits | Total Two-Part MDL | Exact Oracle Validity | Cipher-Invariant? |
+|---|---|---:|---:|---:|---:|:---:|
+| **`MicroWorld_ASCII`** | `gzip -9` (LZ77) | `0.5677` | — | `51,688.0` | — | — |
+| | `Byte_5gram_LM` | `0.3693` | `13,412.8` | `42,958.7` | `0.0%` 0-Halluc (`12.5%` QA) | — |
+| | `GPT_nano_3L_174k` (`block=320`, 2000 steps) | `0.2011` | `698,624.0` | `714,303.5` | `1.7%` 0-Halluc (`11.3%` QA) | — |
+| | **`TOI_MetaSimmy_Observer`** | **`0.1693`** | **`2,194.4`** | **`15,799.4`** | **`100.0%` 0-Halluc (`240/240` QA, `100%` novel)** | **Exact (`0.1693`)** |
+| **`MathIdentities_ASCII`** | `gzip -9` (LZ77) | `1.8298` | — | `72,928.0` | — | — |
+| | `Byte_5gram_LM` | `1.3012` | `62,914.4` | `104,693.3` | `0.0%` `SymPy` true (`12.5%` balanced) | — |
+| | `GPT_nano_3L_158k` (`block=96`, 2000 steps) | `0.4323` | `633,088.0` | `648,857.8` | `83.3%` `SymPy` true (`98.3%` balanced) | — |
+| | **`TOI_MetaSimmy_Observer`** | **`0.3954`** | **`1,349.3`** | **`15,576.6`** | **`100.0%` `SymPy` true (`120/120`, `63.3%` novel)** | **Exact (`0.3954`)** |
+| **`RandomASCII_Null`** | **`TOI_MetaSimmy_Observer`** | **`5.0284`** *(true `5.000`)* | — | — | **0 merges, `Structured=False` (0 hallucinations)** | — |
+
+---
+
 ## Repository Layout
 
 - [FOUNDATIONS.md](FOUNDATIONS.md) — Formal 4-postulate axiom system, No-Go theorems, and $(1+3)$ bridge.
-- [RESULTS.md](RESULTS.md) — Complete verification and empirical ledger across all experiments.
+- [RESULTS.md](RESULTS.md) — Complete Phase 1 & Phase 2 verification and empirical ledger across all experiments.
 - [AUDIT_LEDGER.md](AUDIT_LEDGER.md) — Hostile Referee #2 Anti-Kool-Aid audit, fixed bugs, and open frontiers.
-- `observer_genesis/` — Python + NumPy + compiled `gcc -O3` C kernel (`toi_geometry.py`, `observer.py`, `fast_kernel.c`, `meta_simmy.py`, `bitstreams.py`, `spacetime_emergence.py`).
+- `observer_genesis/` — Phase 1 bit-observer core (`toi_geometry.py`, `observer.py`, `fast_kernel.c`, `meta_simmy.py`, `bitstreams.py`, `spacetime_emergence.py`) + Phase 2 raw-ASCII generative theory & benchmark suite (`language_observer.py`, `ascii_corpora.py`, `neural_baselines.py`).
 - `verify_foundations.py` — Exact `SymPy` proofs + quadrature (`< 1e-9`) + C-kernel & unit test suite.
-- `experiments/` — Reproducible scripts (`run_ablation.py`, `run_spacetime_1plus3.py`, `run_regime_shift.py`) and JSON ledgers.
+- `experiments/` — Reproducible scripts (`run_ablation.py`, `run_spacetime_1plus3.py`, `run_regime_shift.py`, `run_language_genesis.py`) and JSON ledgers.
 
 ---
 
@@ -70,4 +92,7 @@ python3 experiments/run_spacetime_1plus3.py
 
 # 4. Strict 4-way controlled ablation across all 9 diagnostic worlds (3 seeds, held-out OOS)
 python3 experiments/run_ablation.py
+
+# 5. Phase 2: Raw-ASCII generative theories vs. Byte 5-gram, gzip & GPU GPT-nano + cipher invariance
+python3 experiments/run_language_genesis.py
 ```
