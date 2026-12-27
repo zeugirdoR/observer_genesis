@@ -1,6 +1,6 @@
 # `observer_genesis` — Complete Empirical & Symbolic Ledger (`RESULTS.md`)
 
-All results below are generated directly from clean, reproducible runs of `verify_foundations.py`, `experiments/run_ablation.py`, `experiments/run_spacetime_1plus3.py`, `experiments/run_regime_shift.py`, `experiments/run_language_genesis.py`, and `experiments/run_prose_genesis.py`, with raw JSON outputs preserved in `experiments/*.json`.
+All results below are generated directly from clean, reproducible runs of `verify_foundations.py`, `experiments/run_ablation.py`, `experiments/run_spacetime_1plus3.py`, `experiments/run_regime_shift.py`, `experiments/run_language_genesis.py`, `experiments/run_prose_genesis.py`, and `experiments/run_phase4_synthesis.py`, with raw JSON outputs preserved in `experiments/*.json`.
 
 ---
 
@@ -213,3 +213,50 @@ Feeding raw unpacked `0/1` bits (`4,800` train / `3,200` test bits) of `MicroWor
 - **Random Bijective ASCII Cipher-Invariance:**
   - `NoisyNarrative_ASCII_3pct`: **Exact match** (`OOS = 0.7906` vs `0.7906`, `Syn = 100.0%`, `EntPMI = 89.1%`, `DiscPMI = 96.7%`).
   - `AesopsFables_ASCII`: `OOS = 2.1889` vs `2.1894` (`0.02%` tie-break variance on equal-count merges), `EntPMI = 62.2%` vs `62.2%`, `DiscPMI = 82.1%` vs `82.1%`, `Syn = 91.0%` vs `89.0%`.
+
+---
+
+## 7. Phase 4 — Hierarchical Phrases, 1-Bit Parity, 516 KB *Grimm's Fairy Tales*, & Spacetime-Language Bridge (`experiments/run_phase4_synthesis.py`)
+
+### Section A — Tracks (1) + (2): Hierarchical Soft-TOI Across 3 Corpora (`Aesop`, `NoisyNarrative_3pct`, `Grimm 516 KB`)
+
+Added Pass-2 recursive multi-word structural phrase Blackboard macros (keeping bursty entities modular!), MDL-selected 1-bit delimiter parity `q_parity = XOR(q_parity, tok == q)`, 2nd-order Soft Hellinger HMM transitions `A2`, finite working-memory entity horizon (`<= 40` active entities), and exact lossless out-of-alphabet byte escape (`eps = 1e-4 / 256`, verified `decode(encode(test)) == test` and exact Kraft `sum(P) == 1.000000` in both regimes):
+
+| Corpus | Model | OOS (b/B) | Theory Bits | Total MDL | RealW% | `dH2` | Struct% | Syn% | EntPMI% | DiscPMI% |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`AesopsFables_ASCII`** *(154 KB train / 35 KB test)* | `Byte_5gram_LM` | `2.2323` | `1,075,058` | `1,257,549` | `94.1%` | `0.878` | `75.0%` | `82.0%` | `48.0%` | `60.7%` |
+| | `GPT_nano_3L_186k` (`2500` steps) | `2.2265` | `747,776` | `1,063,209` | `76.9%` | `0.907` | `70.8%` | `76.0%` | `51.0%` | `44.6%` |
+| | **`TOI_HierProse_K24`** (`7.3s` CPU) | **`2.1994`** | **`116,930`** | **`408,790`** | `87.6%` | `0.882` | `72.2%` | **`90.0%`** | **`64.3%`** | **`83.9%`** |
+| **`NoisyNarrative_ASCII_3pct`** *(163 KB train / 40 KB test)* | `Byte_5gram_LM` | `0.9228` | `408,524` | `503,690` | `93.3%` | `0.568` | `77.7%` | `100.0%` | `58.6%` | `61.7%` |
+| | `GPT_nano_3L_186k` (`2500` steps) | **`0.5115`** | `747,776` | `816,120` | `87.0%` | `0.580` | **`82.1%`** | `100.0%` | `54.7%` | `58.3%` |
+| | **`TOI_HierProse_K24`** (`4.1s` CPU) | `0.7843` | **`86,691`** | **`198,912`** | **`97.5%`** | **`0.523`** | `77.2%` | **`100.0%`** | **`92.2%`** | **`96.7%`** |
+| **`GrimmsFairyTales_ASCII`** *(420 KB train / 96 KB test)* | `Byte_Unigram_M0` | `4.3328` | `626` | `1,814,498` | — | — | — | `50.0%` | `50.0%` | `50.0%` |
+| | `gzip_LZ77_L9` | `2.7133` | — | `1,130,712` | — | — | — | — | — | — |
+| | `Byte_5gram_LM` | `2.0688` | `1,655,100` | `2,201,123` | **`97.1%`** | **`0.824`** | `61.0%` | `86.0%` | `50.6%` | `61.7%` |
+| | `GPT_nano_3L_186k` (`3000` steps) | `2.0192` | `747,776` | `1,527,716` | `88.1%` | `0.856` | **`64.7%`** | `78.0%` | **`57.5%`** | `56.7%` |
+| | **`TOI_HierProse_K24`** (`20.2s` CPU) | **`2.0106`** | **`271,028`** | **`975,459`** | `93.8%` | `0.840` | `45.5%` | **`87.0%`** | `56.9%` | **`75.0%`** |
+
+- **Exact 4-Decimal-Place Cipher Invariance (`Part 4`):**
+  - `AesopsFables_ASCII`: `OOS = 2.1994` (plain `2.1994`), `Syn = 90.0%` (`90.0%`), `EntPMI = 64.3%` (`64.3%`), `DiscPMI = 83.9%` (`83.9%`).
+  - `NoisyNarrative_ASCII_3pct`: `OOS = 0.7843` (plain `0.7843`), `Syn = 100.0%` (`100.0%`), `EntPMI = 92.2%` (`92.2%`), `DiscPMI = 96.7%` (`96.7%`).
+  - `RandomASCII_Null`: `0` word merges, `0` phrase macros, `K=1`, `parity=None`, `0` higher contexts, `486.5` theory bits, `OOS = 5.0013`.
+- **Track 1 Impact Summary:** On `Aesop`, 1-bit `"` parity + recursive phrases lifted `Struct%` `66.5% -> 72.2%`, `Syn` `89% -> 90%`, `EntPMI` `62.2% -> 64.3%`, `DiscPMI` `82.1% -> 83.9%` (`+7.64` bits). On `NoisyNarrative_3pct`, Theory bits dropped `150k -> 86.7k` (**8.6x smaller** than `GPT-nano`!), Total MDL dropped `264k -> 198.9k` (**4.1x smaller** than `GPT-nano`!), `Struct%` rose `72.8% -> 77.2%`, and `EntPMI` rose `89.1% -> 92.2%`.
+
+### Section B — Track (3): Bridging Phase 1's Emergent $(1+3)$ Epistemic Spacetime to Real-Prose Observers
+
+1. **Exp 3.1 — Hellinger Concept Manifold Geometry & Epistemic Proper-Time Dilation:**
+   - **Aesop (`K=24, |V|=709`):** mean geodesic Hellinger distance `2.600 rad`, intrinsic spectral participation ratio `d_PR = 16.84`, Lorentzian signature `(1, 17)` with $c_{1/2} = 1.0$; proper time step $\Delta\tau$ correlates positively with surprisal ($r = +0.192$, **`1.13x` time dilation** between top- vs bottom-quartile surprisal words).
+   - **Grimm (`K=24, |V|=884`):** mean Hellinger distance `2.526 rad`, `d_PR = 17.08`, Lorentzian signature `(1, 17)` ($c_{1/2} = 1.0$); proper time correlates strongly with surprisal ($r = +0.368$, **`1.26x` time dilation**: `1.893` vs `1.500` rad/word).
+2. **Exp 3.2 — Online Seamless 3-Regime Narrative Horizon Extinction (`Aesop -> Grimm -> 15%-Corrupted OOD`, `500`-byte windows):**
+   - **Regime 1 (Aesop, `n=28`):** `3/28` false extinctions (`mean margin = +0.250 b/B`).
+   - **Regime 2 (Grimm, `n=28`):** `Grimm` survives `96.4%` (`margin = +0.403 b/B`); `Aesop` hits `7.1%` extinction (`margin = +0.226 b/B`) — honestly reflecting that Aesop and Grimm share English grammar/vocabulary (`Aesop->Grimm = 2.297` vs `Aesop->Aesop = 2.208` b/B).
+   - **Regime 3 (15%-Corrupted Shuffled OOD, `n=20`):** **`100.0%` (`20/20`) Mutual Double Horizon Extinction** (`t_surv(A) == t_surv(G) == 0`, margins `-2.307` and `-2.964` b/B).
+3. **Exp 3.3 — Competing Language Observers & Horizontal `Meta-Simmy` Blackboard Transfer (`Aesop <-> Grimm`):**
+   - Cross-domain OOS before transfer: `Aesop->Aesop = 2.2080`, `Aesop->Grimm = 2.2965` | `Grimm->Grimm = 1.9575`, `Grimm->Aesop = 2.7179`.
+   - **Horizontal Shared Blackboard (`1,139` words + `110` phrases):**
+     - `Shared -> Aesop` = **`2.1455` b/B** (`-0.0625` b/B better than dedicated Aesop!)
+     - `Shared -> Grimm` = **`1.8376` b/B** (`-0.1199` b/B better than dedicated Grimm, and `-0.1816` b/B better than `GPT-nano`!)
+     - Collective Two-Part MDL: Isolated `1,384,248.9` bits $\to$ Shared **`1,271,300.3` bits** (**`+112,948.6` bits horizontal transfer gain!**).
+4. **Exp 3.4 — Real-Prose Theorem 6.1 $(1+3)$ Concept-Spacetime Pincer (`24` observers, $d \in \{1..8\}$):**
+   - **`AesopsFables_ASCII` ($r_H: 1.0 \to 0.04$):** `Bare_Prose_MDL` climbs to **`d = 6`** (`{6: 24}`); `Prose_Attractive_Only` stays at `d = 6`; `Prose_UV_Packing_Only` and **`Prose_Pure_TOI_Pincer`** lock **`24/24` (`100%`) on `d = 3 (D = 1+3)`**.
+   - **`GrimmsFairyTales_ASCII` (Physical UV Scale Crossover):** `Bare_Prose_MDL` climbs to **`d = 8`** (`{8: 24}`); at finite horizon $r_H = 0.04$, Grimm's stronger 549-bit prose pull from `d=3 -> d=4` exceeds the 225-bit UV term (`d = 4`, `{4: 24}`); deepening the UV limit to $r_H = 0.01 \to 0.005$ cleanly crosses over to **`d = 3 (D = 1+3)`** (`E(d=3) = 27,889.3` invariant vs `E(d=4) = 28,404.1 -> 29,304.1` and `E(d=5) = 277k -> 1.03M`).

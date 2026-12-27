@@ -1,7 +1,7 @@
 # `observer_genesis` — Emergence of an Epistemic Observer & $(1+3)$ Spacetime from the Theory of Ignorance (`TOI`)
 
 **Authors:** Carlos C. Rodríguez (`crod569@gmail.com`, [omega0.xyz](https://omega0.xyz)) & Antigravity  
-**Status:** Active Research Repository · Phase 1 (`1+3` Bit-Observers), Phase 2 (Constrained ASCII World/Math Theories), & Phase 3 (Soft-TOI Open-Domain Noisy Prose vs. `GPT-nano`) Verified
+**Status:** Active Research Repository · Phases 1–4 Verified (`1+3` Bit-Observers · Constrained ASCII Theories · Soft-TOI Open Prose · Recursive Phrases, 516 KB Grimm & Spacetime-Language Bridge)
 
 ---
 
@@ -67,34 +67,39 @@ Using the **exact same domain-agnostic 4-stage TOI + `Meta-Simmy` + multi-lineag
 
 ---
 
-## Phase 3 Empirical Highlights — Soft-TOI Open-Domain & Noisy Prose (6-Axis Suite)
+## Phase 3 & 4 Empirical Highlights — Hierarchical Soft-TOI Open Prose (516 KB Grimm, Aesop, 3% Noise) & Spacetime-Language Bridge
 
-Upgrading Phase 2's rigid exact templates to a **2-regime Soft-TOI Competing-Observer Engine** (`observer_genesis/prose_observer.py` — fast span-weighted `Meta-Simmy` Blackboard subword/word tokenizer, polysemy-aware word-start Soft Hellinger HMM, local-Fisher per-edge MDL-pruned context trees, and a **multiplicative TOI plausibility episode cache** weighted by blind within-episode burstiness) and evaluating across a **6-axis objective metric suite** (`observer_genesis/prose_metrics.py`) against un-handicapped `Byte_5gram_LM`, `gzip -9`, and a 3-layer full-context GPU `GPT_nano_3L_186k` (`block_size=384`, `2,500` steps):
+Upgrading Phase 2 to a **Hierarchical Soft-TOI Competing-Observer Engine** (`observer_genesis/prose_observer.py` — 2-pass recursive word+phrase `Meta-Simmy` Blackboard, emergent 1-bit delimiter parity state `q_parity = XOR(q_parity, tok == q)`, 2nd-order polysemy-aware Soft Hellinger HMM, local-Fisher per-edge MDL context trees, and a **multiplicative TOI plausibility episode cache** weighted by blind within-episode burstiness) evaluated across a **6-axis objective suite** (`observer_genesis/prose_metrics.py`) against un-handicapped `Byte_5gram_LM`, `gzip -9`, and a 3-layer full-context GPU `GPT_nano_3L_186k` (`block_size=384`, `2,500–3,000` steps):
 
-| Corpus | Model | OOS (b/B) | Theory Bits | Total MDL | Real-Word% | `dH2` $\downarrow$ | Syntax% | Entity PMI% | Discourse PMI% | Cipher-Inv? |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
-| **`AesopsFables_ASCII`** *(real PG #21 prose)* | `gzip -9` | `3.0012` | — | `468,720` | — | — | — | — | — | — |
-| | `Byte_5gram_LM` | `2.2323` | `1,075,058` | `1,257,549` | `94.1%` | `0.878` | `82.0%` | `48.0%` | `60.7%` | — |
-| | `GPT_nano_3L_186k` (`block=384`) | `2.2265` | `747,776` | `1,063,209` | `76.9%` | `0.907` | `76.0%` | `51.0%` | `44.6%` | — |
-| | **`TOI_SoftProse_K24`** (`8.2s` CPU) | **`2.1894`** | **`111,906`** | **`401,083`** | **`88.4%`** | **`0.871`** | **`89.0%`** | **`62.2%`** | **`82.1%`** | **Yes (`2.1889`)** |
-| **`NoisyNarrative_3pct`** *(3% typos, polysemy)* | `Byte_5gram_LM` | `0.9228` | `408,524` | `503,690` | `93.3%` | `0.568` | `100.0%` | `58.6%` | `61.7%` | — |
-| | `GPT_nano_3L_186k` (`block=384`) | **`0.5115`** | `747,776` | `816,120` | `87.0%` | `0.580` | `100.0%` | `54.7%` | `58.3%` | — |
-| | **`TOI_SoftProse_K24`** (`28s` CPU) | `0.7906` | **`150,246`** | **`263,738`** | **`97.7%`** | **`0.533`** | **`100.0%`** | **`89.1%`** | **`96.7%`** | **Exact (`0.7906`)** |
-| **`RandomASCII_Null`** | **`TOI_SoftProse_K1`** | **`5.0012`** | **`486.5`** | — | — | — | — | **0 merges, `K=1`, 0 higher ctx** | — | — |
+| Corpus | Model | OOS (b/B) | Theory Bits | Total MDL | RealW% | `dH2` $\downarrow$ | Struct% | Syn% | EntPMI% | DiscPMI% | Cipher-Inv? |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
+| **`AesopsFables_ASCII`** *(154 KB train)* | `GPT_nano_3L_186k` | `2.2265` | `747,776` | `1,063,209` | `76.9%` | `0.907` | `70.8%` | `76.0%` | `51.0%` | `44.6%` | — |
+| | **`TOI_HierProse_K24`** (`7.3s` CPU) | **`2.1994`** | **`116,930`** | **`408,790`** | **`87.6%`** | **`0.882`** | **`72.2%`** | **`90.0%`** | **`64.3%`** | **`83.9%`** | **Exact (`2.1994`)** |
+| **`NoisyNarrative_3pct`** *(163 KB, 3% typos)* | `GPT_nano_3L_186k` | **`0.5115`** | `747,776` | `816,120` | `87.0%` | `0.580` | **`82.1%`** | `100.0%` | `54.7%` | `58.3%` | — |
+| | **`TOI_HierProse_K24`** (`4.1s` CPU) | `0.7843` | **`86,691`** | **`198,912`** | **`97.5%`** | **`0.523`** | `77.2%` | **`100.0%`** | **`92.2%`** | **`96.7%`** | **Exact (`0.7843`)** |
+| **`GrimmsFairyTales_ASCII`** *(420 KB train)* | `gzip -9` | `2.7133` | — | `1,130,712` | — | — | — | — | — | — | — |
+| | `Byte_5gram_LM` | `2.0688` | `1,655,100` | `2,201,123` | **`97.1%`** | **`0.824`** | `61.0%` | `86.0%` | `50.6%` | `61.7%` | — |
+| | `GPT_nano_3L_186k` (`3000` steps) | `2.0192` | `747,776` | `1,527,716` | `88.1%` | `0.856` | **`64.7%`** | `78.0%` | **`57.5%`** | `56.7%` | — |
+| | **`TOI_HierProse_K24`** (`20.2s` CPU) | **`2.0106`** | **`271,028`** | **`975,459`** | `93.8%` | `0.840` | `45.5%` | **`87.0%`** | `56.9%` | **`75.0%`** | — |
+| **`RandomASCII_Null`** | **`TOI_HierProse_K1`** | **`5.0013`** | **`486.5`** | — | — | — | — | — | **0 merges, 0 phrases, `K=1`, 0 higher ctx** | — | — |
 
-- **Zero-Label Emergent Ontology:** Blindly discovers English grammatical roles (`Z04: to, of, in, with, for, by, on`, `Z01: the, a, his, their, my, her`, `Z06: he, I, you, they, who, it, she`), genuine polysemy (`'for'` split `36%` prep / `29%` conj; `'kind'` and `'left'` split across multi-role states), and persistent world entities via blind within-episode burstiness (`Goat, Horse, Eagle, Hare, nest, king, ox, sheep` on Aesop; `hound, cat, compass, satchel, fox, owl, collie, raven, Vera` on NoisyNarrative).
+### Phase 4 Track 3 — Bridging Phase 1's Emergent $(1+3)$ Spacetime to Real-Prose Observers (`spacetime_language_bridge.py`)
+- **Horizontal `Meta-Simmy` Blackboard Transfer (`Aesop <-> Grimm`):** Pooling competing Aesop & Grimm observers into a shared Blackboard (`1,139` words + `110` phrases) saved **`+112,948.6` bits** of collective Two-Part MDL and **improved held-out OOS on BOTH domains simultaneously**: Aesop `2.2080 -> 2.1455` b/B and Grimm `1.9575 -> 1.8376` b/B (beating `GPT-nano` by `-0.18` b/B!).
+- **Hellinger Concept Manifold & Epistemic Proper-Time Dilation:** Both Aesop (`d_PR = 16.84`) and Grimm (`d_PR = 17.08`) live on an emergent `(1, 17)` Lorentzian Hellinger manifold ($c_{1/2} = 1.0$) where geodesic belief-jump proper time $\Delta\tau_t$ accelerates on high-surprisal tokens (`1.13x` on Aesop, `1.26x` on Grimm, $r = +0.368$).
+- **Online 3-Regime Horizon Extinction (`Aesop -> Grimm -> 15%-Corrupted OOD`):** Both observers accurately recognize shared English prose across Aesop/Grimm (with Grimm beating Aesop `+0.403` vs `+0.226` margin in Regime 2), then hit **`100.0%` (`20/20`) Mutual Double Horizon Extinction** ($t_{\text{surv}}(A) = t_{\text{surv}}(G) = 0$) on corrupted OOD noise.
+- **Real-Prose Theorem 6.1 $(1+3)$ Concept-Spacetime Pincer:** `Bare_Prose_MDL` honestly climbs to `d = 6` (Aesop) and `d = 8` (Grimm) without faking `1+3`; enabling the pure-TOI Attractive + UV pincer locks Aesop `24/24` on **`d = 3 (D = 1+3)`** at $r_H = 0.04$, while richer Grimm prose shows a physical UV scale crossover from `d = 4` ($r_H = 0.04$) to **`d = 3 (D = 1+3)`** as precision sharpens ($r_H \le 0.01$).
 
 ---
 
 ## Repository Layout
 
 - [FOUNDATIONS.md](FOUNDATIONS.md) — Formal 4-postulate axiom system, No-Go theorems, and $(1+3)$ bridge.
-- [RESULTS.md](RESULTS.md) — Complete Phase 1, Phase 2, & Phase 3 verification and empirical ledger across all experiments.
+- [RESULTS.md](RESULTS.md) — Complete Phases 1–4 verification and empirical ledger across all experiments.
 - [AUDIT_LEDGER.md](AUDIT_LEDGER.md) — Hostile Referee #2 Anti-Kool-Aid audit, fixed bugs, and open frontiers.
-- `observer_genesis/` — Phase 1 bit-observer core (`toi_geometry.py`, `observer.py`, `fast_kernel.c`, `meta_simmy.py`, `bitstreams.py`, `spacetime_emergence.py`), Phase 2 constrained ASCII theories (`language_observer.py`, `ascii_corpora.py`, `neural_baselines.py`), and Phase 3 open-domain noisy prose & 6-axis metrics (`prose_observer.py`, `prose_corpora.py`, `prose_metrics.py`).
-- `data/` — Public-domain Project Gutenberg eBook #21 (*Three Hundred Aesop's Fables*).
+- `observer_genesis/` — Phase 1 bit-observer & spacetime core (`toi_geometry.py`, `observer.py`, `fast_kernel.c`, `meta_simmy.py`, `bitstreams.py`, `spacetime_emergence.py`), Phase 2 constrained ASCII theories (`language_observer.py`, `ascii_corpora.py`, `neural_baselines.py`), Phase 3/4 hierarchical open-prose engine & 6-axis metrics (`prose_observer.py`, `prose_corpora.py`, `prose_metrics.py`), and the Phase 4 Spacetime-Language Bridge (`spacetime_language_bridge.py`).
+- `data/` — Public-domain Project Gutenberg eBook #21 (*Three Hundred Aesop's Fables*) and #2591 (*Grimm's Fairy Tales*).
 - `verify_foundations.py` — Exact `SymPy` proofs + quadrature (`< 1e-9`) + C-kernel & unit test suite.
-- `experiments/` — Reproducible scripts (`run_ablation.py`, `run_spacetime_1plus3.py`, `run_regime_shift.py`, `run_language_genesis.py`, `run_prose_genesis.py`) and JSON ledgers.
+- `experiments/` — Reproducible scripts (`run_ablation.py`, `run_spacetime_1plus3.py`, `run_regime_shift.py`, `run_language_genesis.py`, `run_prose_genesis.py`, `run_phase4_synthesis.py`) and JSON ledgers.
 
 ---
 
@@ -116,6 +121,9 @@ python3 experiments/run_ablation.py
 # 5. Phase 2: Constrained raw-ASCII world & math theories vs. GPU GPT-nano + cipher invariance
 python3 experiments/run_language_genesis.py
 
-# 6. Phase 3: Soft-TOI open-domain & noisy prose (Aesop's Fables + 3%-noise stories, 6-axis suite)
+# 6. Phase 3: Soft-TOI open-domain & noisy prose + low-data Aesop learning curve (6-axis suite)
 python3 experiments/run_prose_genesis.py
+
+# 7. Phase 4: Recursive phrases + 1-bit parity + 516 KB Grimm + Spacetime-Language Bridge
+python3 experiments/run_phase4_synthesis.py
 ```

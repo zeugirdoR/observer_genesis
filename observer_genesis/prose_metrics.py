@@ -265,6 +265,28 @@ class ProseMinimalPairSuite:
     noisy_passages: List[bytes]                            # 15% char-corrupted test stories
 
 
+def _expand_long_stories_to_scenes(test_stories: Sequence[str], target_chars: int = 950) -> List[str]:
+    """Keep short stories intact; slice very long stories (>2200 chars) at sentence boundaries into coherent scenes."""
+    scenes: List[str] = []
+    for st in test_stories:
+        if len(st) <= 2200:
+            scenes.append(st)
+            continue
+        sents = _extract_sentences(st)
+        cur: List[str] = []
+        cur_len = 0
+        for s in sents:
+            cur.append(s)
+            cur_len += len(s) + 1
+            if cur_len >= target_chars and len(cur) >= 4:
+                scenes.append(" ".join(cur))
+                cur = []
+                cur_len = 0
+        if len(cur) >= 4 and cur_len >= 300:
+            scenes.append(" ".join(cur))
+    return scenes
+
+
 def build_minimal_pair_suite(
     test_stories: Sequence[str],
     seed: int = 123,
@@ -275,12 +297,13 @@ def build_minimal_pair_suite(
 ) -> ProseMinimalPairSuite:
     """Automatically build objective Syntax, Entity-Continuity, Discourse, and OOD tests from held-out stories."""
     rng = np.random.default_rng(seed)
-    n_st = len(test_stories)
+    eval_units = _expand_long_stories_to_scenes(test_stories)
+    n_st = len(eval_units)
 
     # 1. Syntax minimal pairs: adjacent interior word swap in held-out sentences
     syntax_pairs: List[Tuple[bytes, bytes]] = []
     cand_sents: List[str] = []
-    for st in test_stories:
+    for st in eval_units:
         for s in _extract_sentences(st):
             toks = s.split()
             if 7 <= len(toks) <= 28:
@@ -307,7 +330,7 @@ def build_minimal_pair_suite(
     # Statistically identify content tokens by low document frequency (df <= 0.35 * n_stories, len >= 4)
     doc_freq: Counter = Counter()
     story_words: List[List[str]] = []
-    for st in test_stories:
+    for st in eval_units:
         ws = [m.group(0) for m in re.finditer(r"\b[A-Za-z]{4,}\b", st)]
         story_words.append(ws)
         for w in set(w.lower() for w in ws):
@@ -319,7 +342,7 @@ def build_minimal_pair_suite(
     # 2. Entity Continuity minimal pairs: recurring content token in H1 & H2 replaced ONLY in H2
     entity_pairs: List[Tuple[bytes, bytes, bytes]] = []
     halves: List[Tuple[str, str]] = []
-    for st in test_stories:
+    for st in eval_units:
         sents = _extract_sentences(st)
         if len(sents) >= 2:
             mid = max(1, len(sents) // 2)
@@ -366,7 +389,7 @@ def build_minimal_pair_suite(
     shuffled_passages: List[bytes] = []
     noisy_passages: List[bytes] = []
     alphabet = list("abcdefghijklmnopqrstuvwxyz ")
-    for st in list(test_stories)[:max_ood]:
+    for st in list(eval_units)[:max_ood]:
         real_passages.append(st.encode("ascii"))
         toks = st.split()
         shuf = list(toks)

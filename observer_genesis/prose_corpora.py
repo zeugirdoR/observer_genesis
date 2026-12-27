@@ -44,6 +44,7 @@ class ProseCorpusSpec:
 # =============================================================================
 
 _DEFAULT_AESOP_PATH = Path(__file__).resolve().parent.parent / "data" / "aesops_fables_pg21.txt"
+_DEFAULT_GRIMM_PATH = Path(__file__).resolve().parent.parent / "data" / "grimms_fairy_tales_pg2591.txt"
 
 _TYPOGRAPHY_MAP = {
     "\u201c": '"',
@@ -126,6 +127,65 @@ def load_aesops_fables_corpus(
         description=(
             f"Real human-written public-domain prose (Project Gutenberg #21, {len(fables)} discrete fables, "
             f"{len(train_stories)} train / {len(test_stories)} held-out test)"
+        ),
+        train_bytes=train_bytes,
+        test_bytes=test_bytes,
+        train_stories=train_stories,
+        test_stories=test_stories,
+        record_delimiter="\n\n",
+        noise_rate=0.0,
+    )
+
+
+def load_grimms_fairy_tales_corpus(
+    path: Path = _DEFAULT_GRIMM_PATH,
+    train_frac: float = 0.80,
+    seed: int = 42,
+) -> ProseCorpusSpec:
+    """Load and parse Project Gutenberg eBook #2591 (*Grimm's Fairy Tales*, ~516 KB) into whole ASCII tales."""
+    raw = Path(path).read_text(encoding="utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+    end_idx = raw.find("*****")
+    if end_idx < 0:
+        end_idx = raw.index("*** END OF THE PROJECT GUTENBERG EBOOK")
+    head = raw[:end_idx]
+    start_idx = head.index("THE BROTHERS GRIMM FAIRY TALES")
+    body = head[start_idx:]
+
+    # Distinguish British single-quote dialogue (`‘...’`) from intra-word apostrophes (`o’clock`, `fox’s`, `kings’`)
+    body = re.sub(r"(?<=[A-Za-z])\u2019(?=[A-Za-z])", "'", body)
+    body = re.sub(r"(?<=s)\u2019(?=\s+[a-z])", "'", body)
+    body = body.replace("\u2018", '"').replace("\u2019", '"')
+    body = _clean_to_ascii(body)
+
+    raw_blocks = re.split(r"\n{4,}", body.strip())
+    tales: List[str] = []
+    for blk in raw_blocks[1:]:
+        blk_s = blk.strip()
+        if not blk_s:
+            continue
+        paras = [re.sub(r"\s+", " ", p.strip()) for p in re.split(r"\n{2,}", blk_s) if p.strip()]
+        if len(paras) < 2:
+            continue
+        tale_text = "\n".join(paras)
+        if len(tale_text) >= 400:
+            tales.append(tale_text)
+
+    rng = np.random.default_rng(seed)
+    order = rng.permutation(len(tales))
+    tales = [tales[int(i)] for i in order]
+
+    n_train = int(round(train_frac * len(tales)))
+    train_stories = tales[:n_train]
+    test_stories = tales[n_train:]
+
+    train_bytes = ("\n\n".join(train_stories) + "\n\n").encode("ascii")
+    test_bytes = ("\n\n".join(test_stories) + "\n\n").encode("ascii")
+
+    return ProseCorpusSpec(
+        name="GrimmsFairyTales_ASCII",
+        description=(
+            f"Real human-written public-domain prose (Project Gutenberg #2591, {len(tales)} full fairy tales, "
+            f"{len(train_stories)} train / {len(test_stories)} held-out test, ~{len(train_bytes)//1000} KB train)"
         ),
         train_bytes=train_bytes,
         test_bytes=test_bytes,
