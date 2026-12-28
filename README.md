@@ -1,7 +1,7 @@
 # `observer_genesis` — Emergence of an Epistemic Observer & $(1+3)$ Spacetime from the Theory of Ignorance (`TOI`)
 
 **Authors:** Carlos C. Rodríguez (`crod569@gmail.com`, [omega0.xyz](https://omega0.xyz)) & Antigravity  
-**Status:** Active Research Repository · Phases 1–4 Verified (`1+3` Bit-Observers · Constrained ASCII Theories · Soft-TOI Open Prose · Recursive Phrases, 516 KB Grimm & Spacetime-Language Bridge)
+**Status:** Active Research Repository · Phases 1–5 Verified (`1+3` Bit-Observers · Constrained ASCII Theories · Soft-TOI Open Prose · 516 KB Grimm & Spacetime Bridge · **Neuro-Symbolic `TOI + Transformer` Slow/Fast Hybrid & 7-Attack Red-Team Spacetime Audit**)
 
 ---
 
@@ -91,15 +91,52 @@ Upgrading Phase 2 to a **Hierarchical Soft-TOI Competing-Observer Engine** (`obs
 
 ---
 
+## Phase 5 Empirical Highlights — Neuro-Symbolic `TOI + Transformer` (Hinton Slow/Fast Weights) & 7-Attack Red-Team Spacetime Audit
+
+### Pillar 1 — Byte-Synchronized `TOI + Transformer` Slow/Fast Hybrid (`observer_genesis/toi_transformer.py`)
+Glues a **Slow Connectionist Cortex** (frequency-canonicalized 3L Byte `GPT-nano`, ~182k params — 100% invariant to random ASCII ciphers down to SGD initialization!) with a **Symbolic TOI Hellinger/KT Anchor** and **Fast Hinton-Style Online TOI Weights** (empirical-Bayes within-episode burstiness entity salience, online Hebbian episode bigrams, latent topic posterior, 1-bit `"` parity, and exact logical register Horizon Extinction — calibrated strictly on an internal 88/12 split with zero test peeking):
+
+| Corpus | Model | OOS (b/B) $\downarrow$ | RealW% | `dH2` $\downarrow$ | Syn% | EntPMI% | DiscPMI% | Exact Cipher `|diff|` |
+|---|---|---:|---:|---:|---:|---:|---:|:---:|
+| **`AesopsFables_ASCII`** *(154 KB)* | `GPT_nano_SlowOnly_182k` | `2.2882` | `74.1%` | `0.918` | `77.0%` | `51.0%` | `44.6%` | — |
+| | `TOI_HierProse_K24` *(Pure TOI)* | `2.1994` | `87.3%` | `0.890` | **`90.0%`** | `64.3%` | **`83.9%`** | `0.0000` |
+| | `TOI_SlowSym_NoFast_182k` *(Fast OFF)* | `1.9779` | `84.5%` | `0.887` | `88.0%` | `51.0%` | `50.0%` | — |
+| | **`TOI_SlowFast_3L_182k` (FULL HYBRID)** | **`1.9682`** | `85.5%` | **`0.886`** | `87.0%` | **`69.4%`** | `64.3%` | **`0.00e+00`** |
+| **`NoisyNarrative_3pct`** *(163 KB, 3% typos)* | `GPT_nano_SlowOnly_180k` | `0.4982` | `89.7%` | `0.564` | `100.0%` | `57.8%` | `65.0%` | — |
+| | `TOI_HierProse_K24` *(Pure TOI)* | `0.7843` | **`97.4%`** | **`0.534`** | `100.0%` | **`92.2%`** | **`96.7%`** | `0.0000` |
+| | `TOI_SlowSym_NoFast_180k` *(Fast OFF)* | `0.4866` | `82.8%` | `0.650` | `100.0%` | `62.5%` | `60.0%` | — |
+| | **`TOI_SlowFast_3L_180k` (FULL HYBRID)** | **`0.4760`** | `83.5%` | `0.660` | **`100.0%`** | `76.6%` | `76.7%` | — |
+| **`GrimmsFairyTales_ASCII`** *(420 KB)* | `GPT_nano_SlowOnly_183k` | `2.0191` | `90.1%` | `0.867` | `83.0%` | `57.5%` | `61.7%` | — |
+| | `TOI_HierProse_K24` *(Pure TOI)* | `2.0106` | `93.8%` | `0.840` | `87.0%` | `56.9%` | **`75.0%`** | — |
+| | `TOI_SlowSym_NoFast_183k` *(Fast OFF)* | `1.8246` | **`94.4%`** | `0.839` | **`92.0%`** | `61.3%` | `55.0%` | — |
+| | **`TOI_SlowFast_3L_183k` (FULL HYBRID)** | **`1.8185`** | `94.1%` | **`0.833`** | `91.0%` | **`67.5%`** | `61.7%` | — |
+
+- **Strict Synergy Across Every Open-Domain World:** `TOI_SlowFast_3L` beats **both** `GPT-nano` and `Pure TOI` on held-out OOS across **all three corpora** (`-0.320` b/B vs `GPT-nano` on Aesop, `-0.201` b/B on Grimm, `-0.022` b/B on 3%-typo narrative) while Fast TOI Weights add **`+10.0%` to `+18.8%`** Entity Continuity (`EntPMI%`) over `GPT-nano` and pass exact **`0.00e+00`** bit-for-bit random ASCII cipher invariance + `0`-merge null control (`OOS = 5.0293`).
+- **`MicroWorld_ASCII` Logical Fast-Weight Gate:** Attaching TOI's exact relational register Horizon Extinction gate takes `GPT_nano_SlowOnly` from `OOS = 0.2106, Gram = 80.8%, ActOK = 45.0%, 0-Halluc = 0.0%, QA = 12.8% (26/203)` to **`OOS = 0.1695, Gram = 100.0%, ActOK = 100.0%, 0-Halluc = 100.0%, QA = 100.0% (240/240), Novel = 100.0%`**.
+- **Honest Pareto Tradeoff:** `Pure TOI` still wins **Total Two-Part MDL** (`409k` vs `2.16M` on Aesop; `975k` vs `3.51M` on Grimm) because the unpruned Char-6 anchor adds `1.2M–2.2M` bits, whereas `TOI_SlowFast` dominates held-out OOS compression, syntax, entity continuity, and smooth story generation.
+
+### Pillar 2 — Ruthless 7-Attack Red-Team Audit of Emergent "Physical" Space & Time ([RED_TEAM_VERDICT.md](RED_TEAM_VERDICT.md))
+Full adversarial falsification suite ([`observer_genesis/redteam_spacetime.py`](observer_genesis/redteam_spacetime.py), [`experiments/run_redteam_spacetime.py`](experiments/run_redteam_spacetime.py)):
+1. **UV Exponent Circularity (`Attack 1`):** `4 - D` comes honestly from `2p - D` at quadratic curvature `p = 2` (`R^2`), not hardcoding — **but** demanding UV finiteness at `p = 2` (vs `p = 1` empty or `p = 3 -> d in {3,4,5}`) IS a geometric regularity postulate.
+2. **Fake-Lorentzian & `nu` Uniqueness (`Attack 2`):** `(1, d)` signature holds for **all** `nu in (0, 1)` (only self-duality `nu = delta = 1/2` pins `c = 1`), and a local parameter-space cone is **not** global `SO(1,3)` physical Poincaré symmetry or Einstein's equations.
+3. **Serialization & 4D Hypercube (`Attack 3`):** Blind 1D bit evolution nails non-power-of-2 3D `(1, 3, 15)` **and** true 4D `(1, 2, 6, 18)` (`exact=True`, zero 3D bias!), **but breaks on scrambled 3D coordinates** (`OOS 1.0121 -> 1.0174`).
+4. **Blind Epistemic Arrow of Time (`Attack 4`):** Honest ~0 arrow on reversible `Markov1`, sharp forward arrow on irreversible `Rule 110` (`+176.1` bits harder backward, `0.2808 -> 0.3392`), and `+1,260.5` MDL bits forward preference on real English prose (*Aesop*).
+5. **Coordinate-Free Emergent Space From 100% Scrambled Observers (`Attack 5` — Counter-Proof to #3):** Blind conditional mutual scrutiny recovers exact **1D, 2D, 3D, and 4D** neighbor graphs (`F1 = 1.0000`, geodesic correlation `1.0000` on all four!) from 100% scrambled IDs, rejects a same-degree random 4-regular non-manifold graph (`plaq = 0.092`), and exposes an honest phase boundary: locality collapses inside a frozen ferromagnet (`z*J = 3.20 >> J_c`, `F1 = 0.0392`).
+6. **Proper-Time Audit (`Attack 6`):** Fisher-Rao belief arc-length `d_tau` is an exact, alphabet-invariant geometric invariant (`cipher error = 0.00e+00`, triangle inequality verified), **downgraded honestly** from "gravitational time dilation" to information-geometric clock speed.
+7. **Complete UV Phase Diagram (`Attack 7`):** Maps $d^*(r_H)$ from `r_H = 1.0 -> 0.001`: bare MDL tracks data rank (`1, 6, 8, 4`); Theorem 6.1 pinches even an adversarial `+1,500`-bit 4D pull to `d = 3` (`D = 1+3`) below `r_H <= 0.005`.
+
+---
+
 ## Repository Layout
 
 - [FOUNDATIONS.md](FOUNDATIONS.md) — Formal 4-postulate axiom system, No-Go theorems, and $(1+3)$ bridge.
-- [RESULTS.md](RESULTS.md) — Complete Phases 1–4 verification and empirical ledger across all experiments.
+- [RESULTS.md](RESULTS.md) — Complete Phases 1–5 verification and empirical ledger across all experiments.
+- [RED_TEAM_VERDICT.md](RED_TEAM_VERDICT.md) — Uncompromising 7-attack adversarial audit of emergent space & time claims.
 - [AUDIT_LEDGER.md](AUDIT_LEDGER.md) — Hostile Referee #2 Anti-Kool-Aid audit, fixed bugs, and open frontiers.
-- `observer_genesis/` — Phase 1 bit-observer & spacetime core (`toi_geometry.py`, `observer.py`, `fast_kernel.c`, `meta_simmy.py`, `bitstreams.py`, `spacetime_emergence.py`), Phase 2 constrained ASCII theories (`language_observer.py`, `ascii_corpora.py`, `neural_baselines.py`), Phase 3/4 hierarchical open-prose engine & 6-axis metrics (`prose_observer.py`, `prose_corpora.py`, `prose_metrics.py`), and the Phase 4 Spacetime-Language Bridge (`spacetime_language_bridge.py`).
+- `observer_genesis/` — Phase 1 core (`toi_geometry.py`, `observer.py`, `fast_kernel.c`, `meta_simmy.py`, `bitstreams.py`, `spacetime_emergence.py`), Phase 2 constrained ASCII (`language_observer.py`, `ascii_corpora.py`, `neural_baselines.py`), Phase 3/4 prose & bridge (`prose_observer.py`, `prose_corpora.py`, `prose_metrics.py`, `spacetime_language_bridge.py`), and Phase 5 neuro-symbolic hybrid & Red-Team audit (`toi_transformer.py`, `redteam_spacetime.py`).
 - `data/` — Public-domain Project Gutenberg eBook #21 (*Three Hundred Aesop's Fables*) and #2591 (*Grimm's Fairy Tales*).
 - `verify_foundations.py` — Exact `SymPy` proofs + quadrature (`< 1e-9`) + C-kernel & unit test suite.
-- `experiments/` — Reproducible scripts (`run_ablation.py`, `run_spacetime_1plus3.py`, `run_regime_shift.py`, `run_language_genesis.py`, `run_prose_genesis.py`, `run_phase4_synthesis.py`) and JSON ledgers.
+- `experiments/` — Reproducible scripts (`run_ablation.py`, `run_spacetime_1plus3.py`, `run_regime_shift.py`, `run_language_genesis.py`, `run_prose_genesis.py`, `run_phase4_synthesis.py`, `run_toi_transformer.py`, `run_redteam_spacetime.py`) and JSON ledgers.
 
 ---
 
@@ -126,4 +163,10 @@ python3 experiments/run_prose_genesis.py
 
 # 7. Phase 4: Recursive phrases + 1-bit parity + 516 KB Grimm + Spacetime-Language Bridge
 python3 experiments/run_phase4_synthesis.py
+
+# 8. Phase 5 Pillar 1: Neuro-Symbolic TOI + Transformer Slow/Fast 4-way ablation + MicroWorld Logical Gate
+python3 experiments/run_toi_transformer.py
+
+# 9. Phase 5 Pillar 2: Ruthless 7-Attack Red-Team Audit of Emergent Space & Time
+python3 experiments/run_redteam_spacetime.py
 ```

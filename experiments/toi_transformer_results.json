@@ -1,0 +1,511 @@
+{
+  "aesop": {
+    "corpus": {
+      "name": "AesopsFables_ASCII",
+      "train_bytes": 153551,
+      "test_bytes": 35389,
+      "test_ceiling": {
+        "n_samples": 63,
+        "mean_sample_chars": 559.7301587301587,
+        "real_word_rate": 0.9978966346153846,
+        "hellinger_unigram": 0.0,
+        "hellinger_bigram": 0.0,
+        "hellinger_trigram": 0.0,
+        "hellinger_sent_len": 0.0,
+        "surface_structure_rate": 0.997878873771731,
+        "novel_4gram_rate": 0.9673728158342354,
+        "novel_sentence_rate": 0.9969040247678018
+      }
+    },
+    "models": {
+      "GPT_nano_SlowOnly_182k": {
+        "oos_bpb": 2.2882,
+        "byte_ppl": 4.884,
+        "theory_bits": 731904.0,
+        "total_mdl_bits": 1055799.1,
+        "fidelity": {
+          "n_samples": 60,
+          "mean_sample_chars": 514.1,
+          "real_word_rate": 0.7409434873611335,
+          "hellinger_unigram": 0.5886244534343802,
+          "hellinger_bigram": 0.9175753183308735,
+          "hellinger_trigram": 0.9958664742928669,
+          "hellinger_sent_len": 0.15580174967376315,
+          "surface_structure_rate": 0.7098214285714286,
+          "novel_4gram_rate": 0.9985077101641519,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 0.77,
+          "syntax_delta_bits": 2.8609513479448503,
+          "entity_coh_pmi_acc": 0.5102040816326531,
+          "entity_coh_raw_acc": 0.6530612244897959,
+          "entity_pmi_delta_bits": -0.1322353224094228,
+          "discourse_pmi_acc": 0.44642857142857145,
+          "discourse_pmi_delta_bits": 0.6102130488299379,
+          "ood_shuffle_auroc": 0.9925,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "N DINE trand the the fastions, the but of the wom to be a eace and the camention it to cof him and one flivon fall of the Mice, sudombst for the in the cillett beling to should posides in most a sill of a long. After dards eather stranchot by fell up the reace the sold of of the not?\" Ver to ownd me ovey manme said, \"The Frogs, and his lught replied, by I shall chall to a to mo",
+          "A SON AS and Tricks, of where yeaving with his creach poser bromaled gout with work, when a lapt and himself were them on a frend himself, at the mother, he supp his shaled him, the Ass tame on land kish proe cause his a had Mercule, he ditt do to did banite insint, and befter him. The Ass and first runed the water flocked onseself his visice?\""
+        ]
+      },
+      "TOI_HierProse_K24": {
+        "oos_bpb": 2.1994,
+        "byte_ppl": 4.593,
+        "theory_bits": 116930.2,
+        "total_mdl_bits": 408790.3,
+        "fidelity": {
+          "n_samples": 60,
+          "mean_sample_chars": 402.55,
+          "real_word_rate": 0.873461853978671,
+          "hellinger_unigram": 0.5280104473689718,
+          "hellinger_bigram": 0.8897143321741142,
+          "hellinger_trigram": 0.9894075877478247,
+          "hellinger_sent_len": 0.18833275605813127,
+          "surface_structure_rate": 0.7289748677248677,
+          "novel_4gram_rate": 0.9940374787052811,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 0.9,
+          "syntax_delta_bits": 4.005426672611753,
+          "entity_coh_pmi_acc": 0.6428571428571429,
+          "entity_coh_raw_acc": 0.6122448979591837,
+          "entity_pmi_delta_bits": 1.140246466565638,
+          "discourse_pmi_acc": 0.8392857142857143,
+          "discourse_pmi_delta_bits": 7.6413695357312985,
+          "ood_shuffle_auroc": 0.8955555555555555,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "it will to put with his telle most to go to a good one of them, and could not set to a f . The Sheard would nessed what had a large hotaleft from largeror carry Enece is the you for a and the magy was The O Dog spect the other afraid and he bystream , overcome with good you have lumbers yourself Antrick of obtain The fortuned himself , and sim men, \"I see to des her and said: a",
+          "The Godshortl , Apped the Crowd in my friend, he infamis his ne , so now I have found that he had rea Kite get so mouth and let any to rece made the famous scawine Ass, \""
+        ]
+      },
+      "TOI_SlowSym_NoFast_182k": {
+        "oos_bpb": 1.9779,
+        "byte_ppl": 3.939,
+        "theory_bits": 1951645.9,
+        "total_mdl_bits": 2150628.6,
+        "fidelity": {
+          "n_samples": 60,
+          "mean_sample_chars": 471.4,
+          "real_word_rate": 0.8450063671093324,
+          "hellinger_unigram": 0.5210427838615137,
+          "hellinger_bigram": 0.8870512673999066,
+          "hellinger_trigram": 0.9899706253991613,
+          "hellinger_sent_len": 0.16774498436913865,
+          "surface_structure_rate": 0.7477678571428572,
+          "novel_4gram_rate": 0.9921008087267256,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 0.88,
+          "syntax_delta_bits": 6.630945978946561,
+          "entity_coh_pmi_acc": 0.5102040816326531,
+          "entity_coh_raw_acc": 0.5918367346938775,
+          "entity_pmi_delta_bits": -0.0295990336467927,
+          "discourse_pmi_acc": 0.5,
+          "discourse_pmi_delta_bits": 0.3465230354609637,
+          "ood_shuffle_auroc": 0.9980555555555556,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "Hypower work the other inan of the flew are to great, and eacontras he came to a cert from him and on him, masteral laughed on the lock, was about to discovered, \"Wel proaned for foour the strensented: \"O, observe the courage nuended, expressed, sayingug with to sleep shirst as Goods the bone song by, and stick and very accidered the so beat, which their long upon his hid himse",
+          "The Old Woman, whose nothing the Lion cree in by the spoil the bird-trap into sparture the solf and began to peral way he had endeavoring on a track meadow and deling himself bety. On this pledge her nest of alling it great number of a good for his own. As the same came he returned to empty the to deatured. The Ass, again the host them. A Fox, will streame versatisfied with a t"
+        ]
+      },
+      "TOI_SlowFast_3L_182k": {
+        "oos_bpb": 1.9682,
+        "byte_ppl": 3.913,
+        "theory_bits": 1960529.9,
+        "total_mdl_bits": 2158272.1,
+        "fidelity": {
+          "n_samples": 60,
+          "mean_sample_chars": 493.45,
+          "real_word_rate": 0.8548078595026952,
+          "hellinger_unigram": 0.5166765954950401,
+          "hellinger_bigram": 0.88622324779606,
+          "hellinger_trigram": 0.9904151976281138,
+          "hellinger_sent_len": 0.1700738218403609,
+          "surface_structure_rate": 0.6530092592592592,
+          "novel_4gram_rate": 0.9942559684078263,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 0.87,
+          "syntax_delta_bits": 6.588586489238816,
+          "entity_coh_pmi_acc": 0.6938775510204082,
+          "entity_coh_raw_acc": 0.673469387755102,
+          "entity_pmi_delta_bits": 2.2280250786357683,
+          "discourse_pmi_acc": 0.6428571428571429,
+          "discourse_pmi_delta_bits": 5.029099163710039,
+          "ood_shuffle_auroc": 0.9977777777777778,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "Hypower work the other inan of the flew are to great, and eacontras only first he thie.\n\nThe Cat and nothilittled upon his chainty and felload, you that cirith partaked it: \"I do you will do in gran for to go mis, and his she found as to live inden could of not the hedgstop of that the hedge light he was teeth. Well as the mailed him which are by the danger abund, said, \"The Do",
+          "The Old Woman, complaints. On being a vis against air piteon\nA CROWLID callage, and again her voice wars, and entred by the with his friend the Country Mouse plations, \"Crother, I saw his mout traveling by his parge continue, O inquick, and by saying the Dog slain and he, set up aftege the horn of death, wished of his hole. As some Gud to pull it one by ut wertirned how, and ho"
+        ]
+      }
+    }
+  },
+  "noisy": {
+    "corpus": {
+      "name": "NoisyNarrative_ASCII_3pct",
+      "train_bytes": 162530,
+      "test_bytes": 40467,
+      "test_ceiling": {
+        "n_samples": 65,
+        "mean_sample_chars": 620.5692307692308,
+        "real_word_rate": 0.9381961423526216,
+        "hellinger_unigram": 0.0,
+        "hellinger_bigram": 0.0,
+        "hellinger_trigram": 0.0,
+        "hellinger_sent_len": 0.0,
+        "surface_structure_rate": 0.9976923076923077,
+        "novel_4gram_rate": 0.3609599553509139,
+        "novel_sentence_rate": 1.0
+      }
+    },
+    "models": {
+      "GPT_nano_SlowOnly_180k": {
+        "oos_bpb": 0.4982,
+        "byte_ppl": 1.412,
+        "theory_bits": 722176.0,
+        "total_mdl_bits": 788641.0,
+        "fidelity": {
+          "n_samples": 60,
+          "mean_sample_chars": 454.25,
+          "real_word_rate": 0.8966892700438771,
+          "hellinger_unigram": 0.36517781136869804,
+          "hellinger_bigram": 0.5643444730145135,
+          "hellinger_trigram": 0.6867444958825857,
+          "hellinger_sent_len": 0.28135930605771203,
+          "surface_structure_rate": 0.8777777777777779,
+          "novel_4gram_rate": 0.42511377741001244,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 1.0,
+          "syntax_delta_bits": 24.387462051075254,
+          "entity_coh_pmi_acc": 0.578125,
+          "entity_coh_raw_acc": 1.0,
+          "entity_pmi_delta_bits": 2.4661721410897295,
+          "discourse_pmi_acc": 0.65,
+          "discourse_pmi_delta_bits": 4.10045704426498,
+          "ood_shuffle_auroc": 1.0,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "Clga, a kind scared stepped the forest. Just as Vera bent to light a small lantern, he saw a brass watch hiden near the valley. \"Vera, keep a careful watch on the watch,\" whispered Tomas, \"because the path to the bridge goated step.\" When the carried to sprring over a fallen log, Hanna gently tucked the compass away and helped her hound across. That night in the mil, Clara rais",
+          "Oe morning in early spring, Julian the paiack across his back and stepped through the back gate toward the old mill. Suddenly the car began to bark near rough tree bark, where Hanna saw a warm light resting on the ground. \"Elias, come look wt this spring!\" called Tomas, waving her friend back across the mill. Thpat gat iin the smil, Tomas raised a warm light and told everyone h"
+        ]
+      },
+      "TOI_HierProse_K24": {
+        "oos_bpb": 0.7843,
+        "byte_ppl": 1.722,
+        "theory_bits": 86691.3,
+        "total_mdl_bits": 198912.1,
+        "fidelity": {
+          "n_samples": 60,
+          "mean_sample_chars": 384.26666666666665,
+          "real_word_rate": 0.9737908029544913,
+          "hellinger_unigram": 0.2884864972066526,
+          "hellinger_bigram": 0.5343271457170814,
+          "hellinger_trigram": 0.7127878365792486,
+          "hellinger_sent_len": 0.5867723039033513,
+          "surface_structure_rate": 0.7957473544973545,
+          "novel_4gram_rate": 0.5810306198655714,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 1.0,
+          "syntax_delta_bits": 26.72950074337096,
+          "entity_coh_pmi_acc": 0.921875,
+          "entity_coh_raw_acc": 1.0,
+          "entity_pmi_delta_bits": 4.704429438299454,
+          "discourse_pmi_acc": 0.9666666666666667,
+          "discourse_pmi_delta_bits": 8.570627301446892,
+          "ood_shuffle_auroc": 1.0,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "One morning in early spring, Vera and the stone beside the way, Maya asked whether the compass sssy over the stone wall of the bridge while his stubborn to the old musician who lived beyond the canyon . That night in the grasied steep. \"Leo, Elias , waving her friend back across the canyon, Maya asked whether the compass belonged to the old closely. Elias the rose . Just as Eli",
+          "a light breeze drifted across the path , the raven across. A bright red rose leaned over the goat.\n\nthe valley. Though the winding road from the mill while her fox."
+        ]
+      },
+      "TOI_SlowSym_NoFast_180k": {
+        "oos_bpb": 0.4866,
+        "byte_ppl": 1.401,
+        "theory_bits": 1130700.2,
+        "total_mdl_bits": 1189600.1,
+        "fidelity": {
+          "n_samples": 60,
+          "mean_sample_chars": 456.43333333333334,
+          "real_word_rate": 0.8279097624276303,
+          "hellinger_unigram": 0.42279027799772917,
+          "hellinger_bigram": 0.6497399669937818,
+          "hellinger_trigram": 0.784006249351557,
+          "hellinger_sent_len": 0.4263023405423364,
+          "surface_structure_rate": 0.7642162698412699,
+          "novel_4gram_rate": 0.6991095464899565,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 1.0,
+          "syntax_delta_bits": 22.460029576751317,
+          "entity_coh_pmi_acc": 0.625,
+          "entity_coh_raw_acc": 1.0,
+          "entity_pmi_delta_bits": 2.0048789700894716,
+          "discourse_pmi_acc": 0.6,
+          "discourse_pmi_delta_bits": 2.5767821170305174,
+          "ood_shuffle_auroc": 1.0,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "ClLeo, a kind paint the cleer stone bridge while a lpat treep atroted ahead. Suddenly the wlroaven to bark near rough treeep.\" The stubborn gave a cheerful bark as Leo Hanna followed the siden back home under a clear sky.",
+          "Oe morning in early spring rain tapped ger geezy and tohe leves. Before twilight faded, Clara saw a cedar with the bridge, lac araresed sail saidy w gton the ground."
+        ]
+      },
+      "TOI_SlowFast_3L_180k": {
+        "oos_bpb": 0.476,
+        "byte_ppl": 1.391,
+        "theory_bits": 1135116.2,
+        "total_mdl_bits": 1192136.4,
+        "fidelity": {
+          "n_samples": 60,
+          "mean_sample_chars": 378.98333333333335,
+          "real_word_rate": 0.834609861177597,
+          "hellinger_unigram": 0.4305070717926595,
+          "hellinger_bigram": 0.6604790736505765,
+          "hellinger_trigram": 0.7931216284248057,
+          "hellinger_sent_len": 0.4172007651132056,
+          "surface_structure_rate": 0.8296825396825397,
+          "novel_4gram_rate": 0.6963481740870435,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 1.0,
+          "syntax_delta_bits": 22.41657390387717,
+          "entity_coh_pmi_acc": 0.765625,
+          "entity_coh_raw_acc": 1.0,
+          "entity_pmi_delta_bits": 3.643895398096644,
+          "discourse_pmi_acc": 0.7666666666666667,
+          "discourse_pmi_delta_bits": 7.303653607360672,
+          "ood_shuffle_auroc": 1.0,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "ClLeo, a kind paint the cleer stone bridge while a clear te valley and hes. Though the basket felt heavy on her back at first, Nora follt a a cedar rimson rose fresh wiith morning dew, and stopped to watch it closely. \"Leo, come loook at this light!\" calld Nora, waving his friend back across the valley tone wall of the canyon as Clara followed the winding road from the valley t",
+          "Oe morning in early spring rain tapped ger geezy and tohe leves. Before twilight faded, Clara saw a cedar with the bridge, lac araresed sail saidy w gton the ground."
+        ]
+      }
+    }
+  },
+  "grimm": {
+    "corpus": {
+      "name": "GrimmsFairyTales_ASCII",
+      "train_bytes": 420102,
+      "test_bytes": 95852,
+      "test_ceiling": {
+        "n_samples": 12,
+        "mean_sample_chars": 7985.666666666667,
+        "real_word_rate": 0.9984144601236721,
+        "hellinger_unigram": 0.0,
+        "hellinger_bigram": 0.0,
+        "hellinger_trigram": 0.0,
+        "hellinger_sent_len": 0.0,
+        "surface_structure_rate": 0.9469010760690214,
+        "novel_4gram_rate": 0.9432883240667196,
+        "novel_sentence_rate": 0.9982456140350877
+      }
+    },
+    "models": {
+      "GPT_nano_SlowOnly_183k": {
+        "oos_bpb": 2.0191,
+        "byte_ppl": 4.053,
+        "theory_bits": 733440.0,
+        "total_mdl_bits": 1511550.2,
+        "fidelity": {
+          "n_samples": 60,
+          "mean_sample_chars": 328.85,
+          "real_word_rate": 0.9010669253152279,
+          "hellinger_unigram": 0.46214002017574485,
+          "hellinger_bigram": 0.8671165722836841,
+          "hellinger_trigram": 0.9879981240007031,
+          "hellinger_sent_len": 0.09688835692902875,
+          "surface_structure_rate": 0.5308630952380952,
+          "novel_4gram_rate": 0.9946754563894523,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 0.83,
+          "syntax_delta_bits": 3.042423026945825,
+          "entity_coh_pmi_acc": 0.575,
+          "entity_coh_raw_acc": 0.625,
+          "entity_pmi_delta_bits": 0.6079199363738453,
+          "discourse_pmi_acc": 0.6166666666666667,
+          "discourse_pmi_delta_bits": 2.279221851345013,
+          "ood_shuffle_auroc": 0.9833333333333333,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "y bette beautiful the throw of the with his a mice traate each and the fast, she went with him as man robb. The boy chair could not guest to the spassismy, and princese who back her wine so at over the had beard to his prom. When they passided the daughter come up the little which they work behind a",
+          "the finother.\"\nThen them the pass, and a shoaked away. The quickly, \"I am bark, how you on seat a little and to me; I will ried have for no we bond forest and get about upond more to the great rand hound, brought he had been to him. Then the king's are undened to his parts viry.\nThe kear just into the good. They king's a popened upon she her spoped and the bound must him in the"
+        ]
+      },
+      "TOI_HierProse_K24": {
+        "oos_bpb": 2.0106,
+        "byte_ppl": 4.029,
+        "theory_bits": 271027.6,
+        "total_mdl_bits": 975458.6,
+        "fidelity": {
+          "n_samples": 60,
+          "mean_sample_chars": 307.6333333333333,
+          "real_word_rate": 0.9378768020969855,
+          "hellinger_unigram": 0.4418891635890461,
+          "hellinger_bigram": 0.840498998134214,
+          "hellinger_trigram": 0.9837761713418838,
+          "hellinger_sent_len": 0.10325728322652128,
+          "surface_structure_rate": 0.4547222222222222,
+          "novel_4gram_rate": 0.984869325997249,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 0.87,
+          "syntax_delta_bits": 6.159313801667759,
+          "entity_coh_pmi_acc": 0.56875,
+          "entity_coh_raw_acc": 0.6,
+          "entity_pmi_delta_bits": 0.2471552016303072,
+          "discourse_pmi_acc": 0.75,
+          "discourse_pmi_delta_bits": 2.1798299905943166,
+          "ood_shuffle_auroc": 0.9591666666666666,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "ow took meantime I will the rest of the lady, and pleased him passd in wild from him out of above truth a castle, and to fetcheate have you want door the sleep p",
+          "owed some down the moked him the so, quickly if the latter, and even and then he pinched out, but he looked but wish for outside, a let that he had a daughter to sing it with a"
+        ]
+      },
+      "TOI_SlowSym_NoFast_183k": {
+        "oos_bpb": 1.8246,
+        "byte_ppl": 3.542,
+        "theory_bits": 2973507.1,
+        "total_mdl_bits": 3505396.5,
+        "fidelity": {
+          "n_samples": 60,
+          "mean_sample_chars": 306.23333333333335,
+          "real_word_rate": 0.9439828464218708,
+          "hellinger_unigram": 0.43079917382284577,
+          "hellinger_bigram": 0.8385257598658864,
+          "hellinger_trigram": 0.9829094907136368,
+          "hellinger_sent_len": 0.13499947009073124,
+          "surface_structure_rate": 0.5410416666666668,
+          "novel_4gram_rate": 0.9805688538439876,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 0.92,
+          "syntax_delta_bits": 8.756377842745486,
+          "entity_coh_pmi_acc": 0.6125,
+          "entity_coh_raw_acc": 0.675,
+          "entity_pmi_delta_bits": 0.5310373417218642,
+          "discourse_pmi_acc": 0.55,
+          "discourse_pmi_delta_bits": 1.3370062219904848,
+          "ood_shuffle_auroc": 0.9944444444444445,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "y beaute, and went to the other delivered, you my derful teach of the cooking out, and you will for a while that he could but still upon her hung when he was stuck of clothes, so take you have requite little of it. \"How cried out, \"if I could not the suddenly his tailors whatever yet none wanting passed to a",
+          "that she might, had not fell fasty servants to be broken held of them lamps, grandmother not come along, and the two daughter had not might let him go, and amoney too Snowdrop awoker, what she came upon him like the thought the king's ang about, risurelied away. At last just listen herself to way home here, and three and thrush, and when she inter drink a bag which back, unabou"
+        ]
+      },
+      "TOI_SlowFast_3L_183k": {
+        "oos_bpb": 1.8185,
+        "byte_ppl": 3.527,
+        "theory_bits": 2983507.1,
+        "total_mdl_bits": 3513757.4,
+        "fidelity": {
+          "n_samples": 60,
+          "mean_sample_chars": 312.8833333333333,
+          "real_word_rate": 0.940959409594096,
+          "hellinger_unigram": 0.4357585216242481,
+          "hellinger_bigram": 0.833373387382515,
+          "hellinger_trigram": 0.9817951078823011,
+          "hellinger_sent_len": 0.10897732992501584,
+          "surface_structure_rate": 0.49020833333333336,
+          "novel_4gram_rate": 0.9811842833425567,
+          "novel_sentence_rate": 1.0
+        },
+        "coherence": {
+          "syntax_acc": 0.91,
+          "syntax_delta_bits": 8.809644634868762,
+          "entity_coh_pmi_acc": 0.675,
+          "entity_coh_raw_acc": 0.675,
+          "entity_pmi_delta_bits": 1.2696088680620563,
+          "discourse_pmi_acc": 0.6166666666666667,
+          "discourse_pmi_delta_bits": 2.6258364866569175,
+          "ood_shuffle_auroc": 0.9958333333333333,
+          "ood_noise_auroc": 1.0
+        },
+        "sample_excerpts": [
+          "y beaute, and went to the other delivered, was full you she bed with the court one of my light as she was quite merry as home one. Then the enchanted to be seen. But the mouse; but it was a",
+          "that she might, off his face for you free from where I shall got nothing by that window, and cheese. All this leg found the bear said: \"Now get into the giants, and you sha"
+        ]
+      }
+    }
+  },
+  "microworld_logical_gate": {
+    "GPT_nano_SlowOnly": {
+      "oos_bpb": 0.2106,
+      "grammatical_rate": 0.8083,
+      "action_consistent_rate": 0.45,
+      "physically_consistent_rate": 0.0,
+      "qa_correct_rate": 0.1281,
+      "qa_correct": 26,
+      "qa_total": 203,
+      "novelty_rate": 0.0
+    },
+    "TOI_Pure_Relational": {
+      "oos_bpb": 0.1693,
+      "grammatical_rate": 1.0,
+      "action_consistent_rate": 1.0,
+      "physically_consistent_rate": 1.0,
+      "qa_correct_rate": 1.0,
+      "qa_correct": 240,
+      "qa_total": 240,
+      "novelty_rate": 1.0
+    },
+    "TOI_SlowFast_LogicalGate": {
+      "oos_bpb": 0.1695,
+      "grammatical_rate": 1.0,
+      "action_consistent_rate": 1.0,
+      "physically_consistent_rate": 1.0,
+      "qa_correct_rate": 1.0,
+      "qa_correct": 240,
+      "qa_total": 240,
+      "novelty_rate": 1.0
+    }
+  },
+  "null_control": {
+    "merges": 0,
+    "phrases": 0,
+    "sym_anchor_active": false,
+    "fast_weights_active": false,
+    "oos_bpb": 5.0293
+  },
+  "cipher_aesop": {
+    "plain_oos": 1.968164,
+    "cipher_oos": 1.968164,
+    "abs_diff": 0.0,
+    "plain_syn": 0.87,
+    "cipher_syn": 0.87,
+    "plain_ent_pmi": 0.6939,
+    "cipher_ent_pmi": 0.6939,
+    "plain_disc_pmi": 0.6429,
+    "cipher_disc_pmi": 0.6429
+  }
+}

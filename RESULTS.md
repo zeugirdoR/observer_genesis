@@ -1,6 +1,6 @@
 # `observer_genesis` — Complete Empirical & Symbolic Ledger (`RESULTS.md`)
 
-All results below are generated directly from clean, reproducible runs of `verify_foundations.py`, `experiments/run_ablation.py`, `experiments/run_spacetime_1plus3.py`, `experiments/run_regime_shift.py`, `experiments/run_language_genesis.py`, `experiments/run_prose_genesis.py`, and `experiments/run_phase4_synthesis.py`, with raw JSON outputs preserved in `experiments/*.json`.
+All results below are generated directly from clean, reproducible runs of `verify_foundations.py`, `experiments/run_ablation.py`, `experiments/run_spacetime_1plus3.py`, `experiments/run_regime_shift.py`, `experiments/run_language_genesis.py`, `experiments/run_prose_genesis.py`, `experiments/run_phase4_synthesis.py`, `experiments/run_toi_transformer.py`, and `experiments/run_redteam_spacetime.py`, with raw JSON outputs preserved in `experiments/*.json`.
 
 ---
 
@@ -260,3 +260,44 @@ Added Pass-2 recursive multi-word structural phrase Blackboard macros (keeping b
 4. **Exp 3.4 — Real-Prose Theorem 6.1 $(1+3)$ Concept-Spacetime Pincer (`24` observers, $d \in \{1..8\}$):**
    - **`AesopsFables_ASCII` ($r_H: 1.0 \to 0.04$):** `Bare_Prose_MDL` climbs to **`d = 6`** (`{6: 24}`); `Prose_Attractive_Only` stays at `d = 6`; `Prose_UV_Packing_Only` and **`Prose_Pure_TOI_Pincer`** lock **`24/24` (`100%`) on `d = 3 (D = 1+3)`**.
    - **`GrimmsFairyTales_ASCII` (Physical UV Scale Crossover):** `Bare_Prose_MDL` climbs to **`d = 8`** (`{8: 24}`); at finite horizon $r_H = 0.04$, Grimm's stronger 549-bit prose pull from `d=3 -> d=4` exceeds the 225-bit UV term (`d = 4`, `{4: 24}`); deepening the UV limit to $r_H = 0.01 \to 0.005$ cleanly crosses over to **`d = 3 (D = 1+3)`** (`E(d=3) = 27,889.3` invariant vs `E(d=4) = 28,404.1 -> 29,304.1` and `E(d=5) = 277k -> 1.03M`).
+
+
+---
+
+## 8. Phase 5 — Neuro-Symbolic `TOI + Transformer` Slow/Fast Hybrid & 7-Attack Red-Team Spacetime Audit
+
+### Pillar 1 — Byte-Synchronized `TOI + Transformer` 4-Way Slow/Fast Ablation (`experiments/run_toi_transformer.py`, `toi_transformer_results.json`)
+
+| Corpus | Model | OOS (b/B) | Theory Bits | Total MDL | RealW% | `dH2` | Struct% | Syn% | EntPMI% | DiscPMI% | OOD_N |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`AesopsFables_ASCII`** *(154 KB / 35 KB)* | `GPT_nano_SlowOnly_182k` | `2.2882` | `731,904` | `1,055,799` | `74.1%` | `0.918` | `71.0%` | `77.0%` | `51.0%` | `44.6%` | `1.000` |
+| | `TOI_HierProse_K24` | `2.1994` | **`116,930`** | **`408,790`** | **`87.3%`** | `0.890` | `72.9%` | **`90.0%`** | `64.3%` | **`83.9%`** | `1.000` |
+| | `TOI_SlowSym_NoFast_182k` | `1.9779` | `1,951,646` | `2,150,629` | `84.5%` | `0.887` | **`74.8%`** | `88.0%` | `51.0%` | `50.0%` | `1.000` |
+| | **`TOI_SlowFast_3L_182k`** | **`1.9682`** | `1,960,530` | `2,158,272` | `85.5%` | **`0.886`** | `65.3%` | `87.0%` | **`69.4%`** | `64.3%` | `1.000` |
+| **`NoisyNarrative_3pct`** *(163 KB / 40 KB)* | `GPT_nano_SlowOnly_180k` | `0.4982` | `722,176` | `788,641` | `89.7%` | `0.564` | **`87.8%`** | `100.0%` | `57.8%` | `65.0%` | `1.000` |
+| | `TOI_HierProse_K24` | `0.7843` | **`86,691`** | **`198,912`** | **`97.4%`** | **`0.534`** | `79.6%` | `100.0%` | **`92.2%`** | **`96.7%`** | `1.000` |
+| | `TOI_SlowSym_NoFast_180k` | `0.4866` | `1,130,700` | `1,189,600` | `82.8%` | `0.650` | `76.4%` | `100.0%` | `62.5%` | `60.0%` | `1.000` |
+| | **`TOI_SlowFast_3L_180k`** | **`0.4760`** | `1,135,116` | `1,192,136` | `83.5%` | `0.660` | `83.0%` | **`100.0%`** | `76.6%` | `76.7%` | `1.000` |
+| **`GrimmsFairyTales_ASCII`** *(420 KB / 96 KB)* | `GPT_nano_SlowOnly_183k` | `2.0191` | `733,440` | `1,511,550` | `90.1%` | `0.867` | `53.1%` | `83.0%` | `57.5%` | `61.7%` | `1.000` |
+| | `TOI_HierProse_K24` | `2.0106` | **`271,028`** | **`975,459`** | `93.8%` | `0.840` | `45.5%` | `87.0%` | `56.9%` | **`75.0%`** | `1.000` |
+| | `TOI_SlowSym_NoFast_183k` | `1.8246` | `2,973,507` | `3,505,397` | **`94.4%`** | `0.839` | **`54.1%`** | **`92.0%`** | `61.3%` | `55.0%` | `1.000` |
+| | **`TOI_SlowFast_3L_183k`** | **`1.8185`** | `2,983,507` | `3,513,757` | `94.1%` | **`0.833`** | `49.0%` | `91.0%` | **`67.5%`** | `61.7%` | `1.000` |
+
+- **`MicroWorld_ASCII` Logical Fast-Weight Gate (`120` sampled stories, fairly `\n\n`-primed):**
+  - `GPT_nano_SlowOnly`: `OOS = 0.2106`, `Gram = 80.8%`, `ActOK = 45.0%`, `0-Halluc = 0.0%`, `QA = 12.8% (26/203)`, `Novel = 0.0%`
+  - `TOI_Pure_Relational`: `OOS = 0.1693`, `Gram = 100.0%`, `ActOK = 100.0%`, `0-Halluc = 100.0%`, `QA = 100.0% (240/240)`, `Novel = 100.0%`
+  - **`TOI_SlowFast_LogicalGate`**: **`OOS = 0.1695`**, **`Gram = 100.0%`**, **`ActOK = 100.0%`**, **`0-Halluc = 100.0%`**, **`QA = 100.0% (240/240)`**, **`Novel = 100.0%`**
+- **Null Control & Exact Bit-for-Bit Cipher Invariance:**
+  - `RandomASCII_Null`: `merges = 0`, `phrases = 0`, `sym_anchor = False`, `fast_weights = False`, `OOS = 5.0293` (true `5.0000`).
+  - `Cipher Aesop`: `OOS = 1.968164` vs plain `1.968164` (**`|diff| = 0.00e+00`**!), `Syn = 87.0%` (`87.0%`), `EntPMI = 69.4%` (`69.4%`), `DiscPMI = 64.3%` (`64.3%`).
+
+### Pillar 2 — 7-Attack Adversarial Red-Team Spacetime Audit (`experiments/run_redteam_spacetime.py`, `redteam_spacetime_results.json`)
+
+See [RED_TEAM_VERDICT.md](RED_TEAM_VERDICT.md) for the complete hostile referee breakdown:
+- **Attack 1 (`R^p` UV Sensitivity):** $2p - D$ yields `R^1 -> []`, `R^2 -> [3]`, `R^3 -> [3, 4, 5]` — `4` is `2p`, not hardcoded, but `p=2` is a geometric postulate.
+- **Attack 2 (`nu`-Uniqueness):** `(1, d)` signature holds for all $\nu \in (0, 1)$; self-duality $\nu = \delta = 1/2$ uniquely fixes $c_{1/2} = 1$; local parameter cone $\neq$ global `SO(1,3)` General Relativity.
+- **Attack 3 (Serialization & 4D Stress):** Exact recovery on `3D (1,3,15)` (`1.0000 -> 0.5022`) and `4D (1,2,6,18)` (`0.9400 -> 0.3942`); clean Red-Team hit on `3D_Scrambled_Coordinates` (`1.0121 -> 1.0174`).
+- **Attack 4 (Blind Arrow of Time):** `Reversible_Markov1` `~0` arrow (`-22.5` bits); `Irreversible_CA_Rule110` `+176.1` bits (`0.2808 -> 0.3392`); `Aesop_English_Prose` `+1,260.5` bits (`2.1994 -> 2.2097`).
+- **Attack 5 (Coordinate-Free Emergent Space From 100% Scrambled Observers):** Exact `F1 = 1.0000`, `GeoCorr = 1.0000` on `1D_Ring_24`, `2D_Torus_5x5`, `3D_Torus_3x3x3`, and `4D_Hypercube_2x2x2x2`; clean non-manifold rejection on `Random_4Regular` (`plaq = 0.092`); exposed phase boundary on `2D_Torus_Frozen_Ferromagnet` (`z*J = 3.20 >> J_c`, `F1 = 0.0392`).
+- **Attack 6 (Proper-Time Audit):** Exact cipher invariance (`1.716932 rad`, `|err| = 0.00e+00`) and Fisher-Rao triangle inequality (`2431.18 >= 1.3890`), downgraded explicitly from physical gravitational redshift.
+- **Attack 7 (UV Phase Diagram `r_H = 1.0 -> 0.001`):** Bare MDL tracks `d = 1, 6, 8, 4`; Theorem 6.1 pinches Vacuum (`3`), Aesop (`r_H <= 0.04`), Grimm (`r_H <= 0.02`), and Adversarial `+1,500`-bit 4D Pull (`r_H <= 0.005`) to `d = 3 (D = 1+3)`.
