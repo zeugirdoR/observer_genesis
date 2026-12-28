@@ -1,0 +1,816 @@
+{
+  "part1_aesop_pruned": {
+    "models": {
+      "GPT_nano_SlowOnly_182k": {
+        "oos_bpb": 2.2882,
+        "theory_bits": 731904.0,
+        "total_mdl_bits": 1055799.1,
+        "real_word_rate": 0.7396,
+        "dH2": 0.9221,
+        "struct_rate": 0.7438,
+        "syntax_acc": 0.77,
+        "ent_pmi_acc": 0.5306,
+        "disc_pmi_acc": 0.5179
+      },
+      "TOI_HierProse_K24": {
+        "oos_bpb": 2.1994,
+        "theory_bits": 116930.2,
+        "total_mdl_bits": 408790.3,
+        "real_word_rate": 0.8702,
+        "dH2": 0.8933,
+        "struct_rate": 0.7279,
+        "syntax_acc": 0.9,
+        "ent_pmi_acc": 0.6429,
+        "disc_pmi_acc": 0.8393
+      },
+      "TOI_SlowPrunedSym_182k": {
+        "oos_bpb": 2.201,
+        "theory_bits": 802333.7,
+        "total_mdl_bits": 1114337.8,
+        "real_word_rate": 0.7927,
+        "dH2": 0.9123,
+        "struct_rate": 0.7181,
+        "syntax_acc": 0.79,
+        "ent_pmi_acc": 0.4898,
+        "disc_pmi_acc": 0.5357
+      },
+      "TOI_SlowFast_Pruned_182k": {
+        "oos_bpb": 2.1731,
+        "theory_bits": 809161.7,
+        "total_mdl_bits": 1116832.2,
+        "real_word_rate": 0.7879,
+        "dH2": 0.9114,
+        "struct_rate": 0.7308,
+        "syntax_acc": 0.78,
+        "ent_pmi_acc": 0.898,
+        "disc_pmi_acc": 0.875
+      }
+    }
+  },
+  "part1_grimm_pruned": {
+    "models": {
+      "GPT_nano_SlowOnly_183k": {
+        "oos_bpb": 2.0191,
+        "theory_bits": 733440.0,
+        "total_mdl_bits": 1511550.2,
+        "real_word_rate": 0.889,
+        "dH2": 0.8746,
+        "struct_rate": 0.5197,
+        "syntax_acc": 0.83,
+        "ent_pmi_acc": 0.5875,
+        "disc_pmi_acc": 0.5333
+      },
+      "TOI_HierProse_K24": {
+        "oos_bpb": 2.0106,
+        "theory_bits": 271027.6,
+        "total_mdl_bits": 975458.6,
+        "real_word_rate": 0.9381,
+        "dH2": 0.8473,
+        "struct_rate": 0.4727,
+        "syntax_acc": 0.87,
+        "ent_pmi_acc": 0.5687,
+        "disc_pmi_acc": 0.75
+      },
+      "TOI_SlowPrunedSym_183k": {
+        "oos_bpb": 1.9612,
+        "theory_bits": 878454.6,
+        "total_mdl_bits": 1616499.5,
+        "real_word_rate": 0.9086,
+        "dH2": 0.864,
+        "struct_rate": 0.512,
+        "syntax_acc": 0.87,
+        "ent_pmi_acc": 0.5,
+        "disc_pmi_acc": 0.5667
+      },
+      "TOI_SlowFast_Pruned_183k": {
+        "oos_bpb": 1.9527,
+        "theory_bits": 888566.6,
+        "total_mdl_bits": 1623868.3,
+        "real_word_rate": 0.9183,
+        "dH2": 0.8622,
+        "struct_rate": 0.4855,
+        "syntax_acc": 0.87,
+        "ent_pmi_acc": 0.625,
+        "disc_pmi_acc": 0.65
+      }
+    }
+  },
+  "part2_sherlock_holmes": {
+    "models": {
+      "GPT_nano_block384": {
+        "oos_bpb": 2.1507,
+        "theory_bits": 737536.0,
+        "total_mdl_bits": 1585014.8,
+        "real_word_rate": 0.8134,
+        "dH2": 0.8863,
+        "syntax_acc": 0.85,
+        "sample_excerpt": "\" slippon that not stil able, as that it is on the work him of the such bestreparess them glood upon the citaction of sisto the ogentled in the cution which her was givents ploss of right and little every the settle. A protion discrible son's place his firse, which a perculed out"
+      },
+      "GPT_nano_LongCtx_block768": {
+        "oos_bpb": 2.6991,
+        "theory_bits": 835840.0,
+        "total_mdl_bits": 1939755.9,
+        "real_word_rate": 0.622,
+        "dH2": 0.9537,
+        "syntax_acc": 0.73,
+        "sample_excerpt": "0 him dot thit that hout I not but you the and hap my beack and the proup ond beandse w known the dar ninds the the marle it at the imout mon fork mintwaing on. At but whas I was siday the lid mong derom. \"Mr. \"\n\"No?\"\n\"No, you manked hall aving,\" he cand but of you tou sive faner"
+      },
+      "TOI_HierProse_K12": {
+        "oos_bpb": 2.0854,
+        "theory_bits": 232180.0,
+        "total_mdl_bits": 977901.9,
+        "real_word_rate": 0.9273,
+        "dH2": 0.8509,
+        "syntax_acc": 0.9,
+        "sample_excerpt": "s. night, it is the woman, I know at as my business towards member the delicacy a whip newly. Then heel, where I suppose that in deep she rushed in a hurried no signs said he. 'You have when he your own a corner of the haband! Sherlock Holmes when you dimprised you, and then stal"
+      },
+      "TOI_SlowSym_NoFast": {
+        "oos_bpb": 2.0674,
+        "theory_bits": 892544.4,
+        "total_mdl_bits": 1689690.9,
+        "real_word_rate": 0.8565,
+        "dH2": 0.8727,
+        "syntax_acc": 0.85,
+        "sample_excerpt": "0loping the best for wood--again. Holmes, he had called silent only profind gesturning exculiated state, with sing shall she said. I could return. And your visitory your monock in which was could be every the heard I was uncountry, who is able, it is to come, folk a smere, and th"
+      },
+      "TOI_SlowFast_Pruned_184k": {
+        "oos_bpb": 2.0402,
+        "theory_bits": 897288.4,
+        "total_mdl_bits": 1687748.0,
+        "real_word_rate": 0.8595,
+        "dH2": 0.8763,
+        "syntax_acc": 0.84,
+        "sample_excerpt": "0loping the best for wood--again. Holmes, he had called silent only profind gesturning exculiated state, with sing his week that I have that the Lestrade instable like in onches of sightened in a prother, the heard I was uncountry, who is able, it is to come, folk a smere, and th"
+      }
+    },
+    "distance_curve_all": {
+      "GPT_nano_block384": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.4444,
+          "raw_acc": 0.6667,
+          "pmi_delta_bits": -0.728
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.4722,
+          "raw_acc": 0.4167,
+          "pmi_delta_bits": -0.301
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.4167,
+          "raw_acc": 0.6944,
+          "pmi_delta_bits": -1.763
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.6944,
+          "pmi_delta_bits": -0.044
+        }
+      },
+      "GPT_nano_LongCtx_block768": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.4444,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": -0.02
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.5278,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": 0.03
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.3889,
+          "raw_acc": 0.6944,
+          "pmi_delta_bits": -0.928
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 0.5278,
+          "raw_acc": 0.6389,
+          "pmi_delta_bits": 0.904
+        }
+      },
+      "TOI_HierProse_K12": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.75,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": 0.974
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.7222,
+          "raw_acc": 0.4444,
+          "pmi_delta_bits": 0.24
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.5278,
+          "raw_acc": 0.8333,
+          "pmi_delta_bits": 0.308
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 0.625,
+          "raw_acc": 0.6667,
+          "pmi_delta_bits": 0.058
+        }
+      },
+      "TOI_SlowSym_NoFast": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.5278,
+          "raw_acc": 0.6667,
+          "pmi_delta_bits": 0.067
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.4167,
+          "raw_acc": 0.4722,
+          "pmi_delta_bits": -0.397
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.3889,
+          "raw_acc": 0.75,
+          "pmi_delta_bits": -0.497
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 0.4167,
+          "raw_acc": 0.6667,
+          "pmi_delta_bits": 0.028
+        }
+      },
+      "TOI_SlowFast_Pruned_184k": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.8889,
+          "raw_acc": 0.75,
+          "pmi_delta_bits": 3.693
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.8889,
+          "raw_acc": 0.6944,
+          "pmi_delta_bits": 4.546
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.8333,
+          "raw_acc": 0.8333,
+          "pmi_delta_bits": 2.937
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 0.8056,
+          "raw_acc": 0.75,
+          "pmi_delta_bits": 1.791
+        }
+      }
+    },
+    "distance_curve_oov": {
+      "GPT_nano_block384": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": 0.574
+        },
+        "420-740B": {
+          "n": 32,
+          "pmi_acc": 0.5625,
+          "raw_acc": 0.625,
+          "pmi_delta_bits": 0.872
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.5556,
+          "raw_acc": 0.4167,
+          "pmi_delta_bits": 0.111
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 0.4722,
+          "raw_acc": 0.5556,
+          "pmi_delta_bits": 0.409
+        }
+      },
+      "GPT_nano_LongCtx_block768": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.5278,
+          "raw_acc": 0.6389,
+          "pmi_delta_bits": -0.691
+        },
+        "420-740B": {
+          "n": 32,
+          "pmi_acc": 0.4375,
+          "raw_acc": 0.6562,
+          "pmi_delta_bits": -0.8
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.5278,
+          "raw_acc": 0.4722,
+          "pmi_delta_bits": 0.225
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 0.4722,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": -0.858
+        }
+      },
+      "TOI_HierProse_K12": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.625,
+          "raw_acc": 0.6944,
+          "pmi_delta_bits": 0.208
+        },
+        "420-740B": {
+          "n": 32,
+          "pmi_acc": 0.5781,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": -0.225
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.5972,
+          "raw_acc": 0.4444,
+          "pmi_delta_bits": 0.324
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 0.6806,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": 0.171
+        }
+      },
+      "TOI_SlowSym_NoFast": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.4167,
+          "raw_acc": 0.5278,
+          "pmi_delta_bits": -0.197
+        },
+        "420-740B": {
+          "n": 32,
+          "pmi_acc": 0.4062,
+          "raw_acc": 0.5625,
+          "pmi_delta_bits": -0.514
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.5556,
+          "raw_acc": 0.4444,
+          "pmi_delta_bits": 0.528
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 0.4444,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": 0.14
+        }
+      },
+      "TOI_SlowFast_Pruned_184k": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.9722,
+          "raw_acc": 0.8056,
+          "pmi_delta_bits": 9.124
+        },
+        "420-740B": {
+          "n": 32,
+          "pmi_acc": 0.8438,
+          "raw_acc": 0.8438,
+          "pmi_delta_bits": 7.044
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.9722,
+          "raw_acc": 0.6667,
+          "pmi_delta_bits": 7.205
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 0.9444,
+          "raw_acc": 0.75,
+          "pmi_delta_bits": 6.029
+        }
+      }
+    },
+    "fact_binding_curve": null
+  },
+  "part3_long_chapter_memory": {
+    "models": {
+      "GPT_nano_block384": {
+        "oos_bpb": 0.5261,
+        "theory_bits": 724736.0,
+        "total_mdl_bits": 736810.6,
+        "real_word_rate": 0.9204,
+        "dH2": 0.4011,
+        "syntax_acc": 0.98,
+        "sample_excerpt": "Lathat at afternoon, El asiarrived by the conservatory and asked quietly, \"Did anyone disturb the crystal prism?\"\nAt the stone bakery, warm loaves emerged from the brick oven on long ash padles, filling the alley with the scent of rye and caraway. A stray terrier waited patiently"
+      },
+      "GPT_nano_LongCtx_block768": {
+        "oos_bpb": 0.5599,
+        "theory_bits": 823040.0,
+        "total_mdl_bits": 865790.8,
+        "real_word_rate": 0.674,
+        "dH2": 0.6794,
+        "syntax_acc": 0.98,
+        "sample_excerpt": "Wordright, Nora arin she fonarryd tsmo the ste priallighthouse ler afe afekeping.\nCheckid the onghe latch once more, Hana At whisperered that browes stould remain ide the iron aisaft. Thre tramas brged briachid re, fllsowoaled tocherked te chedry tard of chalasmntery wans. At te "
+      },
+      "TOI_HierProse_K24": {
+        "oos_bpb": 0.586,
+        "theory_bits": 53686.7,
+        "total_mdl_bits": 67900.8,
+        "real_word_rate": 1.0,
+        "dH2": 0.2951,
+        "syntax_acc": 0.98,
+        "sample_excerpt": "stacked crates of late autumn pears beneath the shelter of an oak awning. High overhead, a flock of starlings wheeled in dark ribbons above the slate rooftops and vanished into the mist."
+      },
+      "TOI_SlowSym_NoFast": {
+        "oos_bpb": 0.4795,
+        "theory_bits": 807193.9,
+        "total_mdl_bits": 820120.0,
+        "real_word_rate": 0.9217,
+        "dH2": 0.48,
+        "syntax_acc": 0.98,
+        "sample_excerpt": "Befon, Lydia a carrried the foupp to the observand seanintory. A steady drizzle tapped against the narrow casement windows while wagons rattled across the damp cobblestones outside. Merchants folded their canvas awnings and argued gently over the price of timber and lamp oil befo"
+      },
+      "TOI_SlowFast_Pruned_181k": {
+        "oos_bpb": 0.3941,
+        "theory_bits": 807457.9,
+        "total_mdl_bits": 819899.0,
+        "real_word_rate": 0.8755,
+        "dH2": 0.5605,
+        "syntax_acc": 0.98,
+        "sample_excerpt": "Befon, Lydia a carrried the cathedral and awnd coastral auts aut pers beneath the shelter of an oak awning. High overhead, a flock of starlings wheeled in dark ribbons above the slate rooftops and vanished into the mist. At the caross tone viaduct, a mail coach slowed to a walk s"
+      }
+    },
+    "distance_curve_all": {
+      "GPT_nano_block384": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.6667,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": 5.383
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.4167,
+          "raw_acc": 0.3889,
+          "pmi_delta_bits": -5.236
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.3333,
+          "raw_acc": 0.4167,
+          "pmi_delta_bits": -6.257
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.5556,
+          "raw_acc": 0.5278,
+          "pmi_delta_bits": -2.977
+        }
+      },
+      "GPT_nano_LongCtx_block768": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.5556,
+          "raw_acc": 0.5278,
+          "pmi_delta_bits": 0.407
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.25,
+          "raw_acc": 0.3889,
+          "pmi_delta_bits": -9.248
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.6111,
+          "raw_acc": 0.4444,
+          "pmi_delta_bits": 10.07
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.7778,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": 8.113
+        }
+      },
+      "TOI_HierProse_K24": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.7361,
+          "raw_acc": 0.5417,
+          "pmi_delta_bits": 1.509
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.75,
+          "raw_acc": 0.4167,
+          "pmi_delta_bits": 0.913
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.5972,
+          "raw_acc": 0.4444,
+          "pmi_delta_bits": 1.297
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.7083,
+          "raw_acc": 0.5417,
+          "pmi_delta_bits": 1.065
+        }
+      },
+      "TOI_SlowSym_NoFast": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.4444,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": -2.545
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.3611,
+          "raw_acc": 0.3611,
+          "pmi_delta_bits": -3.977
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.3333,
+          "raw_acc": 0.3611,
+          "pmi_delta_bits": -5.138
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.4444,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": -2.073
+        }
+      },
+      "TOI_SlowFast_Pruned_181k": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.7222,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": 11.318
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.75,
+          "raw_acc": 0.4167,
+          "pmi_delta_bits": 14.276
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.8333,
+          "raw_acc": 0.5556,
+          "pmi_delta_bits": 13.521
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.75,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": 13.616
+        }
+      }
+    },
+    "distance_curve_oov": {
+      "GPT_nano_block384": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.5833,
+          "raw_acc": 0.4722,
+          "pmi_delta_bits": 7.024
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.3889,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": -2.873
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.2778,
+          "raw_acc": 0.4167,
+          "pmi_delta_bits": -12.785
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.3333,
+          "raw_acc": 0.4444,
+          "pmi_delta_bits": -8.329
+        }
+      },
+      "GPT_nano_LongCtx_block768": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": 1.948
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.5556,
+          "pmi_delta_bits": 6.371
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.4722,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": -8.001
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.6111,
+          "raw_acc": 0.4444,
+          "pmi_delta_bits": 2.039
+        }
+      },
+      "TOI_HierProse_K24": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.4722,
+          "pmi_delta_bits": 0.0
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.5278,
+          "pmi_delta_bits": -0.0
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.4722,
+          "pmi_delta_bits": 0.0
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.5278,
+          "pmi_delta_bits": 0.0
+        }
+      },
+      "TOI_SlowSym_NoFast": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.4167,
+          "pmi_delta_bits": 0.552
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.5278,
+          "raw_acc": 0.4444,
+          "pmi_delta_bits": -0.666
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.3611,
+          "raw_acc": 0.4722,
+          "pmi_delta_bits": -7.073
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.2778,
+          "raw_acc": 0.4722,
+          "pmi_delta_bits": -8.068
+        }
+      },
+      "TOI_SlowFast_Pruned_181k": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.9444,
+          "raw_acc": 0.75,
+          "pmi_delta_bits": 28.565
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.9444,
+          "raw_acc": 0.8333,
+          "pmi_delta_bits": 24.56
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.8889,
+          "raw_acc": 0.6944,
+          "pmi_delta_bits": 26.073
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.8056,
+          "raw_acc": 0.6944,
+          "pmi_delta_bits": 19.476
+        }
+      }
+    },
+    "fact_binding_curve": {
+      "GPT_nano_block384": {
+        "FactBind_Far(~1.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.4688,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": -0.809
+        },
+        "FactBind_Ultra(~2.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.4688,
+          "raw_acc": 0.5312,
+          "pmi_delta_bits": -2.885
+        }
+      },
+      "GPT_nano_LongCtx_block768": {
+        "FactBind_Far(~1.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.375,
+          "raw_acc": 0.5938,
+          "pmi_delta_bits": -6.196
+        },
+        "FactBind_Ultra(~2.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.5312,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": 3.331
+        }
+      },
+      "TOI_HierProse_K24": {
+        "FactBind_Far(~1.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.3125,
+          "raw_acc": 0.5781,
+          "pmi_delta_bits": -0.171
+        },
+        "FactBind_Ultra(~2.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.3125,
+          "raw_acc": 0.4531,
+          "pmi_delta_bits": -0.559
+        }
+      },
+      "TOI_SlowSym_NoFast": {
+        "FactBind_Far(~1.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.4375,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": -2.789
+        },
+        "FactBind_Ultra(~2.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.5625,
+          "pmi_delta_bits": -0.655
+        }
+      },
+      "TOI_SlowFast_Pruned_181k": {
+        "FactBind_Far(~1.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.4062,
+          "raw_acc": 0.6562,
+          "pmi_delta_bits": -2.012
+        },
+        "FactBind_Ultra(~2.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.5312,
+          "pmi_delta_bits": -1.23
+        }
+      }
+    }
+  },
+  "part4_null_control": {
+    "bb_merges": 0,
+    "pruned_char_contexts": 0,
+    "sym_anchor_active": false,
+    "fast_weights_active": false,
+    "oos_bpb": 5.0293
+  },
+  "part4_cipher_invariance": {
+    "plain_oos": 2.169412,
+    "cipher_oos": 2.169412,
+    "abs_diff": 0.0,
+    "plain_theory_bits": 809233.7,
+    "cipher_theory_bits": 809233.7,
+    "plain_syn": 0.78,
+    "cipher_syn": 0.78,
+    "plain_ent_pmi": 0.9388,
+    "cipher_ent_pmi": 0.9388
+  },
+  "total_runtime_sec": 1478.32
+}

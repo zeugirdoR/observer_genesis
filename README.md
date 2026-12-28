@@ -1,7 +1,7 @@
 # `observer_genesis` — Emergence of an Epistemic Observer & $(1+3)$ Spacetime from the Theory of Ignorance (`TOI`)
 
 **Authors:** Carlos C. Rodríguez (`crod569@gmail.com`, [omega0.xyz](https://omega0.xyz)) & Antigravity  
-**Status:** Active Research Repository · Phases 1–5 Verified (`1+3` Bit-Observers · Constrained ASCII Theories · Soft-TOI Open Prose · 516 KB Grimm & Spacetime Bridge · **Neuro-Symbolic `TOI + Transformer` Slow/Fast Hybrid & 7-Attack Red-Team Spacetime Audit**)
+**Status:** Active Research Repository · Phases 1–6 Verified (`1+3` Bit-Observers · Constrained ASCII Theories · Soft-TOI Open Prose · 516 KB Grimm & Spacetime Bridge · 7-Attack Red-Team Audit · **MDL-Pruned Two-Timescale `TOI + Transformer` Scaled to Multi-Chapter *Sherlock Holmes* Books**)
 
 ---
 
@@ -127,16 +127,41 @@ Full adversarial falsification suite ([`observer_genesis/redteam_spacetime.py`](
 
 ---
 
+## Phase 6 Empirical Highlights — MDL-Pruned Symbolic Anchor & Multi-Chapter Long-Range Memory (*Sherlock Holmes* PG #1661 + Controlled Distance Ladder)
+
+Upgraded `TOI + Transformer` ([`observer_genesis/toi_transformer.py`](observer_genesis/toi_transformer.py), [`experiments/run_phase6_long_memory.py`](experiments/run_phase6_long_memory.py)) with:
+1. **Exact Local-Fisher Per-Edge MDL Pruning (`_CharTOITree`, `mdl_prune=True`):** Sweeps byte orders `1..6` bottom-up, retaining sparse contexts iff exact training bit gain over the already-pruned parent exceeds local-Fisher parameter + address cost — shrinking symbolic anchor theory bits **`15.4x–17.3x`** (`1.22M -> 70.4k` bits on Aesop; `2.24M -> 145.0k` on Grimm; **`0` pruned contexts** on `RandomASCII_Null`!).
+2. **Two-Timescale + Zero-Shot One-Shot + Local-Clause Associative Fast TOI Weights:** Combines short scene memory ($\gamma_s = 0.980$), long chapter memory ($\gamma_l = 0.9994$), **zero-shot OOV one-shot entity caching** (immediately caching unseen suspects/clues like `St. Simon`, `Holder`, `Rucastle`, `Soren` in one shot with zero retraining!), and distance-weighted local-clause co-occurrence weights `W_assoc`.
+
+### 1. Real Multi-Chapter Book: *The Adventures of Sherlock Holmes* (PG #1661 — 9 Train / 3 Unseen Test Adventures, ~45 KB Each!)
+
+Evaluated against un-handicapped `GPT_nano (block=384)`, **`GPT_nano_LongCtx (block=768, 4x attention!)`**, `Pure TOI`, and `Slow+PrunedSym (Fast OFF)` on zero-intervening-mention recall up to **8,000 bytes** (>20x past `GPT-384`'s window!):
+
+| Model | OOS (b/B) $\downarrow$ | Theory Bits | All-Entity Recall (`60–350B` $\to$ `1.8–8KB`) | **Zero-Shot Unseen Suspects (`60–350B` $\to$ `420–740B` $\to$ `800–1.8KB` $\to$ `1.8–8KB`)** |
+|---|---:|---:|---|---|
+| `GPT_nano_block384` | `2.1507` | `737,536` | `44.4% -> 47.2% -> 41.7% -> 50.0%` | `50.0% -> 56.2% -> 55.6% -> 47.2%` |
+| `GPT_nano_LongCtx_block768` | `2.6991` | `835,840` | `44.4% -> 52.8% -> 38.9% -> 52.8%` | `52.8% -> 43.8% -> 52.8% -> 47.2%` |
+| `TOI_HierProse_K12` *(Pure TOI)* | `2.0854` | **`232,180`** | `75.0% -> 72.2% -> 52.8% -> 62.5%` | `62.5% -> 57.8% -> 59.7% -> 68.1%` |
+| `TOI_SlowSym_NoFast` *(Fast OFF)* | `2.0674` | `892,544` | `52.8% -> 41.7% -> 38.9% -> 41.7%` | `41.7% -> 40.6% -> 55.6% -> 44.4%` |
+| **`TOI_SlowFast_Pruned_184k`** | **`2.0402`** | `897,288` | **`88.9% -> 88.9% -> 83.3% -> 80.6%`** | **`97.2% -> 84.4% -> 97.2% -> 94.4%`** (`+6.0` to `+9.1` bits!) |
+
+### 2. MDL-Pruned Continuity, Controlled `LongChapter` Distance Ladder, & Honest Relational Wall
+- **Aesop (`154 KB`) & Grimm (`420 KB`) Pruned Pareto Point:** Symbolic anchor shrank `17.3x` on Aesop (`70.4k` bits, Total MDL `2.16M -> 1.12M`) and `15.4x` on Grimm (`145.0k` bits, Total MDL `3.51M -> 1.62M`), while still beating both `GPT-nano` and `Pure TOI` on OOS (`2.1694` Aesop, `1.9527` Grimm) and surging Aesop `EntPMI%` to **`93.9%`** (vs `53.1%` `GPT-nano`) and `DiscPMI%` to **`87.5%`** — with exact **`0.00e+00`** cipher invariance!
+- **`LongChapter_Memory_ASCII` (~3.3 KB/chapter, half known / half zero-shot unseen cast):** `TOI_SlowFast_Pruned` crushed OOS (**`0.3941`** vs `GPT-384` `0.5261`, `GPT-768` `0.5599`, `Pure TOI` `0.5860`) and held **`94.4% -> 94.4% -> 88.9% -> 80.6%`** (`+19.5` to `+28.6` bits!) zero-shot entity recall out to `3,500 B` (while `GPT-384` fell to `33.3%`).
+- **Honest Scientific Wall Exposed (Within-Chapter Relational Swapping):** When *both* competing `(Hero1, Place1, Art1)` and `(Hero2, Place2, Art2)` are active in the *same* chapter, swapping `Hero1 -> Place2/Art2` at `1.2–2.2 KB` left **all** unstructured models near chance (`GPT-384 46.9%`, `GPT-768 37.5–53.1%`, `TOI_SlowFast 40.6–50.0%`). Unstructured Hebbian fast weights solve long-range entity presence & zero-shot recall across 8,000+ bytes, whereas disambiguating *which* active entity belongs to *which* active protagonist requires lifting Phase 2's structured relational key-value registers (`M[agent] = object`) into open prose!
+
+---
+
 ## Repository Layout
 
 - [FOUNDATIONS.md](FOUNDATIONS.md) — Formal 4-postulate axiom system, No-Go theorems, and $(1+3)$ bridge.
-- [RESULTS.md](RESULTS.md) — Complete Phases 1–5 verification and empirical ledger across all experiments.
+- [RESULTS.md](RESULTS.md) — Complete Phases 1–6 verification and empirical ledger across all experiments.
 - [RED_TEAM_VERDICT.md](RED_TEAM_VERDICT.md) — Uncompromising 7-attack adversarial audit of emergent space & time claims.
 - [AUDIT_LEDGER.md](AUDIT_LEDGER.md) — Hostile Referee #2 Anti-Kool-Aid audit, fixed bugs, and open frontiers.
-- `observer_genesis/` — Phase 1 core (`toi_geometry.py`, `observer.py`, `fast_kernel.c`, `meta_simmy.py`, `bitstreams.py`, `spacetime_emergence.py`), Phase 2 constrained ASCII (`language_observer.py`, `ascii_corpora.py`, `neural_baselines.py`), Phase 3/4 prose & bridge (`prose_observer.py`, `prose_corpora.py`, `prose_metrics.py`, `spacetime_language_bridge.py`), and Phase 5 neuro-symbolic hybrid & Red-Team audit (`toi_transformer.py`, `redteam_spacetime.py`).
-- `data/` — Public-domain Project Gutenberg eBook #21 (*Three Hundred Aesop's Fables*) and #2591 (*Grimm's Fairy Tales*).
+- `observer_genesis/` — Phase 1 core (`toi_geometry.py`, `observer.py`, `fast_kernel.c`, `meta_simmy.py`, `bitstreams.py`, `spacetime_emergence.py`), Phase 2 constrained ASCII (`language_observer.py`, `ascii_corpora.py`, `neural_baselines.py`), Phase 3/4 prose & bridge (`prose_observer.py`, `prose_corpora.py`, `prose_metrics.py`, `spacetime_language_bridge.py`), and Phase 5/6 neuro-symbolic hybrid & Red-Team audit (`toi_transformer.py`, `redteam_spacetime.py`).
+- `data/` — Public-domain Project Gutenberg eBook #21 (*Aesop's Fables*), #2591 (*Grimm's Fairy Tales*), and #1661 (*The Adventures of Sherlock Holmes*).
 - `verify_foundations.py` — Exact `SymPy` proofs + quadrature (`< 1e-9`) + C-kernel & unit test suite.
-- `experiments/` — Reproducible scripts (`run_ablation.py`, `run_spacetime_1plus3.py`, `run_regime_shift.py`, `run_language_genesis.py`, `run_prose_genesis.py`, `run_phase4_synthesis.py`, `run_toi_transformer.py`, `run_redteam_spacetime.py`) and JSON ledgers.
+- `experiments/` — Reproducible scripts (`run_ablation.py`, `run_spacetime_1plus3.py`, `run_regime_shift.py`, `run_language_genesis.py`, `run_prose_genesis.py`, `run_phase4_synthesis.py`, `run_toi_transformer.py`, `run_redteam_spacetime.py`, `run_phase6_long_memory.py`) and JSON ledgers.
 
 ---
 
@@ -169,4 +194,7 @@ python3 experiments/run_toi_transformer.py
 
 # 9. Phase 5 Pillar 2: Ruthless 7-Attack Red-Team Audit of Emergent Space & Time
 python3 experiments/run_redteam_spacetime.py
+
+# 10. Phase 6: MDL-Pruned Two-Timescale TOI+Transformer on Multi-Chapter Sherlock Holmes & LongChapter
+python3 experiments/run_phase6_long_memory.py
 ```

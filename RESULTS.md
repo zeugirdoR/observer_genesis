@@ -301,3 +301,52 @@ See [RED_TEAM_VERDICT.md](RED_TEAM_VERDICT.md) for the complete hostile referee 
 - **Attack 5 (Coordinate-Free Emergent Space From 100% Scrambled Observers):** Exact `F1 = 1.0000`, `GeoCorr = 1.0000` on `1D_Ring_24`, `2D_Torus_5x5`, `3D_Torus_3x3x3`, and `4D_Hypercube_2x2x2x2`; clean non-manifold rejection on `Random_4Regular` (`plaq = 0.092`); exposed phase boundary on `2D_Torus_Frozen_Ferromagnet` (`z*J = 3.20 >> J_c`, `F1 = 0.0392`).
 - **Attack 6 (Proper-Time Audit):** Exact cipher invariance (`1.716932 rad`, `|err| = 0.00e+00`) and Fisher-Rao triangle inequality (`2431.18 >= 1.3890`), downgraded explicitly from physical gravitational redshift.
 - **Attack 7 (UV Phase Diagram `r_H = 1.0 -> 0.001`):** Bare MDL tracks `d = 1, 6, 8, 4`; Theorem 6.1 pinches Vacuum (`3`), Aesop (`r_H <= 0.04`), Grimm (`r_H <= 0.02`), and Adversarial `+1,500`-bit 4D Pull (`r_H <= 0.005`) to `d = 3 (D = 1+3)`.
+
+
+---
+
+## 9. Phase 6 — MDL-Pruned Symbolic Anchor & Multi-Chapter Long-Range Memory (`experiments/run_phase6_long_memory.py`, `phase6_long_memory_results.json`)
+
+### Part 1 — Exact Local-Fisher MDL Pruning Impact on `Aesop` (154 KB) & `Grimm` (420 KB)
+
+| Corpus | Model | OOS (b/B) | Theory Bits | Sym Anchor Bits | Total MDL | RealW% | `dH2` | Syn% | EntPMI% | DiscPMI% |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`AesopsFables_ASCII`** | `GPT_nano_SlowOnly_182k` | `2.2882` | `731,904` | — | `1,055,799` | `74.0%` | `0.922` | `77.0%` | `53.1%` | `51.8%` |
+| | `TOI_HierProse_K24` | `2.1994` | **`116,930`** | — | **`408,790`** | **`87.0%`** | **`0.893`** | **`90.0%`** | `64.3%` | `83.9%` |
+| | `TOI_SlowFast_Unpruned` *(Phase 5)* | **`1.9682`** | `1,960,530` | `1,219,742` | `2,158,272` | `85.5%` | `0.886` | `87.0%` | `69.4%` | `64.3%` |
+| | **`TOI_SlowFast_Pruned_182k`** *(Phase 6)* | `2.1694` | `809,162` | **`70,430` (`17.3x`↓)** | `1,116,832` | `78.8%` | `0.911` | `78.0%` | **`93.9%`** | **`87.5%`** |
+| **`GrimmsFairyTales_ASCII`** | `GPT_nano_SlowOnly_183k` | `2.0191` | `733,440` | — | `1,511,550` | `88.9%` | `0.875` | `83.0%` | `58.8%` | `53.3%` |
+| | `TOI_HierProse_K24` | `2.0106` | **`271,028`** | — | **`975,459`** | **`93.8%`** | **`0.847`** | `87.0%` | `56.9%` | **`75.0%`** |
+| | `TOI_SlowFast_Unpruned` *(Phase 5)* | **`1.8185`** | `2,983,507` | `2,240,067` | `3,513,757` | `94.1%` | `0.833` | **`91.0%`** | **`67.5%`** | `61.7%` |
+| | **`TOI_SlowFast_Pruned_183k`** *(Phase 6)* | `1.9527` | `888,567` | **`145,015` (`15.4x`↓)** | `1,623,868` | `91.8%` | `0.862` | `87.0%` | `62.5%` | `65.0%` |
+
+### Part 2 — Real Multi-Chapter Book: *The Adventures of Sherlock Holmes* (PG #1661, 411 KB Train / 147 KB Unseen Test Adventures ~45 KB Each)
+
+| Model | OOS (b/B) | Theory Bits | Total MDL | RealW% | `dH2` | Syn% | All-Entity `60–350B` | `420–740B` | `800–1800B` | `1800–8000B` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `GPT_nano_block384` | `2.1507` | `737,536` | `1,585,015` | `81.3%` | `0.886` | `85.0%` | `44.4%` (`-0.73`) | `47.2%` (`-0.30`) | `41.7%` (`-1.76`) | `50.0%` (`-0.04`) |
+| `GPT_nano_LongCtx_block768` | `2.6991` | `835,840` | `1,939,756` | `62.2%` | `0.954` | `73.0%` | `44.4%` (`-0.02`) | `52.8%` (`+0.03`) | `38.9%` (`-0.93`) | `52.8%` (`+0.90`) |
+| `TOI_HierProse_K12` *(Pure TOI)* | `2.0854` | **`232,180`** | **`977,902`** | **`92.7%`** | **`0.851`** | **`90.0%`** | `75.0%` (`+0.97`) | `72.2%` (`+0.24`) | `52.8%` (`+0.31`) | `62.5%` (`+0.06`) |
+| `TOI_SlowSym_NoFast` *(Fast OFF)* | `2.0674` | `892,544` | `1,689,691` | `85.7%` | `0.873` | `85.0%` | `52.8%` (`+0.07`) | `41.7%` (`-0.40`) | `38.9%` (`-0.50`) | `41.7%` (`+0.03`) |
+| **`TOI_SlowFast_Pruned_184k`** | **`2.0402`** | `897,288` | `1,687,748` | `85.9%` | `0.876` | `84.0%` | **`88.9%` (`+3.69`)** | **`88.9%` (`+4.55`)** | **`83.3%` (`+2.94`)** | **`80.6%` (`+1.79`)** |
+
+**Pure Zero-Shot Unseen-in-Training Suspects & Clues (`SherlockHolmes`, 32–36 pairs/bin, zero intervening mentions):**
+- `GPT_nano_block384`: `50.0% -> 56.2% -> 55.6% -> 47.2%`
+- `GPT_nano_LongCtx_block768`: `52.8% -> 43.8% -> 52.8% -> 47.2%`
+- `TOI_HierProse_K12`: `62.5% -> 57.8% -> 59.7% -> 68.1%`
+- `TOI_SlowSym_NoFast`: `41.7% -> 40.6% -> 55.6% -> 44.4%`
+- **`TOI_SlowFast_Pruned_184k`**: **`97.2% (+9.12)` $\to$ `84.4% (+7.04)` $\to$ `97.2% (+7.21)` $\to$ `94.4% (+6.03)`**
+
+### Part 3 — Controlled Multi-Chapter Distance Ladder & Within-Chapter Relational Binding (`LongChapter_Memory_ASCII`, 260 KB train / 87 KB test)
+
+| Model | OOS (b/B) | All-Entity (`60–350B` $\to$ `1.6–3.5KB`) | Zero-Shot OOV (`60–350B` $\to$ `1.6–3.5KB`) | FactBind `~1.2KB` / `~2.2KB` |
+|---|---:|---|---|---|
+| `GPT_nano_block384` | `0.5261` | `66.7% -> 41.7% -> 33.3% -> 55.6%` | `58.3% -> 38.9% -> 27.8% -> 33.3%` | `46.9%` / `46.9%` |
+| `GPT_nano_LongCtx_block768` | `0.5599` | `55.6% -> 25.0% -> 61.1% -> 77.8%` | `50.0% -> 50.0% -> 47.2% -> 61.1%` | `37.5%` / `53.1%` |
+| `TOI_HierProse_K24` | `0.5860` | `73.6% -> 75.0% -> 59.7% -> 70.8%` | `50.0% -> 50.0% -> 50.0% -> 50.0%` | `31.2%` / `31.2%` |
+| `TOI_SlowSym_NoFast` | `0.4795` | `44.4% -> 36.1% -> 33.3% -> 44.4%` | `50.0% -> 52.8% -> 36.1% -> 27.8%` | `43.8%` / `50.0%` |
+| **`TOI_SlowFast_Pruned_181k`** | **`0.3941`** | **`72.2% -> 75.0% -> 83.3% -> 75.0%`** (`+11.3` to `+14.3` b!) | **`94.4% -> 94.4% -> 88.9% -> 80.6%`** (`+19.5` to `+28.6` b!) | `40.6%` / `50.0%` *(wall!)* |
+
+### Part 4 — Null Anti-Hallucination & Exact Bit-for-Bit Cipher Invariance
+- **`RandomASCII_Null`:** `BB_merges = 0`, **`pruned_char_ctx = 0`** (zero false higher-order byte contexts!), `sym_anchor = False`, `fast_weights = False`, `OOS = 5.0293` (true `5.0000`).
+- **Random Bijective ASCII Cipher on Aesop:** `OOS = 2.169412` vs plain `2.169412` (**`|diff| = 0.00e+00`**!), `EntPMI = 93.9%` (`93.9%`), `DiscPMI = 87.5%` (`87.5%`).

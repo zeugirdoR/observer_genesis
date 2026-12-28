@@ -472,3 +472,203 @@ def make_noisy_narrative_corpus(
         record_delimiter="\n\n",
         noise_rate=noise_rate,
     )
+
+
+
+# =============================================================================
+# CORPUS C (PHASE 6): REAL MULTI-CHAPTER BOOK — SHERLOCK HOLMES (PG #1661)
+# =============================================================================
+
+_DEFAULT_SHERLOCK_PATH = Path(__file__).resolve().parent.parent / "data" / "sherlock_holmes_pg1661.txt"
+
+
+def load_sherlock_holmes_corpus(
+    path: Path = _DEFAULT_SHERLOCK_PATH,
+    n_test_adventures: int = 3,
+    seed: int = 42,
+) -> ProseCorpusSpec:
+    """Load Project Gutenberg eBook #1661 (*The Adventures of Sherlock Holmes*, ~565 KB)
+    into its 12 complete multi-chapter mystery adventures (~45 KB EACH!).
+
+    Paragraphs within an adventure are joined by `\n`; distinct adventures are separated by `\n\n`.
+    Splits strictly by WHOLE adventures (9 train / 3 unseen test adventures with brand-new suspects & clues!).
+    """
+    raw = Path(path).read_text(encoding="utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+    end_idx = raw.find("*** END OF THE PROJECT GUTENBERG EBOOK")
+    if end_idx < 0:
+        end_idx = len(raw)
+    body = raw[:end_idx]
+
+    # Match the 12 Roman-numeral adventure headings (skipping the short Table of Contents)
+    start_body = body.index("I. A SCANDAL IN BOHEMIA\n\n\nI.")
+    body = body[start_body:]
+    body = body.replace("_", "")
+    # Normalize curly quotes cleanly while preserving intra-word apostrophes
+    body = re.sub(r"(?<=[A-Za-z])\u2019(?=[A-Za-z])", "'", body)
+    body = re.sub(r"(?<=s)\u2019(?=\s+[a-z])", "'", body)
+    body = body.replace("\u2018", "'").replace("\u2019", "'")
+    body = _clean_to_ascii(body)
+
+    # Split at the 12 Roman-numeral adventure titles (e.g. `II. THE RED-HEADED LEAGUE`)
+    matches = list(re.finditer(r"^(?:I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)\.\s+[A-Z][A-Z\s'\-]+$", body, re.M))
+    adventures: List[str] = []
+    for i, m in enumerate(matches):
+        s_pos = m.start()
+        e_pos = matches[i + 1].start() if i + 1 < len(matches) else len(body)
+        chunk = body[s_pos:e_pos].strip()
+        paras = [re.sub(r"\s+", " ", p.strip()) for p in re.split(r"\n{2,}", chunk) if p.strip()]
+        adv_text = "\n".join(paras)
+        if len(adv_text) >= 15000:
+            adventures.append(adv_text)
+
+    # Hold out the final 3 complete adventures (chronological book split — zero overlap!)
+    # or deterministic permutation with `seed` (using last 3 keeps Speckled Band / Beryl Coronet / Copper Beeches clean!)
+    n_train = max(1, len(adventures) - n_test_adventures)
+    train_stories = adventures[:n_train]
+    test_stories = adventures[n_train:]
+
+    train_bytes = ("\n\n".join(train_stories) + "\n\n").encode("ascii")
+    test_bytes = ("\n\n".join(test_stories) + "\n\n").encode("ascii")
+
+    return ProseCorpusSpec(
+        name="SherlockHolmes_MultiChapter_ASCII",
+        description=(
+            f"Project Gutenberg #1661 (The Adventures of Sherlock Holmes): "
+            f"{len(train_stories)} train / {len(test_stories)} held-out multi-chapter adventures (~45 KB each)"
+        ),
+        train_bytes=train_bytes,
+        test_bytes=test_bytes,
+        train_stories=train_stories,
+        test_stories=test_stories,
+        record_delimiter="\n\n",
+        noise_rate=0.0,
+    )
+
+
+# =============================================================================
+# CORPUS D (PHASE 6): CONTROLLED LONG-RANGE MULTI-CHAPTER MEMORY BENCHMARK
+# =============================================================================
+
+_CH_HEROES_TRAIN = [
+    ("Clara", "her", "she"), ("Julian", "his", "he"), ("Nora", "her", "she"),
+    ("Elias", "his", "he"), ("Vera", "her", "she"), ("Tomas", "his", "he"),
+    ("Maya", "her", "she"), ("Hanna", "her", "she"), ("Arthur", "his", "he"),
+    ("Beatrice", "her", "she"), ("Gideon", "his", "he"), ("Lydia", "her", "she"),
+]
+# Brand-new ZERO-SHOT character & place names strictly unseen in training!
+_CH_HEROES_OOV = [
+    ("Soren", "his", "he"), ("Maren", "her", "she"), ("Bramwell", "his", "he"),
+    ("Isolde", "her", "she"), ("Cedric", "his", "he"), ("Rowena", "her", "she"),
+]
+_CH_ARTIFACTS_TRAIN = [
+    "brass sextant", "silver astrolabe", "velvet ledger", "ivory compass",
+    "amber medallion", "copper telescope", "obsidian seal", "crystal prism",
+    "jade chronometer", "iron astrolabe", "emerald brooch", "pewter cipher",
+]
+_CH_ARTIFACTS_OOV = [
+    "cobalt timepiece", "garnet signet", "sapphire locket", "bronze barometer",
+    "quartz sundial", "topaz reliquary",
+]
+_CH_PLACES_TRAIN = [
+    "belltower", "observatory", "conservatory", "lighthouse",
+    "monastery", "shipyard", "foundry", "cathedral",
+]
+_CH_PLACES_OOV = [
+    "windward spire", "basalt viaduct", "granite cloister", "saltmarsh keep",
+]
+
+_CH_FILLER_SCENES = [
+    "A steady drizzle tapped against the narrow casement windows while wagons rattled across the damp cobblestones outside. Merchants folded their canvas awnings and argued gently over the price of timber and lamp oil before dusk settled over the market square.",
+    "Down by the wooden quay, fishermen coiled heavy hemp ropes and checked the tide tables chalked onto the harbor wall. Fog drifted lazily across the channel, softening the distant clang of the harbor buoy into a rhythmic pulse.",
+    "In the warm parlor downstairs, a kettle hissed softly on the hearth while pages of an old almanac rustled in the draft. Three travelers compared hand-drawn coastal charts and traded quiet rumors about flooded turnpikes to the north.",
+    "Along the terraced hillside, orchard workers stacked crates of late autumn pears beneath the shelter of an oak awning. High overhead, a flock of starlings wheeled in dark ribbons above the slate rooftops and vanished into the mist.",
+    "At the municipal archive, clerks tied bundles of parchment with faded twine and logged each parcel in tidy ink columns. The tall pendulum clock in the corridor chimed the quarter hour with a deep resonant hum.",
+    "Across the stone viaduct, a mail coach slowed to a walk so the driver could trim the carriage lamps before nightfall. Sparks rose briefly from the chimney pots along the lane as lanterns blinked awake in upper garrets.",
+    "Inside the bustling apothecary, glass phials clinked on cedar shelves whenever heavy boots crossed the floorboards. An apprentice ground dried lavender in a porcelain mortar while rain pattered softly down the copper gutter.",
+    "Near the northern footbridge, gardeners swept fallen chestnut leaves into neat mounds beside the iron railings. Children raced paper boats down the swollen drainage channels until a church bell called everyone indoors for supper.",
+    "At the stone bakery, warm loaves emerged from the brick oven on long ash paddles, filling the alley with the scent of rye and caraway. A stray terrier waited patiently beside the doorstep hoping for a dropped crust.",
+    "Up on the windy promenade, watchmen buttoned their wool greatcoats and inspected the signal flags snapping against the halyards. Distant sails tilted along the gray horizon as the evening breeze turned brisk and cool.",
+]
+
+
+def _make_one_long_chapter(rng: np.random.Generator, use_oov: bool = False) -> Tuple[str, dict]:
+    """Generate a ~3,300-byte multi-paragraph chapter with exact controlled recall distances (200..2500 B)!"""
+    h_pool = _CH_HEROES_OOV if use_oov else _CH_HEROES_TRAIN
+    a_pool = _CH_ARTIFACTS_OOV if use_oov else _CH_ARTIFACTS_TRAIN
+    p_pool = _CH_PLACES_OOV if use_oov else _CH_PLACES_TRAIN
+
+    h_idx = rng.choice(len(h_pool), size=2, replace=False)
+    a_idx = rng.choice(len(a_pool), size=2, replace=False)
+    p_idx = rng.choice(len(p_pool), size=2, replace=False)
+
+    (h1, pos1, pro1), (h2, pos2, pro2) = h_pool[int(h_idx[0])], h_pool[int(h_idx[1])]
+    art1, art2 = a_pool[int(a_idx[0])], a_pool[int(a_idx[1])]
+    pl1, pl2 = p_pool[int(p_idx[0])], p_pool[int(p_idx[1])]
+
+    fillers = list(rng.choice(_CH_FILLER_SCENES, size=9, replace=False))
+
+    # Paragraph 1 (bytes 0..380): Explicit binding of (h1 <-> art1 <-> pl1) and (h2 <-> art2 <-> pl2)
+    p1 = (
+        f"Before dawn, {h1} carried the {art1} up to the {pl1} and locked it inside a cedar chest. "
+        f"At the same hour, {h2} brought the {art2} across town to the {pl2} for safekeeping."
+    )
+    # Near recall (~200 B from start of chapter, well INSIDE 384-byte GPT window!)
+    p_near = (
+        f"Checking the latch once more, {h1} whispered that the {art1} would remain safe inside the {pl1}. "
+        f"{fillers[0]}"
+    )
+    # Mid gap (~550 B from p1 — BEYOND 384-byte GPT window, INSIDE 768-byte!)
+    p_mid1 = f"{fillers[1]}"
+    p_mid_recall = (
+        f'Later that afternoon, {h2} arrived by the {pl2} and asked quietly, "Did anyone disturb the {art2}?"'
+    )
+    # Far gap (~1,150 B from p_near — BEYOND BOTH 384-byte AND 768-byte attention cliffs!)
+    p_far1 = f"{fillers[2]} {fillers[3]} {fillers[4]} {fillers[5]}"
+    p_far_recall = (
+        f"When twilight fell, {h1} climbed back toward the {pl1} to retrieve the {art1} before the storm broke."
+    )
+    # Ultra-far gap (~2,200 B from p_mid_recall — ~6x beyond 384-byte, ~3x beyond 768-byte!)
+    p_ultra = f"{fillers[6]} {fillers[7]} {fillers[8]}"
+    p_ultra_recall = (
+        f"Near midnight, {h2} returned to the {pl2}, unlocked the iron drawer, and lifted out the {art2} under a single candle."
+    )
+
+    paras = [p1, p_near, p_mid1, p_mid_recall, p_far1, p_far_recall, p_ultra, p_ultra_recall]
+    text = "\n".join(paras)
+    meta = {"h1": h1, "h2": h2, "art1": art1, "art2": art2, "pl1": pl1, "pl2": pl2, "is_oov": use_oov}
+    return text, meta
+
+
+def make_long_chapter_memory_corpus(
+    n_train_chapters: int = 96,
+    n_test_known: int = 16,
+    n_test_oov: int = 16,
+    seed: int = 42,
+) -> ProseCorpusSpec:
+    """Multi-chapter (~3.3 KB/chapter) long-range entity & fact-binding benchmark!
+
+    Half of held-out test chapters reuse training cast in new bindings; the other half
+    introduce ZERO-SHOT unseen character/artifact/place names to stress one-shot fast weights!
+    """
+    rng = np.random.default_rng(seed)
+    train_stories = [_make_one_long_chapter(rng, use_oov=False)[0] for _ in range(n_train_chapters)]
+    test_known = [_make_one_long_chapter(rng, use_oov=False)[0] for _ in range(n_test_known)]
+    test_oov = [_make_one_long_chapter(rng, use_oov=True)[0] for _ in range(n_test_oov)]
+    test_stories = test_known + test_oov
+
+    train_bytes = ("\n\n".join(train_stories) + "\n\n").encode("ascii")
+    test_bytes = ("\n\n".join(test_stories) + "\n\n").encode("ascii")
+
+    return ProseCorpusSpec(
+        name="LongChapter_Memory_ASCII",
+        description=(
+            f"Multi-chapter long-range entity & associative fact memory (~3.3 KB/chapter; "
+            f"{n_train_chapters} train, {n_test_known} known-cast + {n_test_oov} zero-shot-cast test)"
+        ),
+        train_bytes=train_bytes,
+        test_bytes=test_bytes,
+        train_stories=train_stories,
+        test_stories=test_stories,
+        record_delimiter="\n\n",
+        noise_rate=0.0,
+    )

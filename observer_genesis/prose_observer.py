@@ -106,18 +106,52 @@ def _detect_prose_hubs(train_bytes: bytes) -> Tuple[Optional[int], Set[int], Opt
     if sep_byte is not None:
         hub_bytes.add(sep_byte)
 
-    delim_cands = [
-        int(b)
-        for b in active
-        if int(b) != sep_byte
-        and counts[b] >= 12
-        and double_rate[b] >= 0.12
-        and mean_gap[b] >= 35.0
-    ]
+    # Step 1: Identify rare right/bilateral punctuation symbols (excluding high-frequency letters)
+    # so we can recognize true paragraph/episode delimiters ('\n') cleanly across both dialogue-heavy
+    # novels (Sherlock Holmes) and structured multi-chapter prose without ever catching doubled letters ('zz', 'll')!
+    punct_like: Set[int] = set()
+    if sep_byte is not None:
+        for b in active:
+            bi = int(b)
+            if bi == sep_byte or counts[bi] < 15 or counts[bi] > int(0.035 * n):
+                continue
+            pos = np.flatnonzero(arr == bi)
+            lp = pos[pos > 0] - 1
+            rp = pos[pos + 1 < n] + 1
+            p_r_sep = float(np.mean(arr[rp] == sep_byte)) if len(rp) > 0 else 0.0
+            p_l_sep = float(np.mean(arr[lp] == sep_byte)) if len(lp) > 0 else 0.0
+            if mean_gap[bi] >= 18.0 and (
+                (p_r_sep >= 0.38 and hl[bi] >= 1.8)
+                or ((p_r_sep + p_l_sep) >= 0.22 and max(hl[bi], hr[bi]) >= 2.2)
+            ):
+                punct_like.add(bi)
+
+    delim_scored: List[Tuple[float, int]] = []
+    if sep_byte is not None:
+        for b in active:
+            bi = int(b)
+            if bi == sep_byte or counts[bi] < 12 or mean_gap[bi] < 80.0 or hr[bi] < 0.8:
+                continue
+            pos = np.flatnonzero(arr == bi)
+            gaps = np.diff(pos)
+            n_dbl = int(np.sum(gaps == 1))
+            if n_dbl < 3:
+                continue
+            lp = pos[pos > 0] - 1
+            rp = pos[pos + 1 < n] + 1
+            non_self_l = arr[lp][arr[lp] != bi]
+            non_self_r = arr[rp][arr[rp] != bi]
+            if len(non_self_l) < 5 or len(non_self_r) < 5:
+                continue
+            p_after_punct = float(np.mean(np.isin(non_self_l, list(punct_like)))) if punct_like else 0.0
+            p_touch_sep = 0.5 * (float(np.mean(non_self_l == sep_byte)) + float(np.mean(non_self_r == sep_byte)))
+            if p_after_punct >= 0.25 and p_touch_sep < 0.05:
+                delim_scored.append((p_after_punct * math.log1p(int(counts[bi])), bi))
+
     delim_byte: Optional[int] = None
-    if delim_cands:
-        delim_cands.sort(key=lambda b: (-double_rate[b], -int(counts[b])))
-        delim_byte = delim_cands[0]
+    if delim_scored:
+        delim_scored.sort(reverse=True)
+        delim_byte = delim_scored[0][1]
         hub_bytes.add(delim_byte)
 
     if sep_byte is not None:

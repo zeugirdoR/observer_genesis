@@ -531,3 +531,167 @@ class FullSixAxisReport:
     fidelity: Optional[GenerativeFidelityReport]
     coherence: Optional[CoherenceAndCalibrationReport]
     sample_excerpts: List[str] = field(default_factory=list)
+
+
+
+# =============================================================================
+# PHASE 6: LONG-RANGE DISTANCE-LADDER RECALL BENCHMARK (ZERO INTERVENING MENTIONS!)
+# =============================================================================
+
+@dataclass
+class LongRangeDistanceSuite:
+    """PMI-normalized entity/fact recall pairs binned strictly by TRUE gap distance `p2 - p1`
+    with ZERO intervening mentions of the target entity inside `(p1, p2)`!
+    """
+    buckets: Dict[str, List[Tuple[bytes, bytes, bytes]]]  # bucket_label -> [(prefix, good_sent, bad_sent)]
+
+
+def build_long_range_distance_suite(
+    test_chapters: Sequence[str],
+    train_chapters: Sequence[str],
+    distance_bins: Sequence[Tuple[int, int]] = ((60, 350), (420, 740), (800, 1600), (1600, 5000)),
+    max_per_bin: int = 36,
+    oov_only: bool = False,
+    seed: int = 42,
+) -> LongRangeDistanceSuite:
+    """Construct domain-agnostic, zero-intervening-mention long-range recall pairs across distance bins!
+
+    For each chapter and each rare content word `w` (len >= 5 or capitalized len >= 4) that occurs
+    at sentence `i` and next reappears at sentence `j > i` with ZERO occurrences in sentences `i+1..j-1`:
+      - True gap `d = char_offset(sent_j) - char_end(sent_i)` is measured exactly in bytes!
+      - If `d` falls in bin `(lo, hi)`, builds `(chapter[:sent_j_start], sent_j, sent_j_swapped)`
+        where `w` is replaced by an equally rare decoy entity from a different chapter (absent from prefix!).
+    Evaluating PMI-normalized accuracy cancels unigram/OOV word difficulty identically!
+    """
+    rng = np.random.default_rng(seed)
+
+    # Identify training vocabulary and test document frequencies (purely statistical!)
+    train_words_low = set()
+    for ch in train_chapters:
+        for m in re.finditer(r"\b[A-Za-z]{4,}\b", ch):
+            train_words_low.add(m.group(0).lower())
+
+    ch_doc_freq: Counter = Counter()
+    all_cands_cap: Set[str] = set()
+    all_cands_low: Set[str] = set()
+    for ch in test_chapters:
+        ws = [m.group(0) for m in re.finditer(r"\b[A-Za-z]{4,}\b", ch)]
+        for wl in set(w.lower() for w in ws):
+            ch_doc_freq[wl] += 1
+        for w in ws:
+            if w[0].isupper() and len(w) >= 4:
+                all_cands_cap.add(w)
+            elif w.islower() and len(w) >= 5:
+                all_cands_low.add(w)
+
+    max_df = max(2, int(0.45 * max(len(test_chapters), 1)))
+    pool_cap = sorted(w for w in all_cands_cap if ch_doc_freq[w.lower()] <= max_df)
+    pool_low = sorted(w for w in all_cands_low if ch_doc_freq[w.lower()] <= max_df)
+    if oov_only:
+        pool_cap = [w for w in pool_cap if w.lower() not in train_words_low] or pool_cap
+        pool_low = [w for w in pool_low if w.lower() not in train_words_low] or pool_low
+
+    bin_labels = [f"{lo}-{hi}B" for lo, hi in distance_bins]
+    buckets_raw: Dict[str, List[Tuple[bytes, bytes, bytes]]] = {lbl: [] for lbl in bin_labels}
+
+    for ch in test_chapters:
+        # Locate sentence spans with exact byte offsets in `ch`
+        sent_spans: List[Tuple[int, int, str]] = []
+        for m in re.finditer(r"[^.!?\n]+[.!?]?(?:\s+|\n|$)", ch):
+            txt = m.group(0)
+            if len(txt.strip()) >= 25:
+                sent_spans.append((m.start(), m.end(), txt))
+
+        # Track last occurrence end-offset of every eligible content word
+        last_seen_end: Dict[str, int] = {}
+        seen_in_chapter: Set[str] = set()
+
+        for s_start, s_end, s_txt in sent_spans:
+            ws_in_sent = list(re.finditer(r"\b[A-Za-z]{4,}\b", s_txt))
+            unique_here = []
+            for wm in ws_in_sent:
+                w = wm.group(0)
+                wl = w.lower()
+                if ch_doc_freq[wl] > max_df:
+                    continue
+                if not (w[0].isupper() or len(w) >= 5):
+                    continue
+                if oov_only and wl in train_words_low:
+                    continue
+                unique_here.append(w)
+
+            for w in dict.fromkeys(unique_here):
+                if w in last_seen_end:
+                    gap = s_start - last_seen_end[w]
+                    for (lo, hi), lbl in zip(distance_bins, bin_labels):
+                        if lo <= gap <= hi:
+                            pool = pool_cap if w[0].isupper() else pool_low
+                            decoys = [d for d in pool if d.lower() != w.lower() and d not in seen_in_chapter and d not in s_txt]
+                            if decoys:
+                                decoy = decoys[int(rng.integers(0, len(decoys)))]
+                                s_bad = re.sub(rf"\b{re.escape(w)}\b", decoy, s_txt)
+                                if s_bad != s_txt:
+                                    buckets_raw[lbl].append((
+                                        ch[:s_start].encode("ascii"),
+                                        s_txt.encode("ascii"),
+                                        s_bad.encode("ascii"),
+                                    ))
+                            break
+            for w in unique_here:
+                last_seen_end[w] = s_end
+                seen_in_chapter.add(w)
+
+    # Subsample cleanly up to `max_per_bin` per bucket
+    buckets: Dict[str, List[Tuple[bytes, bytes, bytes]]] = {}
+    for lbl in bin_labels:
+        items = buckets_raw[lbl]
+        if len(items) > max_per_bin:
+            idx = rng.choice(len(items), size=max_per_bin, replace=False)
+            buckets[lbl] = [items[int(i)] for i in sorted(idx)]
+        else:
+            buckets[lbl] = items
+
+    return LongRangeDistanceSuite(buckets=buckets)
+
+
+def evaluate_long_range_distance_curve(
+    scorer: ProseModelScorer,
+    suite: LongRangeDistanceSuite,
+) -> Dict[str, dict]:
+    """Evaluate exact PMI-normalized entity/fact recall accuracy & bit gain per distance bucket!
+
+    Uses `PMI(good | prefix) - PMI(bad | prefix)` so baseline word frequency / OOV rarity cancels
+    identically (`50.0%` exact random floor whenever a model's attention window cannot reach `p1`!).
+    """
+    out: Dict[str, dict] = {}
+    for lbl, pairs in suite.buckets.items():
+        if not pairs:
+            out[lbl] = {"n": 0, "pmi_acc": 0.5, "raw_acc": 0.5, "pmi_delta_bits": 0.0}
+            continue
+        pmi_wins = 0.0
+        raw_wins = 0.0
+        deltas: List[float] = []
+        for pref, good, bad in pairs:
+            c_g = scorer.score_continuation_bits(pref, good)
+            c_b = scorer.score_continuation_bits(pref, bad)
+            u_g = scorer.score_bytes_bits(good)
+            u_b = scorer.score_bytes_bits(bad)
+            pmi_d = (c_b - u_b) - (c_g - u_g)
+            raw_d = c_b - c_g
+            deltas.append(pmi_d)
+            if pmi_d > 1e-9:
+                pmi_wins += 1.0
+            elif abs(pmi_d) <= 1e-9:
+                pmi_wins += 0.5
+            if raw_d > 1e-9:
+                raw_wins += 1.0
+            elif abs(raw_d) <= 1e-9:
+                raw_wins += 0.5
+        n = len(pairs)
+        out[lbl] = {
+            "n": n,
+            "pmi_acc": round(pmi_wins / n, 4),
+            "raw_acc": round(raw_wins / n, 4),
+            "pmi_delta_bits": round(float(np.mean(deltas)), 3),
+        }
+    return out
