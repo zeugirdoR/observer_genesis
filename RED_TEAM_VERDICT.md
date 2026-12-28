@@ -148,3 +148,17 @@ Optimal spatial dimension $d^*(r_H)$ comparing **Bare MDL** vs. **Theorem 6.1 Pi
 2. **No global `SO(1,3)` Poincaré invariance or Einstein field equations:** A local `(1, d)` statistical Hessian cone is NOT physical General Relativity, gravitational dynamics, or Lorentz-covariant quantum fields (`Attack 2`).
 3. **No derivation of cosmological low-entropy initial conditions:** Epistemic causal irreversibility (`Attack 4`) detects an existing arrow of time in irreversible dynamics; it does not explain *why* our universe began in a low-entropy state.
 4. **No physical gravitational time dilation:** Fisher-Rao belief arc-length (`Attack 6`) is information-geometric clock speed, not physical spacetime curvature slowing atomic clocks.
+
+
+---
+
+## Phase 7 Extension (Pillar B): Red-Team Audit of Emergent Curvature, Lensing & Event Horizons (`emergent_gravity.py`)
+
+Extending Attack 5 to dynamic multi-lag lightcones, Ollivier-Ricci curvature, geodesic lensing, and directed event horizons on `49`–`81` completely ID-scrambled observers (`experiments/emergent_gravity_results.json`):
+
+| Extension | What Survived Cleanly | Red-Team Hit Explicitly Accepted |
+|---|---|---|
+| **B1 — Finite Causal Lightcone** | Exact `c_eff = [1.000, 1.000, 1.000]` hops/step across `dt = 1, 2, 3` with `100.0%` spacelike Horizon Extinction (`d > dt`) from 49 scrambled observers. | Discrete lattice Manhattan lightcone — NOT continuous isotropic `SO(1, d)` Lorentz boost symmetry. |
+| **B2 — Ollivier-Ricci Curvature** | On a translation-invariant 9×9 scrambled torus, flat vacuum stays flat (`0.998x`, `kappa_OR ~ -0.010` uniformly), while an **endogenous localized entropy/matter source on 100% uniform flat `J_0`** stretches the metric `1.404x` and flips `kappa_OR` positive (`+0.0116` core vs `-0.0174` far); refractive core stretches `1.841x` (`+0.0225` vs `-0.0921`). | No closed two-way covariant Einstein back-reaction (`G_uv = 8 pi T_uv`): the localized matter/entropy source curves the epistemic metric, but does not yet move dynamically along its own curved geodesics! |
+| **B3 — Shapiro Delay & Lensing** | Clean symmetric Shapiro transit delay (`+2.214` endogenous matter on uniform `J_0`; `+4.289` + `2.33`-hop transverse ray bending on refractive core vs `0.00` on flat vacuum). | Discrete Fermat optical-metric deflection on a graph — NOT general-relativistic null-geodesic light bending with factor-of-2 spatial curvature! |
+| **B4 — Directed Event Horizon** | Exact `9/9` trapped interior nodes and `12/12` one-way horizon edges (`F1 = 1.0000`, `0` false alarms on flat vacuum) recovered purely from scrambled directed causal reachability. | Exact discrete classical/stochastic analogue horizon (Unruh dumb-hole / causal sink) — NOT a quantum black hole or Hawking radiation spectrum. |

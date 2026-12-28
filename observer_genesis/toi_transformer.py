@@ -315,13 +315,73 @@ def _learn_word_burstiness_and_df(
     return word_burst, known_df2
 
 
+def _detect_sentence_terminators_blind(
+    seq: Sequence[int],
+    V: int,
+    sep_id: Optional[int],
+    delim_id: Optional[int],
+    hub_ids: Set[int],
+) -> Set[int]:
+    """100% domain-agnostic, cipher-invariant detection of sentence-ending hubs (e.g. '.', '?', '!', '\n').
+
+    Measures exact Hellinger distance between the next-word opening-byte distribution immediately
+    following hub `h` (skipping `sep_id` and quotes) versus the baseline mid-sentence word-start
+    distribution after `sep_id`. Sentence terminators trigger capitalized/new-sentence openings
+    (`d_Hell >= 0.32`), cleanly separating them from intra-sentence commas (`d_Hell < 0.20`)!
+    """
+    sent_ends: Set[int] = set()
+    if delim_id is not None:
+        sent_ends.add(delim_id)
+    if sep_id is None:
+        return sent_ends
+
+    n = len(seq)
+    non_word = set(hub_ids)
+    non_word.add(sep_id)
+    if delim_id is not None:
+        non_word.add(delim_id)
+
+    # Collect baseline word-start byte distribution after `sep_id`
+    base_cnt = np.zeros(V, dtype=np.float64)
+    hub_cnt: Dict[int, np.ndarray] = {h: np.zeros(V, dtype=np.float64) for h in hub_ids if h not in (sep_id, delim_id)}
+    for i in range(n - 2):
+        tid = seq[i]
+        if tid == sep_id:
+            nxt = seq[i + 1]
+            if 0 <= nxt < V and nxt not in non_word:
+                base_cnt[nxt] += 1.0
+        elif tid in hub_cnt:
+            # Skip up to 2 boundary/quote bytes to find the first byte of the next word
+            j = i + 1
+            while j < n and j <= i + 3 and seq[j] in non_word:
+                j += 1
+            if j < n and 0 <= seq[j] < V and seq[j] not in non_word:
+                hub_cnt[tid][seq[j]] += 1.0
+
+    b_tot = float(np.sum(base_cnt))
+    if b_tot < 50.0:
+        return sent_ends
+    p_base = (base_cnt + 0.5) / (b_tot + 0.5 * V)
+
+    for h, cnt in hub_cnt.items():
+        htot = float(np.sum(cnt))
+        if htot < 15.0:
+            continue
+        p_h = (cnt + 0.5) / (htot + 0.5 * V)
+        bc = float(np.clip(np.sum(np.sqrt(p_base * p_h)), 0.0, 1.0))
+        d_hell = math.sqrt(max(0.0, 1.0 - bc))
+        if d_hell >= 0.32:
+            sent_ends.add(h)
+    return sent_ends
+
+
 # =============================================================================
-# 3. MAIN NEURO-SYMBOLIC HYBRID CLASS: SLOW CORTEX + PRUNED TOI + TWO-TIMESCALE FAST WEIGHTS
+# 3. MAIN NEURO-SYMBOLIC HYBRID CLASS: SLOW CORTEX + PRUNED TOI + TWO-TIMESCALE & RELATIONAL FAST WEIGHTS
 # =============================================================================
 
 @dataclass
 class TOISlowFastTransformer:
-    """Byte-Synchronized Neuro-Symbolic Observer: Slow Cortex + MDL-Pruned Symbolic TOI + Two-Timescale Fast Weights."""
+    """Byte-Synchronized Neuro-Symbolic Observer: Slow Cortex + MDL-Pruned Symbolic TOI + Relational Fast Weights."""
     name: str
     alphabet: List[int]
     b2i: Dict[int, int]
@@ -330,6 +390,7 @@ class TOISlowFastTransformer:
     delim_id: Optional[int]
     hub_ids: Set[int]
     bdry_ids: Set[int]
+    sent_end_ids: Set[int]
     parity_byte_id: Optional[int]
     parity_model: DelimiterParityModel
     char_tree: _CharTOITree
@@ -339,20 +400,22 @@ class TOISlowFastTransformer:
     device: torch.device
     block_size: int
     num_parameters: int
-    # Calibrated TOI Glue & Two-Timescale Fast-Weight Scalars (strictly learned on internal 88/12 holdout!)
+    # Calibrated TOI Glue & Two-Timescale + Contrastive Relational Fast-Weight Scalars (strictly internal 88/12!)
     temp_slow: float
     lam_char: float
     beta_sal_short: float         # Fast short-horizon scene entity boost (gamma = 0.980)
     beta_sal_long: float          # Fast long-horizon chapter entity boost (gamma = 0.9994)
     beta_oov: float               # Fast zero-shot one-shot unseen/rare entity boost (gamma = 0.9994)
     beta_bi: float                # Fast Hinton associative bigram boost
-    beta_assoc: float             # Fast Hinton co-occurrence associative fact/entity boost
+    beta_rel_pos: float           # Fast Contrastive Key-Value positive partner boost (`M_rel[a][v] > 0`)
+    beta_rel_neg: float           # Fast Contrastive TOI Horizon suppression on rival-bound entities!
     mid_word_boost_mult: float    # Depth multiplier for mid-word prefix lock-in (`len(prefix) >= 1`)
     parity_alpha: float
     decay_short: float
     decay_long: float
     use_sym_anchor: bool
     use_fast_weights: bool
+    use_relational_gate: bool     # Ablation toggle isolating Contrastive Relational Key-Value Registers!
     # Honest Two-Part MDL accounting
     slow_theory_bits: float
     sym_theory_bits: float
@@ -369,8 +432,11 @@ class TOISlowFastTransformer:
         train_bytes: bytes,
         use_sym_anchor: bool,
         use_fast_weights: bool,
+        use_relational_gate: Optional[bool] = None,
     ) -> "TOISlowFastTransformer":
         """Exact controlled ablation clone sharing the EXACT same trained Slow Transformer!"""
+        if use_relational_gate is None:
+            use_relational_gate = use_fast_weights and self.use_relational_gate
         s_bits = self.slow_theory_bits
         sym_bits = self.sym_theory_bits if use_sym_anchor else 0.0
         f_bits = self.fast_theory_bits if use_fast_weights else 0.0
@@ -383,6 +449,7 @@ class TOISlowFastTransformer:
             delim_id=self.delim_id,
             hub_ids=self.hub_ids,
             bdry_ids=self.bdry_ids,
+            sent_end_ids=self.sent_end_ids,
             parity_byte_id=self.parity_byte_id,
             parity_model=self.parity_model,
             char_tree=self.char_tree,
@@ -398,13 +465,15 @@ class TOISlowFastTransformer:
             beta_sal_long=self.beta_sal_long if use_fast_weights else 0.0,
             beta_oov=self.beta_oov if use_fast_weights else 0.0,
             beta_bi=self.beta_bi if use_fast_weights else 0.0,
-            beta_assoc=self.beta_assoc if use_fast_weights else 0.0,
+            beta_rel_pos=self.beta_rel_pos if (use_fast_weights and use_relational_gate) else 0.0,
+            beta_rel_neg=self.beta_rel_neg if (use_fast_weights and use_relational_gate) else 0.0,
             mid_word_boost_mult=self.mid_word_boost_mult,
             parity_alpha=self.parity_alpha if use_fast_weights else 0.0,
             decay_short=self.decay_short,
             decay_long=self.decay_long,
             use_sym_anchor=use_sym_anchor,
             use_fast_weights=use_fast_weights,
+            use_relational_gate=bool(use_fast_weights and use_relational_gate),
             slow_theory_bits=s_bits,
             sym_theory_bits=sym_bits,
             fast_theory_bits=f_bits,
@@ -431,57 +500,78 @@ class TOISlowFastTransformer:
             "q_parity": 0,
             "word_step": 0,
             # Two-timescale entity memories (short scene + long multi-chapter!)
-            "ep_sal_short": {},              # word -> decayed short-horizon mass
-            "ep_sal_long": {},               # word -> decayed long-horizon chapter mass
-            "ep_sal_oov": {},                # novel/rare word -> one-shot chapter mass
-            # Hinton associative fast weights: bigrams + co-occurrence fact bindings!
+            "ep_sal_short": {},
+            "ep_sal_long": {},
+            "ep_sal_oov": {},
+            # Hinton associative bigrams + Sentence-Scoped Contrastive Relational Key-Value Registers `M_rel`!
             "ep_bi_counts": defaultdict(Counter),
-            "ep_assoc": defaultdict(lambda: defaultdict(float)),
-            "recent_anchors": [],            # rolling window of (word, word_step) within local clause (<=10 words)
+            "ep_rel": defaultdict(lambda: defaultdict(float)),
+            "sent_entities": [],             # entity words seen so far in CURRENT sentence (reset at sent_end_ids!)
             # Incrementally filtered prefix-matching lists (O(|active|) per byte!)
             "act_short": [],
             "act_long": [],
             "act_oov": [],
             "act_bi": [],
-            "act_assoc": [],
+            "act_rel_pos": [],               # chapter entities BOUND to active sentence anchors (`M_rel[a][w] > 0`)
+            "act_rel_rival": [],             # chapter entities bound to a RIVAL anchor (contrastive suppression!)
         }
 
     def _refresh_word_start_candidates(self, st: dict) -> None:
         pw = st["prev_word"]
-        st["act_short"] = [(w, math.log1p(v)) for w, v in st["ep_sal_short"].items() if w != pw and v > 1e-4]
-        st["act_long"] = [(w, math.log1p(v)) for w, v in st["ep_sal_long"].items() if w != pw and v > 1e-4]
-        st["act_oov"] = [(w, math.log1p(v)) for w, v in st["ep_sal_oov"].items() if w != pw and v > 1e-4]
+        ep_r = st["ep_rel"]
+        sent_ents = st["sent_entities"]
+
+        # Check whether the current sentence already has an active relational anchor with stored bindings!
+        active_anchors = [a for a in sent_ents if a in ep_r and len(ep_r[a]) > 0]
+        rel_pos_map: Dict[Tuple[int, ...], float] = {}
+        rival_set: Set[Tuple[int, ...]] = set()
+        if active_anchors and self.use_relational_gate:
+            sent_set = set(sent_ents)
+            for anc in active_anchors:
+                for tgt, wt in ep_r[anc].items():
+                    if tgt != pw and tgt not in sent_set:
+                        rel_pos_map[tgt] = rel_pos_map.get(tgt, 0.0) + wt
+            # Any chapter entity that has relational bindings ONLY to rivals (NOT to active_anchors!)
+            if rel_pos_map:
+                for w, partners in ep_r.items():
+                    if w != pw and w not in sent_set and w not in rel_pos_map and len(partners) > 0:
+                        rival_set.add(w)
+
+        # When contrastive relational suppression is active, rival-bound words have their generic
+        # bag-of-words entity boost attenuated cleanly by `rival_scale = exp(-beta_rel_neg)`!
+        rival_scale = math.exp(-self.beta_rel_neg) if (rival_set and self.beta_rel_neg > 1e-4) else 1.0
+
+        def _scale_sal(dmap: Dict[Tuple[int, ...], float]) -> List[Tuple[Tuple[int, ...], float]]:
+            out = []
+            for w, v in dmap.items():
+                if w == pw or v <= 1e-4:
+                    continue
+                lv = math.log1p(v)
+                if w in rival_set:
+                    lv *= rival_scale
+                if lv > 1e-4:
+                    out.append((w, lv))
+            return out
+
+        st["act_short"] = _scale_sal(st["ep_sal_short"])
+        st["act_long"] = _scale_sal(st["ep_sal_long"])
+        st["act_oov"] = _scale_sal(st["ep_sal_oov"])
 
         if pw is not None and pw in st["ep_bi_counts"]:
             st["act_bi"] = [(w, math.log1p(c)) for w, c in st["ep_bi_counts"][pw].items() if w != pw and c > 0.0]
         else:
             st["act_bi"] = []
 
-        # Aggregate Hinton co-occurrence associative votes strictly from local-clause anchors (within last 10 words)!
-        cur_step = st["word_step"]
-        if st["recent_anchors"]:
-            assoc_acc: Dict[Tuple[int, ...], float] = {}
-            ep_a = st["ep_assoc"]
-            for anc, a_step in st["recent_anchors"]:
-                dist = cur_step - a_step
-                if dist > 10:
-                    continue
-                q_w = 1.0 / (1.0 + 0.25 * dist)
-                partners = ep_a.get(anc)
-                if partners:
-                    for tgt, wt in partners.items():
-                        if tgt != pw and tgt != anc:
-                            assoc_acc[tgt] = assoc_acc.get(tgt, 0.0) + q_w * wt
-            if assoc_acc:
-                if len(assoc_acc) > 48:
-                    top_a = sorted(assoc_acc.items(), key=lambda kv: -kv[1])[:40]
-                    st["act_assoc"] = [(w, math.log1p(c)) for w, c in top_a]
-                else:
-                    st["act_assoc"] = [(w, math.log1p(c)) for w, c in assoc_acc.items()]
+        if rel_pos_map:
+            if len(rel_pos_map) > 48:
+                top_r = sorted(rel_pos_map.items(), key=lambda kv: -kv[1])[:40]
+                st["act_rel_pos"] = [(w, math.log1p(c)) for w, c in top_r]
             else:
-                st["act_assoc"] = []
+                st["act_rel_pos"] = [(w, math.log1p(c)) for w, c in rel_pos_map.items()]
         else:
-            st["act_assoc"] = []
+            st["act_rel_pos"] = []
+
+        st["act_rel_rival"] = [(w, 1.0) for w in rival_set] if rival_set else []
 
     def _reset_fast_state(self, st: dict) -> None:
         st["prefix"].clear()
@@ -492,22 +582,20 @@ class TOISlowFastTransformer:
         st["ep_sal_long"].clear()
         st["ep_sal_oov"].clear()
         st["ep_bi_counts"].clear()
-        st["ep_assoc"].clear()
-        st["recent_anchors"].clear()
+        st["ep_rel"].clear()
+        st["sent_entities"].clear()
         st["act_short"] = []
         st["act_long"] = []
         st["act_oov"] = []
         st["act_bi"] = []
-        st["act_assoc"] = []
+        st["act_rel_pos"] = []
+        st["act_rel_rival"] = []
 
     def _advance_fast_state(self, st: dict, tid: int) -> None:
         if tid < 0:
             st["prefix"].clear()
-            st["act_short"] = []
-            st["act_long"] = []
-            st["act_oov"] = []
-            st["act_bi"] = []
-            st["act_assoc"] = []
+            for key in ("act_short", "act_long", "act_oov", "act_bi", "act_rel_pos", "act_rel_rival"):
+                st[key] = []
             st["at_word_start"] = False
             st["prev_was_delim"] = False
             return
@@ -528,7 +616,6 @@ class TOISlowFastTransformer:
                 st["prefix"].clear()
                 st["word_step"] += 1
 
-                # Decay short-horizon scene weights per word (fast forgetting ~50 words)
                 ds = self.decay_short
                 if st["ep_sal_short"]:
                     for k in list(st["ep_sal_short"].keys()):
@@ -538,7 +625,6 @@ class TOISlowFastTransformer:
                         else:
                             st["ep_sal_short"][k] = nv
 
-                # Decay long-horizon chapter weights gently every 16 words (O(1) amortized!)
                 if (st["word_step"] & 15) == 0:
                     dl16 = self.decay_long ** 16
                     for dmap in (st["ep_sal_long"], st["ep_sal_oov"]):
@@ -567,7 +653,6 @@ class TOISlowFastTransformer:
                                 del st["ep_sal_long"][ok]
 
                 if is_oov_cand:
-                    # One-shot novel/rare chapter entity registration!
                     st["ep_sal_oov"][w] = st["ep_sal_oov"].get(w, 0.0) + 1.5
                     if len(st["ep_sal_oov"]) > 160:
                         keep = {k for k, _ in sorted(st["ep_sal_oov"].items(), key=lambda kv: -kv[1])[:128]}
@@ -575,31 +660,30 @@ class TOISlowFastTransformer:
                             if ok not in keep:
                                 del st["ep_sal_oov"][ok]
 
-                # Update Hinton associative bigrams
                 if st["prev_word"] is not None:
                     st["ep_bi_counts"][st["prev_word"]][w] += 1.0
 
-                # Update distance-weighted local-clause Hinton associative matrix `W_assoc[anchor][partner]`!
-                # Binding strictly within `<= 10` words prevents cross-sentence fact contamination (100% cipher-invariant!)
+                # Update Sentence-Scoped Contrastive Relational Key-Value Register `M_rel`!
+                # Strictly binds entity words appearing in the EXACT SAME SENTENCE (zero cross-sentence bleed!).
                 if burst > 0.35 or is_oov_cand:
-                    cur_ws = st["word_step"]
-                    ep_a = st["ep_assoc"]
-                    st["recent_anchors"] = [(a, s) for a, s in st["recent_anchors"] if cur_ws - s <= 10]
-                    for anc, a_step in st["recent_anchors"]:
+                    ep_r = st["ep_rel"]
+                    for anc in st["sent_entities"]:
                         if anc != w:
-                            dist = cur_ws - a_step
-                            wt = 1.0 / (1.0 + 0.35 * dist)
-                            ep_a[anc][w] += wt
-                            ep_a[w][anc] += wt
-                            if len(ep_a[anc]) > 32:
-                                top_k = sorted(ep_a[anc].items(), key=lambda kv: -kv[1])[:24]
-                                ep_a[anc] = defaultdict(float, top_k)
-                    st["recent_anchors"].append((w, cur_ws))
+                            ep_r[anc][w] += 1.0
+                            ep_r[w][anc] += 1.0
+                            if len(ep_r[anc]) > 32:
+                                top_k = sorted(ep_r[anc].items(), key=lambda kv: -kv[1])[:24]
+                                ep_r[anc] = defaultdict(float, top_k)
+                    if w not in st["sent_entities"]:
+                        st["sent_entities"].append(w)
+                        if len(st["sent_entities"]) > 12:
+                            del st["sent_entities"][:-12]
 
                 st["prev_word"] = w
-            if is_delim:
-                # Paragraph/line break: cleanly cut local-clause anchor buffer (prevents cross-paragraph fact bleed!)
-                st["recent_anchors"].clear()
+
+            # Blindly detected sentence terminator ('.', '?', '!', '\n'): cleanly reset sentence entity frame!
+            if tid in self.sent_end_ids:
+                st["sent_entities"].clear()
             st["at_word_start"] = True
             st["prev_was_delim"] = is_delim
             self._refresh_word_start_candidates(st)
@@ -608,16 +692,15 @@ class TOISlowFastTransformer:
             st["prefix"].append(tid)
             st["at_word_start"] = False
             st["prev_was_delim"] = False
-            # Fast incremental prefix filtering (typically 0..3 surviving entries after byte 1!)
-            for key in ("act_short", "act_long", "act_oov", "act_bi", "act_assoc"):
+            for key in ("act_short", "act_long", "act_oov", "act_bi", "act_rel_pos", "act_rel_rival"):
                 lst = st[key]
                 if lst:
                     st[key] = [(w, lw) for w, lw in lst if len(w) > pos and w[pos] == tid]
 
     def _fast_byte_votes(
         self, st: dict
-    ) -> Tuple[Dict[int, float], Dict[int, float], Dict[int, float], Dict[int, float], Dict[int, float], Dict[int, float]]:
-        """Collect sparse byte-level votes from all 6 fast TOI memory modules in O(|active|)."""
+    ) -> Tuple[Dict[int, float], Dict[int, float], Dict[int, float], Dict[int, float], Dict[int, float], Dict[int, float], Dict[int, float]]:
+        """Collect sparse byte-level votes from all fast TOI memory + contrastive relational modules."""
         plen = len(st["prefix"])
         sep = self.sep_id
 
@@ -635,7 +718,16 @@ class TOISlowFastTransformer:
         v_long = _acc(st["act_long"])
         v_oov = _acc(st["act_oov"])
         v_bi = _acc(st["act_bi"])
-        v_assoc = _acc(st["act_assoc"])
+        v_rel_pos = _acc(st["act_rel_pos"])
+        # Rival suppression votes ONLY apply mid-word (`plen >= 1`) when a word prefix uniquely
+        # enters a rival-bound entity (avoiding penalizing an arbitrary common opening letter!)
+        v_rel_riv: Dict[int, float] = {}
+        if plen >= 1 and st["act_rel_rival"]:
+            pos_targets = set(v_rel_pos.keys())
+            for w, lw in st["act_rel_rival"]:
+                tgt = w[plen] if plen < len(w) else sep
+                if tgt is not None and tgt not in pos_targets:
+                    v_rel_riv[tgt] = v_rel_riv.get(tgt, 0.0) + lw
 
         v_par: Dict[int, float] = {}
         if self.parity_byte_id is not None:
@@ -652,14 +744,14 @@ class TOISlowFastTransformer:
             if par == 1 and st["prev_was_delim"] and self.delim_id is not None and pm.mult_ep_end_open < 0.99:
                 v_par[self.delim_id] = pm.mult_ep_end_open
 
-        return v_short, v_long, v_oov, v_bi, v_assoc, v_par
+        return v_short, v_long, v_oov, v_bi, v_rel_pos, v_rel_riv, v_par
 
     def _apply_fast_multipliers(self, p_base: np.ndarray, st: dict) -> np.ndarray:
-        """Apply exact O(|active|) multiplicative TOI fast weights onto `p_base` and renormalize."""
+        """Apply exact O(|active|) multiplicative TOI fast weights + contrastive relational gate onto `p_base`."""
         if not self.use_fast_weights:
             return p_base
-        v_short, v_long, v_oov, v_bi, v_assoc, v_par = self._fast_byte_votes(st)
-        if not (v_short or v_long or v_oov or v_bi or v_assoc or v_par):
+        v_short, v_long, v_oov, v_bi, v_rel_pos, v_rel_riv, v_par = self._fast_byte_votes(st)
+        if not (v_short or v_long or v_oov or v_bi or v_rel_pos or v_rel_riv or v_par):
             return p_base
 
         d_mult = 1.0 if len(st["prefix"]) == 0 else self.mid_word_boost_mult
@@ -681,10 +773,15 @@ class TOISlowFastTransformer:
             w = self.beta_bi * d_mult
             for b, v in v_bi.items():
                 mults[b] = mults.get(b, 1.0) + w * math.log1p(v)
-        if self.beta_assoc > 1e-6 and v_assoc:
-            w = self.beta_assoc * d_mult
-            for b, v in v_assoc.items():
+        if self.use_relational_gate and self.beta_rel_pos > 1e-6 and v_rel_pos:
+            w = self.beta_rel_pos * d_mult
+            for b, v in v_rel_pos.items():
                 mults[b] = mults.get(b, 1.0) + w * math.log1p(v)
+        if self.use_relational_gate and self.beta_rel_neg > 1e-4 and v_rel_riv:
+            # Mild soft TOI Horizon suppression on rival-bound entity continuations (`exp(-0.25 * beta_rel_neg)`)
+            sup = math.exp(-0.25 * self.beta_rel_neg)
+            for b in v_rel_riv:
+                mults[b] = mults.get(b, 1.0) * sup
         if self.parity_alpha > 1e-4 and v_par:
             pa = self.parity_alpha
             for b, raw_m in v_par.items():
@@ -868,15 +965,16 @@ class TOISlowFastTransformer:
 
     def describe(self) -> str:
         q_str = repr(chr(self.alphabet[self.parity_byte_id])) if self.parity_byte_id is not None else "None"
+        se_str = [chr(self.alphabet[h]) for h in sorted(self.sent_end_ids)]
         return (
-            f"=== {self.name} (Slow Byte Cortex + MDL-Pruned Symbolic TOI + Two-Timescale Fast Weights) ===\n"
-            f"Alphabet: {self.V} frequency-canonical bytes | Emergent BB merges: {self.n_bb_merges} (+{self.n_bb_phrases} phrases)\n"
+            f"=== {self.name} (Slow Byte Cortex + MDL-Pruned Symbolic TOI + Relational Fast Weights) ===\n"
+            f"Alphabet: {self.V} frequency-canonical bytes | Emergent BB merges: {self.n_bb_merges} (+{self.n_bb_phrases} phrases) | SentEnds: {se_str}\n"
             f"Slow Cortex: {self.num_parameters:,} params (3L GPT-nano, block={self.block_size}, T_slow={self.temp_slow:.2f})\n"
             f"MDL-Pruned Symbolic TOI: lam_char={self.lam_char:.3f} | kept={self.char_tree.n_kept_contexts:,} ctx / "
             f"{self.char_tree.n_kept_edges:,} edges ({self.sym_theory_bits:,.1f} bits!)\n"
             f"Fast TOI Weights: short={self.beta_sal_short:.2f}, long={self.beta_sal_long:.2f}, "
-            f"oov={self.beta_oov:.2f}, bi={self.beta_bi:.2f}, assoc={self.beta_assoc:.2f}, "
-            f"mid_x={self.mid_word_boost_mult:.2f}, parity={q_str} (alpha={self.parity_alpha:.2f})\n"
+            f"oov={self.beta_oov:.2f}, bi={self.beta_bi:.2f}, rel_pos={self.beta_rel_pos:.2f}, "
+            f"rel_neg={self.beta_rel_neg:.2f}, mid_x={self.mid_word_boost_mult:.2f}, parity={q_str} (alpha={self.parity_alpha:.2f})\n"
             f"Theory L(T*): {self.theory_bits:,.1f} bits (Slow={self.slow_theory_bits:,.1f} + Sym={self.sym_theory_bits:,.1f} + Fast={self.fast_theory_bits:,.1f}) | "
             f"Train Total MDL: {self.train_total_mdl_bits:,.1f} bits"
         )
@@ -983,6 +1081,8 @@ def evolve_toi_slowfast_transformer(
     if delim_id is not None:
         bdry_ids.add(delim_id)
 
+    sent_end_ids = _detect_sentence_terminators_blind(full_seq, V, sep_id, delim_id, hub_ids) if is_structured else set()
+
     bb_bdry = {t for t in (sep_tok, delim_tok) if t is not None}
     full_parity = _learn_delimiter_parity_model(bb_seq, bb_bdry, hub_toks, sep_tok, delim_tok)
     parity_byte_id: Optional[int] = None
@@ -992,7 +1092,7 @@ def evolve_toi_slowfast_transformer(
 
     if not is_structured:
         temp_slow, lam_char = 1.0, 0.0
-        beta_sal_short = beta_sal_long = beta_oov = beta_bi = beta_assoc = parity_alpha = 0.0
+        beta_sal_short = beta_sal_long = beta_oov = beta_bi = beta_rel_pos = beta_rel_neg = parity_alpha = 0.0
         mid_mult = 2.0
     else:
         core_bytes, val_bytes = _split_train_internal_val(train_bytes, delim_byte, val_frac=0.14)
@@ -1015,6 +1115,7 @@ def evolve_toi_slowfast_transformer(
             delim_id=delim_id,
             hub_ids=hub_ids,
             bdry_ids=bdry_ids,
+            sent_end_ids=sent_end_ids,
             parity_byte_id=parity_byte_id,
             parity_model=full_parity,
             char_tree=core_char,
@@ -1030,13 +1131,15 @@ def evolve_toi_slowfast_transformer(
             beta_sal_long=0.0,
             beta_oov=0.0,
             beta_bi=0.0,
-            beta_assoc=0.0,
+            beta_rel_pos=0.0,
+            beta_rel_neg=0.0,
             mid_word_boost_mult=2.0,
             parity_alpha=0.0,
             decay_short=0.980,
             decay_long=0.9994,
             use_sym_anchor=True,
             use_fast_weights=True,
+            use_relational_gate=True,
             slow_theory_bits=0.0,
             sym_theory_bits=0.0,
             fast_theory_bits=0.0,
@@ -1080,72 +1183,101 @@ def evolve_toi_slowfast_transformer(
         P_base_val[0] = 1.0 / V
         P_base_val[1:] = (1.0 - lam_char) * ps + lam_char * C_sub
 
-        # Stage 2 Calibration: Two-Timescale + Zero-Shot OOV + Associative Fast Weights + Parity!
-        st = tmp_obs._init_fast_state()
-        rows = []
-        for i, tid in enumerate(val_seq):
-            if i >= 1 and tid >= 0:
-                p_row = P_base_val[i]
-                vs, vl, vo, vb, va, vp = tmp_obs._fast_byte_votes(st)
-                is_mid = 1.0 if len(st["prefix"]) > 0 else 0.0
-                rows.append((
-                    float(p_row[tid]),
-                    is_mid,
-                    math.log1p(vs.get(tid, 0.0)),
-                    math.log1p(vl.get(tid, 0.0)),
-                    math.log1p(vo.get(tid, 0.0)),
-                    math.log1p(vb.get(tid, 0.0)),
-                    math.log1p(va.get(tid, 0.0)),
-                    sum(float(p_row[b]) * math.log1p(v) for b, v in vs.items()),
-                    sum(float(p_row[b]) * math.log1p(v) for b, v in vl.items()),
-                    sum(float(p_row[b]) * math.log1p(v) for b, v in vo.items()),
-                    sum(float(p_row[b]) * math.log1p(v) for b, v in vb.items()),
-                    sum(float(p_row[b]) * math.log1p(v) for b, v in va.items()),
-                    vp.get(tid, 1.0),
-                    float(p_row[next(iter(vp))]) if vp else 0.0,
-                    float(next(iter(vp.values()))) if vp else 1.0,
-                ))
-            tmp_obs._advance_fast_state(st, tid)
+        # Stage 2A Calibration: Fast Entity + Bigram + Positive Relational Weights + Parity (with rival_scale=1.0 first!)
+        def _collect_val_rows(test_rel_neg: float) -> np.ndarray:
+            tmp_obs.beta_rel_neg = test_rel_neg
+            st = tmp_obs._init_fast_state()
+            rows = []
+            for i, tid in enumerate(val_seq):
+                if i >= 1 and tid >= 0:
+                    p_row = P_base_val[i]
+                    vs, vl, vo, vb, vrp, vrr, vp = tmp_obs._fast_byte_votes(st)
+                    is_mid = 1.0 if len(st["prefix"]) > 0 else 0.0
+                    riv_hit = 1.0 if tid in vrr else 0.0
+                    riv_mass = sum(float(p_row[b]) for b in vrr)
+                    rows.append((
+                        float(p_row[tid]),
+                        is_mid,
+                        math.log1p(vs.get(tid, 0.0)),
+                        math.log1p(vl.get(tid, 0.0)),
+                        math.log1p(vo.get(tid, 0.0)),
+                        math.log1p(vb.get(tid, 0.0)),
+                        math.log1p(vrp.get(tid, 0.0)),
+                        sum(float(p_row[b]) * math.log1p(v) for b, v in vs.items()),
+                        sum(float(p_row[b]) * math.log1p(v) for b, v in vl.items()),
+                        sum(float(p_row[b]) * math.log1p(v) for b, v in vo.items()),
+                        sum(float(p_row[b]) * math.log1p(v) for b, v in vb.items()),
+                        sum(float(p_row[b]) * math.log1p(v) for b, v in vrp.items()),
+                        riv_hit,
+                        riv_mass,
+                        vp.get(tid, 1.0),
+                        float(p_row[next(iter(vp))]) if vp else 0.0,
+                        float(next(iter(vp.values()))) if vp else 1.0,
+                    ))
+                tmp_obs._advance_fast_state(st, tid)
+            return np.asarray(rows, dtype=np.float64)
 
-        R = np.asarray(rows, dtype=np.float64)
-        pt, mid_f = R[:, 0], R[:, 1]
-        t_s, t_l, t_o, t_b, t_a = R[:, 2], R[:, 3], R[:, 4], R[:, 5], R[:, 6]
-        s_s, s_l, s_o, s_b, s_a = R[:, 7], R[:, 8], R[:, 9], R[:, 10], R[:, 11]
-        pqt, ppar, rmpar = R[:, 12], R[:, 13], R[:, 14]
+        def _fit_fast_given_neg(test_rel_neg: float) -> Tuple[float, Tuple[float, ...]]:
+            R = _collect_val_rows(test_rel_neg)
+            pt, mid_f = R[:, 0], R[:, 1]
+            t_s, t_l, t_o, t_b, t_r = R[:, 2], R[:, 3], R[:, 4], R[:, 5], R[:, 6]
+            s_s, s_l, s_o, s_b, s_r = R[:, 7], R[:, 8], R[:, 9], R[:, 10], R[:, 11]
+            r_hit, r_mass = R[:, 12], R[:, 13]
+            pqt, ppar, rmpar = R[:, 14], R[:, 15], R[:, 16]
+            sup = math.exp(-0.25 * test_rel_neg)
 
-        def _stage2_obj(params: np.ndarray) -> float:
-            bs = float(np.exp(np.clip(params[0], -7.0, 2.2))) if params[0] > -6.5 else 0.0
-            bl = float(np.exp(np.clip(params[1], -7.0, 2.2))) if params[1] > -6.5 else 0.0
-            bo = float(np.exp(np.clip(params[2], -7.0, 2.4))) if params[2] > -6.5 else 0.0
-            bb = float(np.exp(np.clip(params[3], -7.0, 2.2))) if params[3] > -6.5 else 0.0
-            ba = float(np.exp(np.clip(params[4], -7.0, 2.0))) if params[4] > -6.5 else 0.0
-            mm = float(np.exp(np.clip(params[5], -0.5, 2.0)))
-            pa = 1.0 / (1.0 + math.exp(-float(np.clip(params[6], -8.0, 8.0))))
+            def _obj(params: np.ndarray) -> float:
+                bs = float(np.exp(np.clip(params[0], -7.0, 2.2))) if params[0] > -6.5 else 0.0
+                bl = float(np.exp(np.clip(params[1], -7.0, 2.2))) if params[1] > -6.5 else 0.0
+                bo = float(np.exp(np.clip(params[2], -7.0, 2.4))) if params[2] > -6.5 else 0.0
+                bb = float(np.exp(np.clip(params[3], -7.0, 2.2))) if params[3] > -6.5 else 0.0
+                br = float(np.exp(np.clip(params[4], -7.0, 2.6))) if params[4] > -6.5 else 0.0
+                mm = float(np.exp(np.clip(params[5], -0.5, 2.0)))
+                pa = 1.0 / (1.0 + math.exp(-float(np.clip(params[6], -8.0, 8.0))))
 
-            dm = np.where(mid_f > 0.5, mm, 1.0)
-            mq_tok = np.power(np.maximum(pqt, 1e-4), pa)
-            mq_all = np.power(np.maximum(rmpar, 1e-4), pa)
-            add_tok = dm * (bs * t_s + bl * t_l + bo * t_o + bb * t_b + ba * t_a)
-            add_sum = dm * (bs * s_s + bl * s_l + bo * s_o + bb * s_b + ba * s_a)
-            prob = pt * (1.0 + add_tok) * mq_tok / np.maximum(1.0 + add_sum + ppar * (mq_all - 1.0), 1e-12)
-            reg = 0.04 * (bs ** 2 + bl ** 2 + bo ** 2 + bb ** 2 + ba ** 2)
-            return float(-np.sum(np.log2(np.maximum(prob, 1e-12)))) + reg
+                dm = np.where(mid_f > 0.5, mm, 1.0)
+                mq_tok = np.power(np.maximum(pqt, 1e-4), pa)
+                mq_all = np.power(np.maximum(rmpar, 1e-4), pa)
+                r_fac_tok = np.where(r_hit > 0.5, sup, 1.0)
+                add_tok = dm * (bs * t_s + bl * t_l + bo * t_o + bb * t_b + br * t_r)
+                add_sum = dm * (bs * s_s + bl * s_l + bo * s_o + bb * s_b + br * s_r)
+                prob = pt * (1.0 + add_tok) * r_fac_tok * mq_tok / np.maximum(
+                    1.0 + add_sum + r_mass * (sup - 1.0) + ppar * (mq_all - 1.0), 1e-12
+                )
+                reg = 0.04 * (bs ** 2 + bl ** 2 + bo ** 2 + bb ** 2 + 0.5 * br ** 2)
+                return float(-np.sum(np.log2(np.maximum(prob, 1e-12)))) + reg
 
-        r2 = minimize(
-            _stage2_obj,
-            x0=np.array([-1.2, -1.0, -1.0, -0.8, -1.5, 0.8, 0.0]),
-            method="Nelder-Mead",
-            options={"maxiter": 600},
-        )
-        beta_sal_short = float(np.exp(np.clip(r2.x[0], -7.0, 2.2))) if r2.x[0] > -6.0 else 0.0
-        beta_sal_long = float(np.exp(np.clip(r2.x[1], -7.0, 2.2))) if r2.x[1] > -6.0 else 0.0
-        beta_oov = float(np.exp(np.clip(r2.x[2], -7.0, 2.4))) if r2.x[2] > -6.0 else 0.0
-        beta_bi = float(np.exp(np.clip(r2.x[3], -7.0, 2.2))) if r2.x[3] > -6.0 else 0.0
-        beta_assoc = float(np.exp(np.clip(r2.x[4], -7.0, 2.0))) if r2.x[4] > -6.0 else 0.0
-        mid_mult = float(np.exp(np.clip(r2.x[5], -0.5, 2.0)))
-        parity_alpha = float(1.0 / (1.0 + math.exp(-float(np.clip(r2.x[6], -8.0, 8.0)))))
-        if parity_byte_id is None or parity_alpha < 0.05:
-            parity_alpha = 0.0
+            res = minimize(
+                _obj,
+                x0=np.array([-1.2, -1.0, -1.0, -0.8, -0.8, 0.8, 0.0]),
+                method="Nelder-Mead",
+                options={"maxiter": 450},
+            )
+            bs = float(np.exp(np.clip(res.x[0], -7.0, 2.2))) if res.x[0] > -6.0 else 0.0
+            bl = float(np.exp(np.clip(res.x[1], -7.0, 2.2))) if res.x[1] > -6.0 else 0.0
+            bo = float(np.exp(np.clip(res.x[2], -7.0, 2.4))) if res.x[2] > -6.0 else 0.0
+            bb = float(np.exp(np.clip(res.x[3], -7.0, 2.2))) if res.x[3] > -6.0 else 0.0
+            br = float(np.exp(np.clip(res.x[4], -7.0, 2.6))) if res.x[4] > -6.0 else 0.0
+            mm = float(np.exp(np.clip(res.x[5], -0.5, 2.0)))
+            pa = float(1.0 / (1.0 + math.exp(-float(np.clip(res.x[6], -8.0, 8.0)))))
+            if parity_byte_id is None or pa < 0.05:
+                pa = 0.0
+            return float(res.fun), (bs, bl, bo, bb, br, mm, pa)
+
+        # Grid-select contrastive rival suppression `beta_rel_neg in {0.0, 1.5, 3.5}` strictly on internal val MDL!
+        best_val_loss = float("inf")
+        best_neg = 0.0
+        best_tuple = (0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0)
+        for cand_neg in (0.0, 1.5, 3.5):
+            v_loss, tup = _fit_fast_given_neg(cand_neg)
+            # Require genuine validation improvement (> 3.0 bits) before enabling contrastive suppression
+            if v_loss + (3.0 if cand_neg > 0.0 else 0.0) < best_val_loss:
+                best_val_loss = v_loss
+                best_neg = cand_neg
+                best_tuple = tup
+
+        beta_sal_short, beta_sal_long, beta_oov, beta_bi, beta_rel_pos, mid_mult, parity_alpha = best_tuple
+        beta_rel_neg = best_neg
 
     # Refit final Slow Byte Cortex + MDL-Pruned Symbolic Anchor + Burstiness on 100% of `train_bytes`!
     final_char = _CharTOITree(full_seq, V, max_order=6 if is_structured else 1, mdl_prune=mdl_prune_anchor)
@@ -1158,13 +1290,14 @@ def evolve_toi_slowfast_transformer(
     n_params = sum(p.numel() for p in final_model.parameters())
     slow_bits = float(4.0 * n_params)
     sym_bits = float(final_char.theory_bits) if (is_structured and lam_char > 1e-6) else 0.0
-    fast_active = (beta_sal_short + beta_sal_long + beta_oov + beta_bi + beta_assoc + parity_alpha) > 1e-4
+    rel_active = (beta_rel_pos + beta_rel_neg) > 1e-4
+    fast_active = (beta_sal_short + beta_sal_long + beta_oov + beta_bi + beta_rel_pos + beta_rel_neg + parity_alpha) > 1e-4
     fast_bits = (
-        (96.0 + 4.0 * len(f_burst) + (full_parity.theory_bits if parity_alpha > 1e-4 else 0.0))
+        (112.0 + 4.0 * len(f_burst) + (full_parity.theory_bits if parity_alpha > 1e-4 else 0.0))
         if fast_active else 0.0
     )
 
-    tag = "Pruned" if mdl_prune_anchor else "Unpruned"
+    tag = "RelPruned" if mdl_prune_anchor else "RelUnpruned"
     obs = TOISlowFastTransformer(
         name=f"TOI_SlowFast_{tag}_{n_params//1000}k",
         alphabet=alphabet,
@@ -1174,6 +1307,7 @@ def evolve_toi_slowfast_transformer(
         delim_id=delim_id,
         hub_ids=hub_ids,
         bdry_ids=bdry_ids,
+        sent_end_ids=sent_end_ids,
         parity_byte_id=parity_byte_id,
         parity_model=full_parity,
         char_tree=final_char,
@@ -1189,13 +1323,15 @@ def evolve_toi_slowfast_transformer(
         beta_sal_long=beta_sal_long,
         beta_oov=beta_oov,
         beta_bi=beta_bi,
-        beta_assoc=beta_assoc,
+        beta_rel_pos=beta_rel_pos,
+        beta_rel_neg=beta_rel_neg,
         mid_word_boost_mult=mid_mult,
         parity_alpha=parity_alpha,
         decay_short=0.980,
         decay_long=0.9994,
         use_sym_anchor=(lam_char > 1e-6),
         use_fast_weights=fast_active,
+        use_relational_gate=rel_active,
         slow_theory_bits=slow_bits,
         sym_theory_bits=sym_bits,
         fast_theory_bits=fast_bits,

@@ -1,0 +1,375 @@
+{
+  "b1_lightcone": {
+    "experiment": "B1: Emergent Causal Lightcone & Finite Light Speed c_eff From 100% Scrambled Observers",
+    "grid_size": "7x7 (49 scrambled observers)",
+    "blind_topology_f1": 1.0,
+    "lightcone_table": [
+      {
+        "lag_dt": 1,
+        "emergent_max_causal_dist": 1,
+        "effective_light_speed_c": 1.0,
+        "spacelike_extinction_rate": 1.0,
+        "by_hop_distance": {
+          "d=1": {
+            "mean_W": 0.023507,
+            "frac_above_horizon": 1.0,
+            "causal_regime": "timelike/null (d <= dt)"
+          },
+          "d=2": {
+            "mean_W": 8e-06,
+            "frac_above_horizon": 0.0,
+            "causal_regime": "SPACELIKE (d > dt)"
+          },
+          "d=3": {
+            "mean_W": 8e-06,
+            "frac_above_horizon": 0.0,
+            "causal_regime": "SPACELIKE (d > dt)"
+          },
+          "d=4": {
+            "mean_W": 9e-06,
+            "frac_above_horizon": 0.0,
+            "causal_regime": "SPACELIKE (d > dt)"
+          },
+          "d=5": {
+            "mean_W": 8e-06,
+            "frac_above_horizon": 0.0,
+            "causal_regime": "SPACELIKE (d > dt)"
+          },
+          "d=6": {
+            "mean_W": 7e-06,
+            "frac_above_horizon": 0.0,
+            "causal_regime": "SPACELIKE (d > dt)"
+          }
+        }
+      },
+      {
+        "lag_dt": 2,
+        "emergent_max_causal_dist": 2,
+        "effective_light_speed_c": 1.0,
+        "spacelike_extinction_rate": 1.0,
+        "by_hop_distance": {
+          "d=1": {
+            "mean_W": 0.000179,
+            "frac_above_horizon": 0.0102,
+            "causal_regime": "timelike/null (d <= dt)"
+          },
+          "d=2": {
+            "mean_W": 0.002732,
+            "frac_above_horizon": 1.0,
+            "causal_regime": "timelike/null (d <= dt)"
+          },
+          "d=3": {
+            "mean_W": 1.1e-05,
+            "frac_above_horizon": 0.0,
+            "causal_regime": "SPACELIKE (d > dt)"
+          },
+          "d=4": {
+            "mean_W": 1.1e-05,
+            "frac_above_horizon": 0.0,
+            "causal_regime": "SPACELIKE (d > dt)"
+          },
+          "d=5": {
+            "mean_W": 1.1e-05,
+            "frac_above_horizon": 0.0,
+            "causal_regime": "SPACELIKE (d > dt)"
+          },
+          "d=6": {
+            "mean_W": 1e-05,
+            "frac_above_horizon": 0.0,
+            "causal_regime": "SPACELIKE (d > dt)"
+          }
+        }
+      },
+      {
+        "lag_dt": 3,
+        "emergent_max_causal_dist": 3,
+        "effective_light_speed_c": 1.0,
+        "spacelike_extinction_rate": 1.0,
+        "by_hop_distance": {
+          "d=1": {
+            "mean_W": 0.004492,
+            "frac_above_horizon": 1.0,
+            "causal_regime": "timelike/null (d <= dt)"
+          },
+          "d=2": {
+            "mean_W": 6e-05,
+            "frac_above_horizon": 0.0,
+            "causal_regime": "timelike/null (d <= dt)"
+          },
+          "d=3": {
+            "mean_W": 0.000322,
+            "frac_above_horizon": 0.5816,
+            "causal_regime": "timelike/null (d <= dt)"
+          },
+          "d=4": {
+            "mean_W": 1.1e-05,
+            "frac_above_horizon": 0.0,
+            "causal_regime": "SPACELIKE (d > dt)"
+          },
+          "d=5": {
+            "mean_W": 1.2e-05,
+            "frac_above_horizon": 0.0,
+            "causal_regime": "SPACELIKE (d > dt)"
+          },
+          "d=6": {
+            "mean_W": 1.2e-05,
+            "frac_above_horizon": 0.0,
+            "causal_regime": "SPACELIKE (d > dt)"
+          }
+        }
+      }
+    ]
+  },
+  "b2_b3_curvature_lensing": {
+    "experiment": "B2 & B3: Emergent Ollivier-Ricci Curvature, Endogenous Matter Warping, Shapiro Delay & Geodesic Lensing",
+    "grid_size": "9x9 (81 scrambled observers)",
+    "flat_vacuum_control": {
+      "mode": "flat",
+      "strength": 0.0,
+      "periodic": true,
+      "blind_topology_f1": 1.0,
+      "mean_edge_len_core": 0.9995,
+      "mean_edge_len_far": 1.0017,
+      "core_metric_stretch_ratio": 0.9978,
+      "ollivier_ricci_core_mean": -0.0106,
+      "ollivier_ricci_ring_mean": -0.0097,
+      "ollivier_ricci_far_mean": -0.01,
+      "ollivier_ricci_max_abs": 0.0574,
+      "corr_ricci_vs_metric_density": 0.8154,
+      "boundary_rays": []
+    },
+    "endogenous_matter_core_uniform_J": {
+      "mode": "endogenous_matter",
+      "strength": 0.22,
+      "periodic": true,
+      "blind_topology_f1": 1.0,
+      "mean_edge_len_core": 1.3612,
+      "mean_edge_len_far": 0.9696,
+      "core_metric_stretch_ratio": 1.4038,
+      "ollivier_ricci_core_mean": 0.0116,
+      "ollivier_ricci_ring_mean": -0.0153,
+      "ollivier_ricci_far_mean": -0.0174,
+      "ollivier_ricci_max_abs": 0.0699,
+      "corr_ricci_vs_metric_density": 0.7346,
+      "boundary_rays": []
+    },
+    "warped_mass_core": {
+      "mode": "refractive",
+      "strength": 2.6,
+      "periodic": true,
+      "blind_topology_f1": 1.0,
+      "mean_edge_len_core": 1.8786,
+      "mean_edge_len_far": 1.0204,
+      "core_metric_stretch_ratio": 1.841,
+      "ollivier_ricci_core_mean": 0.0225,
+      "ollivier_ricci_ring_mean": -0.0322,
+      "ollivier_ricci_far_mean": -0.0921,
+      "ollivier_ricci_max_abs": 0.2807,
+      "corr_ricci_vs_metric_density": 0.7551,
+      "boundary_rays": []
+    },
+    "lensing_flat": {
+      "near_ray_len": 8.0297,
+      "far_ray_len": 7.8236,
+      "shapiro_delay_near_vs_far": 0.2061,
+      "near_max_deflection": 0.0,
+      "far_max_deflection": 0.0
+    },
+    "lensing_endogenous_matter": {
+      "near_ray_len": 9.6245,
+      "far_ray_len": 7.4106,
+      "shapiro_delay_near_vs_far": 2.2139,
+      "near_max_deflection": 0.0,
+      "far_max_deflection": 0.0
+    },
+    "lensing_refractive_core": {
+      "near_ray_len": 11.1844,
+      "far_ray_len": 6.8956,
+      "shapiro_delay_near_vs_far": 4.2888,
+      "near_max_deflection": 2.333,
+      "far_max_deflection": 0.0
+    },
+    "sheet_endogenous_rays": [
+      {
+        "ray_y": 0,
+        "impact_param_b": 4.0,
+        "epistemic_transit_len": 6.9843,
+        "hop_count": 8,
+        "max_transverse_deflection": 0.0,
+        "mean_transverse_deflection": 0.0
+      },
+      {
+        "ray_y": 1,
+        "impact_param_b": 3.0,
+        "epistemic_transit_len": 7.8306,
+        "hop_count": 8,
+        "max_transverse_deflection": 0.0,
+        "mean_transverse_deflection": 0.0
+      },
+      {
+        "ray_y": 2,
+        "impact_param_b": 2.0,
+        "epistemic_transit_len": 8.4656,
+        "hop_count": 8,
+        "max_transverse_deflection": 0.0,
+        "mean_transverse_deflection": 0.0
+      },
+      {
+        "ray_y": 3,
+        "impact_param_b": 1.0,
+        "epistemic_transit_len": 9.3703,
+        "hop_count": 8,
+        "max_transverse_deflection": 0.0,
+        "mean_transverse_deflection": 0.0
+      },
+      {
+        "ray_y": 4,
+        "impact_param_b": 0.0,
+        "epistemic_transit_len": 10.1295,
+        "hop_count": 8,
+        "max_transverse_deflection": 0.0,
+        "mean_transverse_deflection": 0.0
+      },
+      {
+        "ray_y": 5,
+        "impact_param_b": 1.0,
+        "epistemic_transit_len": 9.3736,
+        "hop_count": 8,
+        "max_transverse_deflection": 0.0,
+        "mean_transverse_deflection": 0.0
+      },
+      {
+        "ray_y": 6,
+        "impact_param_b": 2.0,
+        "epistemic_transit_len": 8.3808,
+        "hop_count": 8,
+        "max_transverse_deflection": 0.0,
+        "mean_transverse_deflection": 0.0
+      },
+      {
+        "ray_y": 7,
+        "impact_param_b": 3.0,
+        "epistemic_transit_len": 7.7565,
+        "hop_count": 8,
+        "max_transverse_deflection": 0.0,
+        "mean_transverse_deflection": 0.0
+      },
+      {
+        "ray_y": 8,
+        "impact_param_b": 4.0,
+        "epistemic_transit_len": 7.071,
+        "hop_count": 8,
+        "max_transverse_deflection": 0.0,
+        "mean_transverse_deflection": 0.0
+      }
+    ],
+    "sheet_refractive_rays": [
+      {
+        "ray_y": 0,
+        "impact_param_b": 4.0,
+        "epistemic_transit_len": 6.264,
+        "hop_count": 8,
+        "max_transverse_deflection": 0.0,
+        "mean_transverse_deflection": 0.0
+      },
+      {
+        "ray_y": 1,
+        "impact_param_b": 3.0,
+        "epistemic_transit_len": 7.5609,
+        "hop_count": 8,
+        "max_transverse_deflection": 0.0,
+        "mean_transverse_deflection": 0.0
+      },
+      {
+        "ray_y": 2,
+        "impact_param_b": 2.0,
+        "epistemic_transit_len": 9.0602,
+        "hop_count": 10,
+        "max_transverse_deflection": 1.0,
+        "mean_transverse_deflection": 0.818
+      },
+      {
+        "ray_y": 3,
+        "impact_param_b": 1.0,
+        "epistemic_transit_len": 10.634,
+        "hop_count": 12,
+        "max_transverse_deflection": 2.0,
+        "mean_transverse_deflection": 1.538
+      },
+      {
+        "ray_y": 4,
+        "impact_param_b": 0.0,
+        "epistemic_transit_len": 12.2735,
+        "hop_count": 14,
+        "max_transverse_deflection": 3.0,
+        "mean_transverse_deflection": 2.2
+      },
+      {
+        "ray_y": 5,
+        "impact_param_b": 1.0,
+        "epistemic_transit_len": 10.6458,
+        "hop_count": 12,
+        "max_transverse_deflection": 2.0,
+        "mean_transverse_deflection": 1.538
+      },
+      {
+        "ray_y": 6,
+        "impact_param_b": 2.0,
+        "epistemic_transit_len": 9.0389,
+        "hop_count": 10,
+        "max_transverse_deflection": 1.0,
+        "mean_transverse_deflection": 0.818
+      },
+      {
+        "ray_y": 7,
+        "impact_param_b": 3.0,
+        "epistemic_transit_len": 7.4988,
+        "hop_count": 8,
+        "max_transverse_deflection": 0.0,
+        "mean_transverse_deflection": 0.0
+      },
+      {
+        "ray_y": 8,
+        "impact_param_b": 4.0,
+        "epistemic_transit_len": 6.2587,
+        "hop_count": 8,
+        "max_transverse_deflection": 0.0,
+        "mean_transverse_deflection": 0.0
+      }
+    ]
+  },
+  "b4_event_horizon": {
+    "experiment": "B4: Emergent Directed Causal Event Horizon ('Information Black Hole') From 100% Scrambled Observers",
+    "grid_size": "7x7 (49 scrambled observers, 3x3 trapped core)",
+    "flat_vacuum_null": {
+      "horizon_present": false,
+      "true_trapped_nodes": 0,
+      "blindly_detected_trapped_nodes": 0,
+      "one_way_horizon_edges_found": 0,
+      "trapped_interior_f1": 1.0,
+      "directed_causal_graph_f1": 1.0
+    },
+    "one_way_causal_trap": {
+      "horizon_present": true,
+      "true_trapped_nodes": 9,
+      "blindly_detected_trapped_nodes": 9,
+      "one_way_horizon_edges_found": 12,
+      "trapped_interior_f1": 1.0,
+      "directed_causal_graph_f1": 1.0
+    }
+  },
+  "b5_redteam_audit": {
+    "proven_from_scrambled_bits": [
+      "B1 Finite Causal Lightcone: Blind multi-lag scrutiny recovers exact speed c_eff = [1.0, 1.0, 1.0] hops/step with min spacelike Horizon Extinction = 100.0%.",
+      "B2 Coordinate-Free Ollivier-Ricci Curvature (Periodic Torus): Flat vacuum yields kappa_OR_core = -0.0106 (~0); an ENDOGENOUS localized entropy/matter source on 100% UNIFORM coupling J_0 stretches the metric by 1.40x and generates kappa_OR_core = +0.0116 (refractive core: +0.0225) purely from scrambled pairwise causal weights!",
+      "B3 Geodesic Lensing & Shapiro Delay: Shortest epistemic rays exhibit Shapiro delay = +2.214 (endogenous matter) and max transverse deflection 0.00 (flat) -> 0.00 (endogenous matter, uniform J_0) / 2.33 (refractive core).",
+      "B4 Directed Causal Event Horizon: Blind directed reachability detects trapped interior with F1 = 1.0000 (and 0 false trapped nodes on flat vacuum)."
+    ],
+    "red_team_hits_explicitly_accepted": [
+      "NO Full Covariant Einstein Field Equations (G_uv = 8 pi T_uv): While an endogenous localized entropy/matter source on uniform J_0 genuinely curves the emergent epistemic metric without hand-warping J, the matter source here is fixed externally rather than moving dynamically along its own curved geodesics (no closed self-consistent two-way dynamical back-reaction!).",
+      "NO Global SO(1, d) Lorentz Boosts: Discrete lattice lightcones are Manhattan/graph lightcones (c = 1 along lattice axes), not continuous isotropic Lorentz-covariant Minkowski spacetime!",
+      "NO Quantum Black Hole / Hawking Radiation: B4 is an exact classical/stochastic discrete analogue horizon (Unruh dumb-hole / causal sink), not a gravitational singularity or Hawking spectrum!"
+    ]
+  },
+  "total_runtime_sec": 3.15
+}

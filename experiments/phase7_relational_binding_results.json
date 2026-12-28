@@ -1,0 +1,519 @@
+{
+  "test1_long_chapter": {
+    "models": {
+      "GPT_nano_SlowOnly_384": {
+        "oos_bpb": 0.5261,
+        "theory_bits": 724736.0,
+        "total_mdl_bits": 736810.6
+      },
+      "TOI_SlowSym_NoFast": {
+        "oos_bpb": 0.4795,
+        "theory_bits": 807193.9,
+        "total_mdl_bits": 820120.0
+      },
+      "TOI_FastBag_NoRelGate": {
+        "oos_bpb": 0.4117,
+        "theory_bits": 807473.9,
+        "total_mdl_bits": 819953.7
+      },
+      "TOI_SlowFast_RelPruned_181k": {
+        "oos_bpb": 0.398,
+        "theory_bits": 807473.9,
+        "total_mdl_bits": 819508.0
+      }
+    },
+    "sent_ends": [
+      ".",
+      ",",
+      "\n"
+    ],
+    "beta_rel_pos": 9.4004,
+    "beta_rel_neg": 3.5,
+    "distance_all": {
+      "GPT_nano_SlowOnly_384": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.6667,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": 5.383
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.4167,
+          "raw_acc": 0.3889,
+          "pmi_delta_bits": -5.236
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.3333,
+          "raw_acc": 0.4167,
+          "pmi_delta_bits": -6.257
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.5556,
+          "raw_acc": 0.5278,
+          "pmi_delta_bits": -2.977
+        }
+      },
+      "TOI_SlowSym_NoFast": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.4444,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": -2.545
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.3611,
+          "raw_acc": 0.3611,
+          "pmi_delta_bits": -3.977
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.3333,
+          "raw_acc": 0.3611,
+          "pmi_delta_bits": -5.138
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.4444,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": -2.073
+        }
+      },
+      "TOI_FastBag_NoRelGate": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.6667,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": 7.65
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.6667,
+          "raw_acc": 0.3889,
+          "pmi_delta_bits": 10.236
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.75,
+          "raw_acc": 0.5278,
+          "pmi_delta_bits": 9.29
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.7222,
+          "raw_acc": 0.5556,
+          "pmi_delta_bits": 10.074
+        }
+      },
+      "TOI_SlowFast_RelPruned_181k": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.7222,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": 11.28
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.8056,
+          "raw_acc": 0.4167,
+          "pmi_delta_bits": 14.051
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.8611,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": 13.763
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.75,
+          "raw_acc": 0.6111,
+          "pmi_delta_bits": 13.216
+        }
+      }
+    },
+    "distance_oov": {
+      "GPT_nano_SlowOnly_384": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.5833,
+          "raw_acc": 0.4722,
+          "pmi_delta_bits": 7.024
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.3889,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": -2.873
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.2778,
+          "raw_acc": 0.4167,
+          "pmi_delta_bits": -12.785
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.3333,
+          "raw_acc": 0.4444,
+          "pmi_delta_bits": -8.329
+        }
+      },
+      "TOI_SlowSym_NoFast": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.4167,
+          "pmi_delta_bits": 0.552
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.5278,
+          "raw_acc": 0.4444,
+          "pmi_delta_bits": -0.666
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.3611,
+          "raw_acc": 0.4722,
+          "pmi_delta_bits": -7.073
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.2778,
+          "raw_acc": 0.4722,
+          "pmi_delta_bits": -8.068
+        }
+      },
+      "TOI_FastBag_NoRelGate": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.9167,
+          "raw_acc": 0.6389,
+          "pmi_delta_bits": 21.685
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.9167,
+          "raw_acc": 0.7222,
+          "pmi_delta_bits": 19.035
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.8889,
+          "raw_acc": 0.6667,
+          "pmi_delta_bits": 18.697
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.75,
+          "raw_acc": 0.6389,
+          "pmi_delta_bits": 12.945
+        }
+      },
+      "TOI_SlowFast_RelPruned_181k": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.9167,
+          "raw_acc": 0.6944,
+          "pmi_delta_bits": 26.909
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.9444,
+          "raw_acc": 0.8056,
+          "pmi_delta_bits": 23.549
+        },
+        "800-1600B": {
+          "n": 36,
+          "pmi_acc": 0.8889,
+          "raw_acc": 0.6944,
+          "pmi_delta_bits": 25.428
+        },
+        "1600-3500B": {
+          "n": 36,
+          "pmi_acc": 0.7778,
+          "raw_acc": 0.6667,
+          "pmi_delta_bits": 18.394
+        }
+      }
+    },
+    "fact_binding": {
+      "GPT_nano_SlowOnly_384": {
+        "FactBind_Far(~1.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.4688,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": -0.809
+        },
+        "FactBind_Ultra(~2.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.4688,
+          "raw_acc": 0.5312,
+          "pmi_delta_bits": -2.885
+        }
+      },
+      "TOI_SlowSym_NoFast": {
+        "FactBind_Far(~1.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.4375,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": -2.789
+        },
+        "FactBind_Ultra(~2.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.5625,
+          "pmi_delta_bits": -0.655
+        }
+      },
+      "TOI_FastBag_NoRelGate": {
+        "FactBind_Far(~1.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.4688,
+          "raw_acc": 0.5625,
+          "pmi_delta_bits": -3.528
+        },
+        "FactBind_Ultra(~2.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.4375,
+          "raw_acc": 0.5,
+          "pmi_delta_bits": -2.476
+        }
+      },
+      "TOI_SlowFast_RelPruned_181k": {
+        "FactBind_Far(~1.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.875,
+          "raw_acc": 0.8125,
+          "pmi_delta_bits": 18.555
+        },
+        "FactBind_Ultra(~2.2KB)": {
+          "n": 32,
+          "pmi_acc": 0.75,
+          "raw_acc": 0.7188,
+          "pmi_delta_bits": 16.519
+        }
+      }
+    }
+  },
+  "test2_sherlock_holmes": {
+    "models": {
+      "GPT_nano_block384": {
+        "oos_bpb": 2.1507,
+        "theory_bits": 737536.0
+      },
+      "TOI_FastBag_NoRelGate": {
+        "oos_bpb": 2.0268,
+        "theory_bits": 895000.4
+      },
+      "TOI_SlowFast_RelPruned_184k": {
+        "oos_bpb": 2.0263,
+        "theory_bits": 895000.4
+      }
+    },
+    "sent_ends": [
+      "\"",
+      "\n"
+    ],
+    "beta_rel_pos": 0.0755,
+    "beta_rel_neg": 0.0,
+    "distance_all": {
+      "GPT_nano_block384": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.4444,
+          "raw_acc": 0.6667,
+          "pmi_delta_bits": -0.728
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.4722,
+          "raw_acc": 0.4167,
+          "pmi_delta_bits": -0.301
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.4167,
+          "raw_acc": 0.6944,
+          "pmi_delta_bits": -1.763
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.6944,
+          "pmi_delta_bits": -0.044
+        }
+      },
+      "TOI_FastBag_NoRelGate": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.8611,
+          "raw_acc": 0.75,
+          "pmi_delta_bits": 4.177
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.9167,
+          "raw_acc": 0.75,
+          "pmi_delta_bits": 5.446
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.9444,
+          "raw_acc": 0.8333,
+          "pmi_delta_bits": 3.861
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 0.8611,
+          "raw_acc": 0.7778,
+          "pmi_delta_bits": 2.929
+        }
+      },
+      "TOI_SlowFast_RelPruned_184k": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.8611,
+          "raw_acc": 0.75,
+          "pmi_delta_bits": 4.25
+        },
+        "420-740B": {
+          "n": 36,
+          "pmi_acc": 0.9167,
+          "raw_acc": 0.75,
+          "pmi_delta_bits": 5.599
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.9444,
+          "raw_acc": 0.8611,
+          "pmi_delta_bits": 3.977
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 0.8611,
+          "raw_acc": 0.7778,
+          "pmi_delta_bits": 2.971
+        }
+      }
+    },
+    "distance_oov": {
+      "GPT_nano_block384": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.5,
+          "raw_acc": 0.5833,
+          "pmi_delta_bits": 0.574
+        },
+        "420-740B": {
+          "n": 32,
+          "pmi_acc": 0.5625,
+          "raw_acc": 0.625,
+          "pmi_delta_bits": 0.872
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.5556,
+          "raw_acc": 0.4167,
+          "pmi_delta_bits": 0.111
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 0.4722,
+          "raw_acc": 0.5556,
+          "pmi_delta_bits": 0.409
+        }
+      },
+      "TOI_FastBag_NoRelGate": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 0.9722,
+          "raw_acc": 0.8056,
+          "pmi_delta_bits": 10.19
+        },
+        "420-740B": {
+          "n": 32,
+          "pmi_acc": 0.9375,
+          "raw_acc": 0.8438,
+          "pmi_delta_bits": 8.451
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.9722,
+          "raw_acc": 0.75,
+          "pmi_delta_bits": 8.85
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 1.0,
+          "raw_acc": 0.8333,
+          "pmi_delta_bits": 8.057
+        }
+      },
+      "TOI_SlowFast_RelPruned_184k": {
+        "60-350B": {
+          "n": 36,
+          "pmi_acc": 1.0,
+          "raw_acc": 0.8056,
+          "pmi_delta_bits": 10.364
+        },
+        "420-740B": {
+          "n": 32,
+          "pmi_acc": 0.9375,
+          "raw_acc": 0.8438,
+          "pmi_delta_bits": 8.55
+        },
+        "800-1800B": {
+          "n": 36,
+          "pmi_acc": 0.9722,
+          "raw_acc": 0.75,
+          "pmi_delta_bits": 8.884
+        },
+        "1800-8000B": {
+          "n": 36,
+          "pmi_acc": 1.0,
+          "raw_acc": 0.8333,
+          "pmi_delta_bits": 8.378
+        }
+      }
+    }
+  },
+  "test3_null_and_cipher": {
+    "null_merges": 0,
+    "null_pruned_ctx": 0,
+    "null_rel_gate": false,
+    "null_oos": 5.0293,
+    "cipher_plain_oos": 0.397972,
+    "cipher_oos": 0.397972,
+    "cipher_abs_diff": 6e-08,
+    "cipher_fb_far": {
+      "n": 32,
+      "pmi_acc": 0.875,
+      "raw_acc": 0.8125,
+      "pmi_delta_bits": 18.555
+    },
+    "plain_fb_far": {
+      "n": 32,
+      "pmi_acc": 0.875,
+      "raw_acc": 0.8125,
+      "pmi_delta_bits": 18.555
+    },
+    "cipher_fb_ultra": {
+      "n": 32,
+      "pmi_acc": 0.75,
+      "raw_acc": 0.7188,
+      "pmi_delta_bits": 16.519
+    },
+    "plain_fb_ultra": {
+      "n": 32,
+      "pmi_acc": 0.75,
+      "raw_acc": 0.7188,
+      "pmi_delta_bits": 16.519
+    }
+  },
+  "total_runtime_sec": 730.27
+}

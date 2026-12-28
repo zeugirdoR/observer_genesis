@@ -350,3 +350,32 @@ See [RED_TEAM_VERDICT.md](RED_TEAM_VERDICT.md) for the complete hostile referee 
 ### Part 4 — Null Anti-Hallucination & Exact Bit-for-Bit Cipher Invariance
 - **`RandomASCII_Null`:** `BB_merges = 0`, **`pruned_char_ctx = 0`** (zero false higher-order byte contexts!), `sym_anchor = False`, `fast_weights = False`, `OOS = 5.0293` (true `5.0000`).
 - **Random Bijective ASCII Cipher on Aesop:** `OOS = 2.169412` vs plain `2.169412` (**`|diff| = 0.00e+00`**!), `EntPMI = 93.9%` (`93.9%`), `DiscPMI = 87.5%` (`87.5%`).
+
+
+---
+
+## 10. Phase 7 — Emergent Curvature, Lensing & Horizons (Pillar B) + Contrastive Relational Fast Registers (Pillar C)
+
+### Pillar B — Coordinate-Free Lightcones, Ollivier-Ricci Curvature, Lensing & Event Horizons (`experiments/run_emergent_gravity.py`, `emergent_gravity_results.json`)
+
+| Experiment | Substrate (100% ID-Scrambled) | Blindly Reconstructed Geometry & Key Metric | Flat Vacuum Control |
+|---|---|---|---|
+| **B1 — Causal Lightcone** | 7×7 Torus (`49` observers, `T=48k`) | `Topo F1 = 1.0000`, `c_eff = [1.000, 1.000, 1.000]` (`dt=1,2,3`), **`100.0%` spacelike extinction** (`d > dt`) | Exact `0.0%` signal outside lightcone |
+| **B2 — Ollivier-Ricci Curvature** | 9×9 Periodic Torus (`81` observers) | **Endogenous matter (100% uniform `J_0`):** `1.404x` core stretch, `kappa_OR(core/ring/far) = +0.0116 / -0.0153 / -0.0174` · **Refractive core:** `1.841x`, `+0.0225 / -0.0322 / -0.0921` (`max|k|=0.2807`) | `0.998x` stretch, uniform flat `-0.0106 / -0.0097 / -0.0100` |
+| **B3 — Shapiro Delay & Lensing** | 9×9 Boundary Sheet (`81` observers) | **Endogenous matter (uniform `J_0`):** Shapiro delay **`+2.214`** (`10.13` center vs `6.98` edge) · **Refractive core:** Shapiro **`+4.289`**, **max bending `2.33` hops** (`0.00` far) | Near `8.03` vs Far `7.82`, **max bending `0.00`** |
+| **B4 — Causal Event Horizon** | 7×7 Torus (`49` obs, 3×3 1-way trap) | **`9/9` trapped nodes**, **`12/12` one-way horizon edges**, **`Interior F1 = 1.0000`**, `Directed F1 = 1.0000` | **`0` trapped nodes**, `0` one-way edges (`F1 = 1.0000`) |
+
+### Pillar C — Breaking the Within-Chapter Relational `FactBind` Wall (`experiments/run_phase7_relational_binding.py`, `phase7_relational_binding_results.json`)
+
+- **`LongChapter_Memory_ASCII` (`260 KB` train / `87 KB` test; `SentEnds` blindly discovered, `rel_pos = 9.40`, `rel_neg = 3.50`):**
+  - `GPT_nano_SlowOnly_384`: `OOS = 0.5261` | `FactBind_Far = 46.9% (-0.81 b)` | `FactBind_Ultra = 46.9% (-2.88 b)`
+  - `TOI_SlowSym_NoFast`: `OOS = 0.4795` | `FactBind_Far = 43.8% (-2.79 b)` | `FactBind_Ultra = 50.0% (-0.66 b)`
+  - `TOI_FastBag_NoRelGate` *(Fast Bag ON, `M_rel` OFF)*: `OOS = 0.4117` | `FactBind_Far = 46.9% (-3.53 b)` | `FactBind_Ultra = 43.8% (-2.48 b)`
+  - **`TOI_SlowFast_RelPruned_181k` (`M_rel` ON!):** **`OOS = 0.3980`** | **`FactBind_Far = 87.5% (+18.55 b)`** | **`FactBind_Ultra = 75.0% (+16.52 b)`** | All-Entity `72.2% -> 80.6% -> 86.1% -> 75.0%` | Zero-Shot OOV `91.7% -> 94.4% -> 88.9% -> 77.8%`
+- ***The Adventures of Sherlock Holmes* (`PG #1661`, `411 KB` train / `147 KB` unseen test adventures; `parity = '"'` `alpha = 0.49`, `rel_pos = 0.08`, `rel_neg = 0.00`):**
+  - `OOS = 2.0263` b/B (vs `GPT-nano 2.1507` b/B!)
+  - All-Entity Recall (`60–350B` $\to$ `1.8–8KB`): **`86.1% -> 91.7% -> 94.4% -> 86.1%`** (vs `GPT-nano` `44.4% -> 47.2% -> 41.7% -> 50.0%`)
+  - **Zero-Shot Unseen Suspects (`60–350B` $\to$ `1.8–8KB`):** **`100.0% (+10.36) -> 93.8% (+8.55) -> 97.2% (+8.88) -> 100.0% (+8.38)`** (perfect `36/36` at 1.8–8 KB!)
+- **Null Control & Exact Cipher Invariance:**
+  - `RandomASCII_Null`: `merges = 0`, `pruned_ctx = 0`, `rel_gate = False`, `OOS = 5.0293`.
+  - `Cipher LongChapter`: `OOS = 0.397972` vs plain `0.397972` (`|diff| = 5.68e-08`), `FactBind_Far = 87.5%` (`87.5%`), `FactBind_Ultra = 75.0%` (`75.0%`).

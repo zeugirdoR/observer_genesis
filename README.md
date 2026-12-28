@@ -1,7 +1,7 @@
 # `observer_genesis` — Emergence of an Epistemic Observer & $(1+3)$ Spacetime from the Theory of Ignorance (`TOI`)
 
 **Authors:** Carlos C. Rodríguez (`crod569@gmail.com`, [omega0.xyz](https://omega0.xyz)) & Antigravity  
-**Status:** Active Research Repository · Phases 1–6 Verified (`1+3` Bit-Observers · Constrained ASCII Theories · Soft-TOI Open Prose · 516 KB Grimm & Spacetime Bridge · 7-Attack Red-Team Audit · **MDL-Pruned Two-Timescale `TOI + Transformer` Scaled to Multi-Chapter *Sherlock Holmes* Books**)
+**Status:** Active Research Repository · Phases 1–7 Verified (`1+3` Bit-Observers · Constrained ASCII Theories · Soft-TOI Open Prose · 516 KB Grimm & Spacetime Bridge · 7-Attack Red-Team Audit · Multi-Chapter *Sherlock Holmes* · **Emergent Curvature/Lensing/Horizons & Contrastive Relational Fast Registers**)
 
 ---
 
@@ -148,20 +148,48 @@ Evaluated against un-handicapped `GPT_nano (block=384)`, **`GPT_nano_LongCtx (bl
 ### 2. MDL-Pruned Continuity, Controlled `LongChapter` Distance Ladder, & Honest Relational Wall
 - **Aesop (`154 KB`) & Grimm (`420 KB`) Pruned Pareto Point:** Symbolic anchor shrank `17.3x` on Aesop (`70.4k` bits, Total MDL `2.16M -> 1.12M`) and `15.4x` on Grimm (`145.0k` bits, Total MDL `3.51M -> 1.62M`), while still beating both `GPT-nano` and `Pure TOI` on OOS (`2.1694` Aesop, `1.9527` Grimm) and surging Aesop `EntPMI%` to **`93.9%`** (vs `53.1%` `GPT-nano`) and `DiscPMI%` to **`87.5%`** — with exact **`0.00e+00`** cipher invariance!
 - **`LongChapter_Memory_ASCII` (~3.3 KB/chapter, half known / half zero-shot unseen cast):** `TOI_SlowFast_Pruned` crushed OOS (**`0.3941`** vs `GPT-384` `0.5261`, `GPT-768` `0.5599`, `Pure TOI` `0.5860`) and held **`94.4% -> 94.4% -> 88.9% -> 80.6%`** (`+19.5` to `+28.6` bits!) zero-shot entity recall out to `3,500 B` (while `GPT-384` fell to `33.3%`).
-- **Honest Scientific Wall Exposed (Within-Chapter Relational Swapping):** When *both* competing `(Hero1, Place1, Art1)` and `(Hero2, Place2, Art2)` are active in the *same* chapter, swapping `Hero1 -> Place2/Art2` at `1.2–2.2 KB` left **all** unstructured models near chance (`GPT-384 46.9%`, `GPT-768 37.5–53.1%`, `TOI_SlowFast 40.6–50.0%`). Unstructured Hebbian fast weights solve long-range entity presence & zero-shot recall across 8,000+ bytes, whereas disambiguating *which* active entity belongs to *which* active protagonist requires lifting Phase 2's structured relational key-value registers (`M[agent] = object`) into open prose!
+- **Honest Scientific Wall Exposed (Within-Chapter Relational Swapping):** When *both* competing `(Hero1, Place1, Art1)` and `(Hero2, Place2, Art2)` are active in the *same* chapter, swapping `Hero1 -> Place2/Art2` at `1.2–2.2 KB` left **all** unstructured models near chance (`GPT-384 46.9%`, `GPT-768 37.5–53.1%`, `TOI_SlowFast 40.6–50.0%`). Unstructured Hebbian fast weights solve long-range entity presence & zero-shot recall across 8,000+ bytes, whereas disambiguating *which* active entity belongs to *which* active protagonist requires lifting Phase 2's structured relational key-value registers (`M[agent] = object`) into open prose — **directly addressed in Phase 7 Pillar C below!**
+
+---
+
+## Phase 7 Empirical Highlights — Emergent Curvature/Lensing/Horizons (Pillar B) & Breaking the Open-Prose Relational `FactBind` Wall (Pillar C)
+
+### Pillar B — Emergent Lightcones, Ollivier-Ricci Curvature, Geodesic Lensing & Event Horizons From 100% ID-Scrambled Observers (`observer_genesis/emergent_gravity.py`)
+Extending Attack 5's coordinate-free scrambled multi-observer substrate (`49`–`81` completely ID-scrambled observers, zero coordinate hints, paired with flat-vacuum controls and a hostile Red-Team self-audit):
+- **B1 — Finite Causal Lightcone & Signal Speed `c_eff`:** Blind multi-lag conditional scrutiny recovers exact **`c_eff = [1.000, 1.000, 1.000]` hops/step** across lags `dt = 1, 2, 3` with **`100.0%` spacelike Horizon Extinction** (`d > dt`).
+- **B2 — Coordinate-Free Ollivier-Ricci Curvature (`kappa_OR`) on Translation-Invariant 9×9 Scrambled Torus:**
+  - *Flat Vacuum Control:* `Topo F1 = 1.0000`, `Core/Far stretch = 0.998x`, uniform flat `kappa_OR = -0.0106 / -0.0097 / -0.0100`.
+  - *Endogenous Localized Matter/Entropy Source (100% UNIFORM FLAT `J_0` — zero coupling hand-warping!):* `Core/Far stretch = 1.404x`, **`kappa_OR` flips positive at the core (`+0.0116`) vs. negative exterior (`-0.0153 / -0.0174`)**.
+  - *Refractive Mass Core:* `Core/Far stretch = 1.841x`, `kappa_OR(core/ring/far) = +0.0225 / -0.0322 / -0.0921` (`max|k| = 0.2807`).
+- **B3 — Shapiro Transit Delay & Fermat Geodesic Lensing:** Symmetric bell-curve **Shapiro delay `+2.214`** from the endogenous matter source on uniform `J_0`, and **`+4.289` delay + `2.33`-hop transverse geodesic bending** around the refractive mass core (`0.00` deflection on flat vacuum and far rays).
+- **B4 — Directed Causal Event Horizon ("Analogue Black Hole"):** Blind directed reachability on 49 scrambled observers recovers all **`9/9` trapped interior nodes** and all **`12/12` one-way horizon edges** (`Interior F1 = 1.0000`, `Directed Graph F1 = 1.0000`; **`0` false trapped nodes** on flat vacuum).
+- **B5 — Honest Red-Team Audit:** Explicitly separates proven coordinate-free emergent geometry from what is *not* proven (no closed two-way covariant Einstein back-reaction $G_{\mu\nu} = 8\pi T_{\mu\nu}$, discrete Manhattan lightcones vs. continuous $SO(1,d)$ boosts, classical causal trap vs. Hawking radiation).
+
+### Pillar C — Breaking the Within-Chapter Relational `FactBind` Wall (`experiments/run_phase7_relational_binding.py`)
+Added **blind Hellinger sentence-terminator detection** (`sent_end_ids`) and **Sentence-Scoped Contrastive Key-Value Fast Registers (`M_rel`)** (boosting sentence-bound partners via `beta_rel_pos` while applying Soft TOI Horizon Suppression `beta_rel_neg` to rival-bound chapter entities — calibrated strictly on internal 88/12 holdout, 100% cipher-invariant!):
+
+| Benchmark & Model | OOS (b/B) | `FactBind_Far (~1.2 KB)` | `FactBind_Ultra (~2.2 KB)` | Zero-Shot Unseen Recall (`60–350B` $\to$ `1.8–8KB`) |
+|---|---:|---:|---:|---|
+| **`LongChapter_Memory_ASCII`** — `GPT_nano_SlowOnly_384` | `0.5261` | `46.9%` (`-0.81`) | `46.9%` (`-2.88`) | `58.3% -> 38.9% -> 27.8% -> 33.3%` |
+| `TOI_FastBag_NoRelGate` *(Fast Bag ON, `M_rel` OFF)* | `0.4117` | `46.9%` (`-3.53`) | `43.8%` (`-2.48`) | `91.7% -> 91.7% -> 88.9% -> 75.0%` |
+| **`TOI_SlowFast_RelPruned_181k` (`M_rel` ON!)** | **`0.3980`** | **`87.5%` (`+18.55 b`)** | **`75.0%` (`+16.52 b`)** | **`91.7% -> 94.4% -> 88.9% -> 77.8%`** |
+| **`SherlockHolmes` (PG #1661)** — `GPT_nano_block384` | `2.1507` | — | — | `50.0% -> 56.2% -> 55.6% -> 47.2%` |
+| **`TOI_SlowFast_RelPruned_184k` (`M_rel` + `"` Parity!)** | **`2.0263`** | — | — | **`100.0% -> 93.8% -> 97.2% -> 100.0%`** (`+8.4` to `+10.4 b`!) |
+
+- **Exact Cipher Invariance & Null Control:** On random bijective ASCII ciphered `LongChapter`, `OOS = 0.397972` vs. `0.397972` (**`|diff| = 5.68e-08`**), `FactBind_Far = 87.5%` (`87.5%`), `FactBind_Ultra = 75.0%` (`75.0%`). On `RandomASCII_Null`, `merges = 0`, `pruned_ctx = 0`, `rel_gate = False`, `OOS = 5.0293`.
 
 ---
 
 ## Repository Layout
 
 - [FOUNDATIONS.md](FOUNDATIONS.md) — Formal 4-postulate axiom system, No-Go theorems, and $(1+3)$ bridge.
-- [RESULTS.md](RESULTS.md) — Complete Phases 1–6 verification and empirical ledger across all experiments.
-- [RED_TEAM_VERDICT.md](RED_TEAM_VERDICT.md) — Uncompromising 7-attack adversarial audit of emergent space & time claims.
+- [RESULTS.md](RESULTS.md) — Complete Phases 1–7 verification and empirical ledger across all experiments.
+- [RED_TEAM_VERDICT.md](RED_TEAM_VERDICT.md) — Uncompromising adversarial audit of emergent space, time, curvature, and horizons.
 - [AUDIT_LEDGER.md](AUDIT_LEDGER.md) — Hostile Referee #2 Anti-Kool-Aid audit, fixed bugs, and open frontiers.
-- `observer_genesis/` — Phase 1 core (`toi_geometry.py`, `observer.py`, `fast_kernel.c`, `meta_simmy.py`, `bitstreams.py`, `spacetime_emergence.py`), Phase 2 constrained ASCII (`language_observer.py`, `ascii_corpora.py`, `neural_baselines.py`), Phase 3/4 prose & bridge (`prose_observer.py`, `prose_corpora.py`, `prose_metrics.py`, `spacetime_language_bridge.py`), and Phase 5/6 neuro-symbolic hybrid & Red-Team audit (`toi_transformer.py`, `redteam_spacetime.py`).
+- `observer_genesis/` — Phase 1 core (`toi_geometry.py`, `observer.py`, `fast_kernel.c`, `meta_simmy.py`, `bitstreams.py`, `spacetime_emergence.py`), Phase 2 constrained ASCII (`language_observer.py`, `ascii_corpora.py`, `neural_baselines.py`), Phase 3/4 prose & bridge (`prose_observer.py`, `prose_corpora.py`, `prose_metrics.py`, `spacetime_language_bridge.py`), and Phase 5–7 neuro-symbolic hybrid, Red-Team audit & emergent gravity (`toi_transformer.py`, `redteam_spacetime.py`, `emergent_gravity.py`).
 - `data/` — Public-domain Project Gutenberg eBook #21 (*Aesop's Fables*), #2591 (*Grimm's Fairy Tales*), and #1661 (*The Adventures of Sherlock Holmes*).
 - `verify_foundations.py` — Exact `SymPy` proofs + quadrature (`< 1e-9`) + C-kernel & unit test suite.
-- `experiments/` — Reproducible scripts (`run_ablation.py`, `run_spacetime_1plus3.py`, `run_regime_shift.py`, `run_language_genesis.py`, `run_prose_genesis.py`, `run_phase4_synthesis.py`, `run_toi_transformer.py`, `run_redteam_spacetime.py`, `run_phase6_long_memory.py`) and JSON ledgers.
+- `experiments/` — Reproducible scripts (`run_ablation.py`, `run_spacetime_1plus3.py`, `run_regime_shift.py`, `run_language_genesis.py`, `run_prose_genesis.py`, `run_phase4_synthesis.py`, `run_toi_transformer.py`, `run_redteam_spacetime.py`, `run_phase6_long_memory.py`, `run_emergent_gravity.py`, `run_phase7_relational_binding.py`) and JSON ledgers.
 
 ---
 
@@ -197,4 +225,10 @@ python3 experiments/run_redteam_spacetime.py
 
 # 10. Phase 6: MDL-Pruned Two-Timescale TOI+Transformer on Multi-Chapter Sherlock Holmes & LongChapter
 python3 experiments/run_phase6_long_memory.py
+
+# 11. Phase 7 Pillar B: Emergent Lightcones, Ollivier-Ricci Curvature, Lensing & Causal Event Horizons
+python3 experiments/run_emergent_gravity.py
+
+# 12. Phase 7 Pillar C: Contrastive Relational Key-Value Fast Registers Breaking the FactBind Wall
+python3 experiments/run_phase7_relational_binding.py
 ```
