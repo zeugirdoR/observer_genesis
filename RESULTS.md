@@ -447,3 +447,23 @@ Following `REFEREE_REPORT_PHASE8.md` (Claude Opus 5.6), all 12 checklist items w
   - Paired McNemar: `TOI` vs `SC@32` `+12.5` pts (`p=0.25`); `TOI` vs `Critic-Only Random-K` `-12.5` pts (`p=0.375`); **`TOI` vs `GibbsMatched` = `0.0` pts (`p = 1.0` across ALL 9 `beta` values `0.25..4.0`)**!
 - **Benchmark 3 (`GSM8K`, Stage 0 `N = 20` JSONL + `--resume` verified):**
   - `Greedy`: `45.0%` | `SC@8`: `60.0%` | `SC@16`: `60.0%` | `argmin E`: `50.0%` | `GibbsMatched (beta=1.8182)` = `TOI_Pure` = `TOI_Arith`: `55.0%` (`p = 1.0` across all 9 `beta` values `0.25..4.0`; `0.0%` parse fail).
+
+### Phase 8 TACC Vista GH200 Runs — Stage 1 (`1.5B` Reproduction) & Stage 2 (`Qwen2.5-7B-Instruct`, `N = 400`, Fresh `--seed 2026`)
+
+- **Stage 1 (`gh-dev` job `1285932`, `Qwen2.5-1.5B-Instruct`, `seed=42`, `N=24`, `28m47s`, `experiments/phase8_vista_Qwen_Qwen2.5-1.5B-Instruct_seed42_b2.json`):**
+  - Clean reproduction under Vista `torch 2.14.1+cu130 / transformers 5.15.0`: `TOI = 16.7%` (local `16.7%`), `GibbsMatched = 16.7%` (local `16.7%`, `p = 1.0`), `Critic-Only Random-K = 25.0%` (local `29.2%`), `SC@32 = 12.5%` (local `4.2%`).
+- **Stage 2 (`gh` job `1286057`, `Qwen2.5-7B-Instruct`, `seed=2026`, `N=400`, `1h54m59s`, `chunk=16`, `batch=96`, `experiments/phase8_vista_Qwen_Qwen2.5-7B-Instruct_seed2026_b2.json`):**
+
+| Level | `N` | `Chance` | `Greedy` | `SC@8` | `SC@16` | `SC@32` | `CritRnd (K=8)` | `CritAll (2^N)` | **`Argmin = GibbsM = TOI05`** | `ReEvol` | `ParseFail_K` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `N = 3` | `100` | `16.7%` | `24.0%` | `33.0%` | `39.0%` | `42.0%` | `99.0%` | `99.0%` | **`92.0%`** | `23` | `6.0%` |
+| `N = 4` | `100` | `7.1%` | `13.0%` | `11.0%` | `25.0%` | `24.0%` | `51.0%` | `94.0%` | **`63.0%`** | `48` | `12.5%` |
+| `N = 5` | `100` | `3.3%` | `8.0%` | `4.0%` | `7.0%` | `6.0%` | `26.0%` | — | **`44.0%`** | `72` | `21.8%` |
+| `N = 6` | `100` | `1.6%` | `2.0%` | `1.0%` | `0.0%` | `0.0%` | `13.0%` | — | **`12.0%`** | `91` | `31.2%` |
+| **ALL** | **`400`** | **`7.2%`** | **`11.8%`** | **`12.2%`** | **`17.8%`** | **`18.0%`** | **`47.2%`** | `96.5%` *(3–4)* | **`52.8%`** `[47.9, 57.6]` | **`234`** | **`17.9%`** |
+
+  - **Compute & Paired McNemar Tests (`N = 400`):**
+    - `TOI` (`3.18M` gen tok = `1.62M` `sc_k` + `1.56M` verify/re-evol) vs `SC@32` (`6.47M` gen tok — **>2× more tokens**): **`+34.8` pts** (`141` wins vs `2` losses, **`p < 10^-38`**)!
+    - `TOI` vs `Critic-Only Random-K`: **`+5.5` pts overall** (`77` vs `55`, `p = 0.0672`), and on the non-exhaustive levels where `Random-8` cannot cover all states: **`+18.0` pts on `N=5` (`p = 0.0133`)**, **`+15.0` pts on `N=4+5` (`p = 0.0035`)**, and **`+9.7` pts across `N=4..6` (`p = 0.0113`)**!
+    - **Rule 4 (`Droplet nu=1/2` vs `GibbsMatched` vs `argmin E`):** **`52.8% = 52.8% = 52.8%`** (`0` disagreements across all `400` puzzles, `p = 1.0` across the entire 9-point `beta` grid `0.25..4.0`)! Because the `7B` sentence-evaluator Critic is `94–99%` exact, every energy-minimizing rule selects the exact same consistent assignment.
+  - **Stage 3 (`gh` job `1288107`, `Qwen2.5-32B-Instruct`, `seed=2026`, `N=400`):** Queued on TACC Vista (`c611-122`).
