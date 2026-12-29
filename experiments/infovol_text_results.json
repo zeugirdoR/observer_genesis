@@ -1,0 +1,288 @@
+[
+ {
+  "corpus": "Grimm",
+  "code": "8-bit",
+  "arm": "no clock",
+  "clock": [
+   1,
+   0
+  ],
+  "marks": [],
+  "frozen": 1.941901080565747,
+  "learning": 1.8467562114424916,
+  "contexts": 10332905,
+  "secs": 41.636292934417725
+ },
+ {
+  "corpus": "Grimm",
+  "code": "8-bit",
+  "arm": "clock",
+  "clock": [
+   8,
+   0
+  ],
+  "marks": [],
+  "frozen": 1.86119593303166,
+  "learning": 1.759437453205121,
+  "contexts": 2002582,
+  "secs": 11.217575311660767
+ },
+ {
+  "corpus": "Grimm",
+  "code": "8-bit",
+  "arm": "clock + words",
+  "clock": [
+   8,
+   0
+  ],
+  "marks": [
+   [
+    " ",
+    "\n",
+    "-",
+    ".",
+    "?",
+    "!",
+    "(",
+    "[",
+    "X"
+   ]
+  ],
+  "frozen": 1.809394955705837,
+  "learning": 1.6924244732686722,
+  "contexts": 17749934,
+  "secs": 51.3937463760376
+ },
+ {
+  "corpus": "Sherlock",
+  "code": "8-bit",
+  "arm": "no clock",
+  "clock": [
+   1,
+   0
+  ],
+  "marks": [],
+  "frozen": 2.0268642004360746,
+  "learning": 1.9392419378572614,
+  "contexts": 13175708,
+  "secs": 42.33262825012207
+ },
+ {
+  "corpus": "Sherlock",
+  "code": "8-bit",
+  "arm": "clock",
+  "clock": [
+   8,
+   0
+  ],
+  "marks": [],
+  "frozen": 1.9312536076204132,
+  "learning": 1.8436235537756618,
+  "contexts": 2569381,
+  "secs": 13.089192152023315
+ },
+ {
+  "corpus": "Sherlock",
+  "code": "8-bit",
+  "arm": "clock + words",
+  "clock": [
+   8,
+   0
+  ],
+  "marks": [
+   [
+    " ",
+    "\n",
+    "-",
+    ".",
+    "?",
+    "!",
+    "8",
+    "(",
+    "2",
+    "4",
+    "6",
+    "3"
+   ]
+  ],
+  "frozen": 1.8758223012610657,
+  "learning": 1.7852220758552346,
+  "contexts": 21241549,
+  "secs": 60.27208471298218
+ },
+ {
+  "corpus": "Aesop",
+  "code": "8-bit",
+  "arm": "no clock",
+  "clock": [
+   1,
+   0
+  ],
+  "marks": [],
+  "frozen": 2.178742072158389,
+  "learning": 2.1326348427525,
+  "contexts": 7483480,
+  "secs": 12.337335109710693
+ },
+ {
+  "corpus": "Aesop",
+  "code": "8-bit",
+  "arm": "clock",
+  "clock": [
+   8,
+   0
+  ],
+  "marks": [],
+  "frozen": 2.037023043901085,
+  "learning": 1.995498337591303,
+  "contexts": 1375476,
+  "secs": 6.491686582565308
+ },
+ {
+  "corpus": "Aesop",
+  "code": "8-bit",
+  "arm": "clock + words",
+  "clock": [
+   8,
+   0
+  ],
+  "marks": [
+   [
+    " ",
+    ".",
+    "\"",
+    "-",
+    "(",
+    "?",
+    "!"
+   ]
+  ],
+  "frozen": 1.980379962853507,
+  "learning": 1.937221510365409,
+  "contexts": 8419157,
+  "secs": 18.803145170211792
+ },
+ {
+  "corpus": "Noisy",
+  "code": "8-bit",
+  "arm": "no clock",
+  "clock": [
+   1,
+   0
+  ],
+  "marks": [],
+  "frozen": 0.8591049287988156,
+  "learning": 0.8463076438062977,
+  "contexts": 2955325,
+  "secs": 12.655896663665771
+ },
+ {
+  "corpus": "Noisy",
+  "code": "8-bit",
+  "arm": "clock",
+  "clock": [
+   8,
+   0
+  ],
+  "marks": [],
+  "frozen": 0.7801578058257834,
+  "learning": 0.7717371980855231,
+  "contexts": 491791,
+  "secs": 5.319636106491089
+ },
+ {
+  "corpus": "Noisy",
+  "code": "8-bit",
+  "arm": "clock + words",
+  "clock": [
+   8,
+   0
+  ],
+  "marks": [
+   [
+    " ",
+    "\n"
+   ]
+  ],
+  "frozen": 0.5895942271096055,
+  "learning": 0.578870706092643,
+  "contexts": 3412285,
+  "secs": 12.780821084976196
+ },
+ {
+  "corpus": "MicroWorld",
+  "code": "8-bit",
+  "arm": "no clock",
+  "clock": [
+   1,
+   0
+  ],
+  "marks": [],
+  "frozen": 0.34060170016447266,
+  "learning": 0.33977115338445096,
+  "contexts": 94790,
+  "secs": 6.997594833374023
+ },
+ {
+  "corpus": "MicroWorld",
+  "code": "8-bit",
+  "arm": "clock",
+  "clock": [
+   8,
+   0
+  ],
+  "marks": [],
+  "frozen": 0.3395473768433805,
+  "learning": 0.33868651514154635,
+  "contexts": 15021,
+  "secs": 5.044583082199097
+ },
+ {
+  "corpus": "MicroWorld",
+  "code": "8-bit",
+  "arm": "clock + words",
+  "clock": [
+   8,
+   0
+  ],
+  "marks": [
+   [
+    "\n",
+    "?"
+   ],
+   [
+    " ",
+    "\n",
+    "?"
+   ]
+  ],
+  "frozen": 0.2491498599759338,
+  "learning": 0.24682122091817799,
+  "contexts": 2654188,
+  "secs": 3.977005958557129
+ },
+ {
+  "corpus": "Aesop",
+  "code": "7-bit, first 3 bits missing",
+  "arm": "clock + words",
+  "clock": [
+   7,
+   4
+  ],
+  "marks": [
+   [
+    " ",
+    ".",
+    "\"",
+    "-",
+    "(",
+    "?",
+    "!"
+   ]
+  ],
+  "frozen": 1.980377406243629,
+  "learning": 1.937210049317027,
+  "contexts": 7427119,
+  "secs": 17.872357845306396
+ }
+]

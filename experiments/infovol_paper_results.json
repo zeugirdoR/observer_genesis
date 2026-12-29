@@ -1,0 +1,1090 @@
+[
+ {
+  "n": 2,
+  "N": 50,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 96,
+   "bic": 99,
+   "cic": 75,
+   "exact": 80
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 87,
+   "bic": 84,
+   "cic": 69,
+   "exact": 73
+  }
+ },
+ {
+  "n": 2,
+  "N": 100,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 98,
+   "bic": 100,
+   "cic": 88,
+   "exact": 95
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 94,
+   "bic": 90,
+   "cic": 83,
+   "exact": 89
+  }
+ },
+ {
+  "n": 2,
+  "N": 200,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 97,
+   "bic": 100,
+   "cic": 95,
+   "exact": 99
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 96,
+   "bic": 95,
+   "cic": 93,
+   "exact": 94
+  }
+ },
+ {
+  "n": 2,
+  "N": 800,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 99,
+   "bic": 100,
+   "cic": 83,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 99,
+   "bic": 98,
+   "cic": 83,
+   "exact": 99
+  }
+ },
+ {
+  "n": 3,
+  "N": 50,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 99,
+   "bic": 95,
+   "cic": 93,
+   "exact": 97
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 97,
+   "bic": 88,
+   "cic": 91,
+   "exact": 95
+  }
+ },
+ {
+  "n": 3,
+  "N": 100,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 99,
+   "bic": 98,
+   "cic": 96,
+   "exact": 97
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 99,
+   "bic": 98,
+   "cic": 96,
+   "exact": 97
+  }
+ },
+ {
+  "n": 3,
+  "N": 200,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 99,
+   "cic": 99,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 99,
+   "cic": 99,
+   "exact": 100
+  }
+ },
+ {
+  "n": 3,
+  "N": 800,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 95,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 93,
+   "exact": 100
+  }
+ },
+ {
+  "n": 4,
+  "N": 50,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 99,
+   "bic": 76,
+   "cic": 96,
+   "exact": 96
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 99,
+   "bic": 75,
+   "cic": 96,
+   "exact": 96
+  }
+ },
+ {
+  "n": 4,
+  "N": 100,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 92,
+   "cic": 99,
+   "exact": 99
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 91,
+   "cic": 99,
+   "exact": 99
+  }
+ },
+ {
+  "n": 4,
+  "N": 200,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 99,
+   "cic": 93,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 99,
+   "cic": 93,
+   "exact": 100
+  }
+ },
+ {
+  "n": 4,
+  "N": 800,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 99,
+   "exact": 100
+  }
+ },
+ {
+  "n": 5,
+  "N": 50,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 99,
+   "bic": 37,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 99,
+   "bic": 32,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 5,
+  "N": 100,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 88,
+   "cic": 99,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 87,
+   "cic": 99,
+   "exact": 100
+  }
+ },
+ {
+  "n": 5,
+  "N": 200,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 5,
+  "N": 800,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 97,
+   "exact": 100
+  }
+ },
+ {
+  "n": 6,
+  "N": 50,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 30,
+   "bic": 0,
+   "cic": 100,
+   "exact": 97
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 30,
+   "bic": 0,
+   "cic": 100,
+   "exact": 97
+  }
+ },
+ {
+  "n": 6,
+  "N": 100,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 99,
+   "bic": 6,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 99,
+   "bic": 6,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 6,
+  "N": 200,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 76,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 76,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 6,
+  "N": 800,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 7,
+  "N": 50,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 7,
+  "N": 100,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 90,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 90,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 7,
+  "N": 200,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 32,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 30,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 7,
+  "N": 800,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 8,
+  "N": 50,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 52,
+   "exact": 92
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 52,
+   "exact": 92
+  }
+ },
+ {
+  "n": 8,
+  "N": 100,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 100,
+   "exact": 96
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 100,
+   "exact": 96
+  }
+ },
+ {
+  "n": 8,
+  "N": 200,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 78,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 78,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 8,
+  "N": 800,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 81,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 81,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 9,
+  "N": 50,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 0,
+   "exact": 98
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 0,
+   "exact": 97
+  }
+ },
+ {
+  "n": 9,
+  "N": 100,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 9,
+  "N": 200,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 9,
+  "N": 800,
+  "law": "uniform conditionals",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 2,
+  "N": 50,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 99,
+   "bic": 100,
+   "cic": 91,
+   "exact": 93
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 94,
+   "bic": 89,
+   "cic": 87,
+   "exact": 88
+  }
+ },
+ {
+  "n": 2,
+  "N": 100,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 99,
+   "bic": 100,
+   "cic": 96,
+   "exact": 99
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 95,
+   "bic": 91,
+   "cic": 88,
+   "exact": 91
+  }
+ },
+ {
+  "n": 2,
+  "N": 200,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 96,
+   "bic": 100,
+   "cic": 95,
+   "exact": 99
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 95,
+   "bic": 94,
+   "cic": 91,
+   "exact": 93
+  }
+ },
+ {
+  "n": 2,
+  "N": 800,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 98,
+   "bic": 100,
+   "cic": 98,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 97,
+   "bic": 99,
+   "cic": 97,
+   "exact": 99
+  }
+ },
+ {
+  "n": 3,
+  "N": 50,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 97,
+   "cic": 95,
+   "exact": 97
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 99,
+   "bic": 92,
+   "cic": 94,
+   "exact": 96
+  }
+ },
+ {
+  "n": 3,
+  "N": 100,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 99,
+   "cic": 98,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 99,
+   "cic": 98,
+   "exact": 99
+  }
+ },
+ {
+  "n": 3,
+  "N": 200,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 98,
+   "cic": 98,
+   "exact": 99
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 98,
+   "cic": 98,
+   "exact": 99
+  }
+ },
+ {
+  "n": 3,
+  "N": 800,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 99,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 97,
+   "exact": 100
+  }
+ },
+ {
+  "n": 4,
+  "N": 50,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 99,
+   "bic": 81,
+   "cic": 97,
+   "exact": 98
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 99,
+   "bic": 78,
+   "cic": 97,
+   "exact": 98
+  }
+ },
+ {
+  "n": 4,
+  "N": 100,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 99,
+   "cic": 99,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 99,
+   "cic": 99,
+   "exact": 100
+  }
+ },
+ {
+  "n": 4,
+  "N": 200,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 90,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 90,
+   "exact": 100
+  }
+ },
+ {
+  "n": 4,
+  "N": 800,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 97,
+   "exact": 100
+  }
+ },
+ {
+  "n": 5,
+  "N": 50,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 96,
+   "bic": 13,
+   "cic": 99,
+   "exact": 99
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 96,
+   "bic": 6,
+   "cic": 99,
+   "exact": 99
+  }
+ },
+ {
+  "n": 5,
+  "N": 100,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 80,
+   "cic": 97,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 72,
+   "cic": 97,
+   "exact": 100
+  }
+ },
+ {
+  "n": 5,
+  "N": 200,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 5,
+  "N": 800,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 88,
+   "exact": 100
+  }
+ },
+ {
+  "n": 6,
+  "N": 50,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 16,
+   "bic": 0,
+   "cic": 99,
+   "exact": 98
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 14,
+   "bic": 0,
+   "cic": 99,
+   "exact": 97
+  }
+ },
+ {
+  "n": 6,
+  "N": 100,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 6,
+  "N": 200,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 49,
+   "cic": 97,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 48,
+   "cic": 97,
+   "exact": 100
+  }
+ },
+ {
+  "n": 6,
+  "N": 800,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 99,
+   "exact": 100
+  }
+ },
+ {
+  "n": 7,
+  "N": 50,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 100,
+   "exact": 98
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 100,
+   "exact": 95
+  }
+ },
+ {
+  "n": 7,
+  "N": 100,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 24,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 23,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 7,
+  "N": 200,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 0,
+   "cic": 99,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 0,
+   "cic": 99,
+   "exact": 100
+  }
+ },
+ {
+  "n": 7,
+  "N": 800,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 100,
+   "cic": 91,
+   "exact": 100
+  }
+ },
+ {
+  "n": 8,
+  "N": 50,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 4,
+   "exact": 92
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 4,
+   "exact": 88
+  }
+ },
+ {
+  "n": 8,
+  "N": 100,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 8,
+  "N": 200,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 10,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 10,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 8,
+  "N": 800,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 0,
+   "cic": 69,
+   "exact": 100
+  }
+ },
+ {
+  "n": 9,
+  "N": 50,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 0,
+   "exact": 97
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 0,
+   "exact": 90
+  }
+ },
+ {
+  "n": 9,
+  "N": 100,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 90,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 90,
+   "exact": 98
+  }
+ },
+ {
+  "n": 9,
+  "N": 200,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 0,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  }
+ },
+ {
+  "n": 9,
+  "N": 800,
+  "law": "uniform in volume",
+  "correct_of_100_sizes_2_to_9": {
+   "aic": 100,
+   "bic": 0,
+   "cic": 100,
+   "exact": 100
+  },
+  "correct_of_100_sizes_1_to_12": {
+   "aic": 100,
+   "bic": 0,
+   "cic": 0,
+   "exact": 100
+  }
+ }
+]
