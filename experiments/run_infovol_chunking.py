@@ -1,6 +1,6 @@
 """Information volume decides the chunks: all tests, from raw bits. See INFOVOL_CHUNKING.md.
 
-    python3 experiments/run_infovol_chunking.py --part paper|encodings|societies|text|regimes|all
+    python3 experiments/run_infovol_chunking.py --part paper|encodings|societies|text|regimes|sparse|all
 
 Seeds here (>= 2000) were not used while the agents were being designed.
 """
@@ -221,12 +221,54 @@ def regimes(pool):
     return R
 
 
+# ---- 6. Dense and sparse agents compete on sound, pictures and text -------------------------------
+def _streams():
+    from glob import glob
+    S = [("sound", f) for f in sorted(glob("/usr/share/sounds/alsa/*.wav")) + sorted(glob("/usr/lib/libreoffice/share/gallery/sounds/*.wav")) + ["/usr/share/sounds/sound-icons/xylofon.wav"] if Path(f).exists() and Path(f).stat().st_size > 60000]
+    S += [("picture", f) for f in sorted(glob("/usr/share/backgrounds/**/*System76*.*g", recursive=True)) if not f.endswith("svg") and Path(f).stat().st_size > 50000][:12]
+    return S + [("text", c) for c in ("Aesop", "Grimm", "Sherlock", "Noisy", "MicroWorld")] + [("coin", "coin")]
+
+
+def _sparse(a):
+    import lzma, wave
+    from observer_genesis.sparse_bitnet import choose_agent
+    kind, f = a
+    true_n = {"sound": 16, "picture": 24, "text": 8, "coin": 1}[kind]
+    if kind == "sound":
+        w = wave.open(f)
+        if w.getsampwidth() != 2: return None
+        unit, raw = 2 * w.getnchannels(), w.readframes(w.getnframes())[:200000]
+        true_n = 8 * unit
+    elif kind == "picture":
+        from PIL import Image
+        im = Image.open(f).convert("RGB"); q = max(1, im.width // 640); im = im.resize((im.width // q, im.height // q))
+        x, y, unit = (im.width - 180) // 2, (im.height - 120) // 2, 540
+        raw = np.asarray(im.crop((x, y, x + 180, y + 120))).tobytes()
+    elif kind == "text":
+        c = CORPORA[f](); raw, unit = c.train_bytes[:60000] + c.test_bytes[:20000], 1
+    else:
+        raw, unit = np.random.default_rng(SEED).bytes(60000), 1
+    raw = raw[: len(raw) // unit * unit]; S = int(len(raw) * 0.75) // unit * unit
+    b = bytes_to_bits(raw); t = time.time(); k = choose_agent(b[: 8 * S]); T = len(b) - 8 * S
+    far = sorted({l // k.n for q in k.net.lags for l in q if l > 3 * k.n}) if k.net else []
+    return dict(kind=kind, file=Path(f).name, true_chunk=true_n, chunk=k.n, family=k.family, training_bills={q: v / min(8 * S, 400000) for q, v in k.table.items()},
+                learning=float(k.code(b)[8 * S :].sum()) / T, frozen=float(k.code(b, 8 * S)[8 * S :].sum()) / T, far_look_backs=far,
+                xz=8 * (len(lzma.compress(raw, preset=9)) - len(lzma.compress(raw[:S], preset=9))) / T, secs=time.time() - t)
+
+
+def sparse(pool):
+    R = [r for r in pool.map(_sparse, _streams(), chunksize=1) if r]
+    for r in R:
+        print(f"  {r['kind']:7s} {r['file'][:34]:34s} true chunk {r['true_chunk']:2d} found {r['chunk']:2d} {r['family']:26s} learning {r['learning']:.4f} frozen {r['frozen']:.4f} xz {r['xz']:.4f} bills { {q[:12] + q[-4:]: round(v, 4) for q, v in r['training_bills'].items()} } {r['far_look_backs'][:8]} {r['secs']:.0f}s")
+    return R
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", default="all")
     ap.add_argument("--procs", type=int, default=8)
     a = ap.parse_args()
-    parts = dict(paper=paper, encodings=encodings, societies=societies, text=text, regimes=regimes)
+    parts = dict(paper=paper, encodings=encodings, societies=societies, text=text, regimes=regimes, sparse=sparse)
     for name in parts if a.part == "all" else [a.part]:
         t = time.time()
         print(f"== {name}")

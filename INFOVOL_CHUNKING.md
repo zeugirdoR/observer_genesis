@@ -12,8 +12,10 @@ Before this branch the size of a chunk was set by hand: 8 for text (it started f
 | `observer_genesis/infovol_kernel.c` | The whole society of clocked look-back agents, summed exactly |
 | `observer_genesis/clocked_society.py` | Evolving agents (clock, starting point, look-backs, rule), one family per clock size |
 | `observer_genesis/chunk_ladder.py` | Bits → letters → words → lines, one rule at every level |
+| `observer_genesis/sparse_bitnet.py`, `sparse_kernel.c` | Sparse nets: each bit of a chunk names its own few parents; dense and sparse agents compete |
+| `verify_sparse_bitnet.py` | Checks of the volumes, of the sum over all sparse agents, and of parent finding |
 | `verify_infovol.py` | Exact checks: quadrature, Monte Carlo, brute force over all agents, no look-ahead |
-| `experiments/run_infovol_chunking.py` | All results below (`--part paper, encodings, societies, text, regimes`) |
+| `experiments/run_infovol_chunking.py` | All results below (`--part paper, encodings, societies, text, regimes, sparse`) |
 
 Two choices differ from the paper:
 - **The exact integral replaces CIC.** It has a closed form here. CIC is its large-sample expansion and fails when long chunks are allowed: n = 9, N = 800, sizes 1–12, parameters uniform in volume: CIC 0/100, exact 100/100.
@@ -48,17 +50,48 @@ The earlier models and PPMd were given bytes. The earlier hybrids adapt within e
 
 **5. Regimes (Figure 2 of the paper).** Sound + JPEG + text + gzip, 40 KB, 20 streams: every true boundary found within 72 bytes. One or two extra cuts per stream, none more than 256 bytes outside the gzip part.
 
+## Sparse bitnets
+A full table on 16 bits needs 65,535 numbers. A sparse agent lets each bit of the chunk choose a short ordered list of parents among the earlier bits of the stream, inside the chunk or before it. Time orders the arrows, so any choice is a legal net. Each new parent must pay for its own name, and splits only the contexts where it helps. All prunings of the lists are then summed exactly.
+- **The starting point stops mattering.** Parents are distances back in the stream, so only the chunk size has to be found.
+- **Volumes.** The closed form of Rodríguez 2004 (eq. 33) is exact for complete nets and for nets where no parent has parents, and a lower bound otherwise; `verify_sparse_bitnet.py` checks it by simulation. Do not use π¹⁺²ⁿ for lines and stars.
+
+**Does the right volume find the right net?** 4 bits, all 64 nets scored, 1,000 trials per cell, percent of true nets found (`experiments/run_sparse_recovery.py`):
+
+| Coins drawn from, samples | AIC | BIC | One coin per table row | Closed-form volume | Exact volume |
+|---|---|---|---|---|---|
+| Volume, 100 | 37.6 | 35.2 | 39.6 | 41.3 | 42.0 |
+| Volume, 300 | 52.0 | 56.1 | 58.5 | 59.7 | 60.0 |
+| Uniform, 100 | 24.2 | 21.6 | 27.9 | 25.9 | 25.5 |
+| Uniform, 300 | 38.3 | 39.3 | 46.1 | 45.0 | 44.5 |
+
+Volume beats BIC by 4 to 7 points. The coupling between nodes adds little over one coin of volume π per table row, so the fast agents use the latter: each bit can then choose alone.
+
+**Dense against sparse.** The agent with the smallest bill on the training part (first 75%) is used on the rest. Bits paid per bit, still learning:
+
+| Streams | Family chosen | True chunk size found | Mean cost | xz | Beats xz |
+|---|---|---|---|---|---|
+| 29 recordings, 16-bit | sparse 29 | 26 | 0.401 | 0.472 | 29 of 29 |
+| 12 pictures, 24-bit colour | sparse 12 | 9 | 0.215 | 0.265 | 10 of 12 |
+| 5 texts | dense 5 | 5 | 0.193 | 0.228 | 4 of 5 |
+| Fair coin | no parents | 1 | 1.000 | 1.000 | |
+
+The misses: two recordings read as 8-bit, one as 32, three pictures as 8. Agents allowed to look far back find the row above in pictures (180 chunks). Six of the recordings, all in the table, were used while designing.
+
 ## Limits
 - **Volume's own share is large only when chunks are large for the data.** With 2–4 bit chunks BIC does almost as well (table 3).
 - **The text agents are about as good as PPMd, not better.** Exact summing over look-back agents is context-tree weighting (Willems, Shtarkov, Tjalkens 1995); learned pooling comes from the PAQ family. What is new here is that the clock, letters and words are found by volume.
 - **Hand-made models still win on MicroWorld** (explicit laws about who holds what) **and neural hybrids on Noisy.**
 - Droplet extinction (ν = ½) is used in the evolving society but was not tested against alternatives here. The exact sum uses ordinary probabilities.
-- Regime sound was found as 8-bit chunks, though it is 16-bit: 10 KB is too little for 65,535 parameters.
+- Regime cutting still uses full tables, so its 16-bit sound is read as 8-bit chunks. Sparse nets are not in it yet.
+- **Sparse nets are worse than dense look-backs on text** (Aesop, 60 KB: 2.59 against 2.23 bits per letter). The bill picks the right family; nothing yet combines them.
+- An expert who is told "signed 16-bit numbers, linear prediction" still beats the sparse agents on 10 of the 14 recordings where it was tried. The agents see bits, not numbers.
+- Looking far back helps on some pictures and hurts on others; the gains are small.
+- Choosing parents greedily is the K2 idea of Cooper and Herskovits (1992).
 - PPMd: `pyppmd` 1.3.3, order chosen on the training text, size(train + test) − size(train).
 
 ## Found in passing, not changed
 `_simplex_energy_on_bits` adds log V to an integral that already contains it. In 120 runs of the bare version this changed no choice. Its fixed 4-bit chunks give "dimension 7" even for a biased coin.
 
 ## Next
-1. Let a chunk have inner structure (sparse bitnets, with their own volumes), so 16-bit sound is affordable.
+1. Let bits form numbers: an agent that finds that a group of bits adds and subtracts, which is what the linear expert knows.
 2. Give text agents the MicroWorld kind of memory: who holds what, now that words are found and not given.

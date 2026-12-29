@@ -1,0 +1,6 @@
+true parameters drawn from: volume
+  N=  100 aic: 37.6% kl  69.8 | bic: 35.2% kl  76.0 | bic+volume: 41.2% kl  68.3 | KT per table: 39.6% kl  69.1 | lower-bound volume: 41.3% kl  68.5 | exact volume: 42.0% kl  68.0
+  N=  300 aic: 52.0% kl  23.3 | bic: 56.1% kl  23.0 | bic+volume: 59.6% kl  21.8 | KT per table: 58.5% kl  21.8 | lower-bound volume: 59.7% kl  21.7 | exact volume: 60.0% kl  21.7
+true parameters drawn from: uniform cube
+  N=  100 aic: 24.2% kl  73.8 | bic: 21.6% kl  77.9 | bic+volume: 24.4% kl  73.7 | KT per table: 27.9% kl  71.9 | lower-bound volume: 25.9% kl  72.9 | exact volume: 25.5% kl  73.1
+  N=  300 aic: 38.3% kl  25.3 | bic: 39.3% kl  25.4 | bic+volume: 44.9% kl  23.3 | KT per table: 46.1% kl  23.2 | lower-bound volume: 45.0% kl  23.2 | exact volume: 44.5% kl  23.2
