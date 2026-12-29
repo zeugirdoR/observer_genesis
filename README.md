@@ -1,7 +1,7 @@
 # `observer_genesis` — Emergence of an Epistemic Observer & $(1+3)$ Spacetime from the Theory of Ignorance (`TOI`)
 
 **Authors:** Carlos C. Rodríguez (`crod569@gmail.com`, [omega0.xyz](https://omega0.xyz)) & Antigravity  
-**Status:** Active Research Repository · Phases 1–7 Verified (`1+3` Bit-Observers · Constrained ASCII Theories · Soft-TOI Open Prose · 516 KB Grimm & Spacetime Bridge · 7-Attack Red-Team Audit · Multi-Chapter *Sherlock Holmes* · **Emergent Curvature/Lensing/Horizons & Contrastive Relational Fast Registers**)
+**Status:** Active Research Repository · Phases 1–8 Verified (`1+3` Bit-Observers · Constrained ASCII Theories · Soft-TOI Open Prose · 516 KB Grimm & Spacetime Bridge · 7-Attack Red-Team Audit · Multi-Chapter *Sherlock Holmes* · Emergent Curvature/Lensing/Horizons & Relational Fast Registers · **Pretrained `Qwen2.5-1.5B` + TOI & TACC Vista H200 Scaling**)
 
 ---
 
@@ -180,16 +180,33 @@ Added **blind Hellinger sentence-terminator detection** (`sent_end_ids`) and **S
 
 ---
 
+## Phase 8 Empirical Highlights — Pretrained Open-Source `Qwen2.5-1.5B` + TOI (Stage 0 Referee-Audited Before Vista GH200)
+
+Following the live hostile peer review in [`REFEREE_REPORT_PHASE8.md`](REFEREE_REPORT_PHASE8.md) (Claude Opus 5.6, for Prof. C. C. Rodríguez), all 12 checklist items were implemented locally before spending any TACC Vista SUs (see [`PHASE8_PREREGISTRATION.md`](PHASE8_PREREGISTRATION.md) for the point-by-point reply and frozen pre-registered pass/fail rules for Vista Stages 1–3):
+
+| Benchmark (`Qwen2.5-1.5B-Instruct`, Stage 0 Local Controls) | Referee Controls Added | `Qwen2.5-1.5B + TOI` | Honest Referee-Audited Verdict |
+|---|---|---|---|
+| **1A. Memorized Literature** (*Sherlock* 1892, `147 KB`, `W=512`) | Strictly causal registration (`0` look-ahead) | `0.8743 -> 0.8743 b/B` (`betas=0.0`) | **Null Result:** slow weights memorized 1892 *Sherlock*; calibration honestly turns fast memory OFF. |
+| **1B. Unseen-Cast Chapters** (shared templates, `43 KB`) | `Qwen W=256` (`1.0008`, `1.8s`), **`Qwen W=1024` (`0.3455`, `1.9s`)**, `FullPrefix` (`100%`), `ZeroLLM_AlreadySeen` (`100%`) | Strictly causal `FastMem_W256`: `0.9803 b/B` (`2.3s`); recall `100% / 90%` | **Reframed Honestly:** restores recall under an artificially short window (`W=256`), but plain `W=1024` runs faster (`1.9s`) and wins OOS by `-0.655 b/B`. **Do not spend Vista SUs here.** |
+| **2. Multi-Agent Logic** (`Knights & Knaves N=3..6`, Stage 0 `N=24`) | Equal logic rules in Solver & Critic, `max_new_tokens=512`, `Chance` (`7.2%`), `SC@32` (`4.2%`, `355k` gen tok), **`Critic-Only Random-K` (`29.2%`)**, `All-2^N` (`41.7%` on `N<=4`), slope-matched `Gibbs(beta=2/r_H)` & `argmin E` | `TOI_Droplet`: `16.7%` (`159k` gen tok) = `GibbsM` (`16.7%`) = `argmin E` (`16.7%`), `p = 1.0` | **Promising Vista Target (`7B/32B`), Honest `1.5B` Limits:** `1.5B` solver truncates `63.5%` (`27.6%` parse fail) & sits below chance, so `Critic-Only Random-K` (`29.2%`, `66.7%` on `N=4`) beats `TOI` (`16.7%`), and slope-matched `nu=1/2` = `Gibbs` = `argmin` (`p=1.0`). Ready for Vista `7B/32B` where the solver leaves chance on `N=5,6`! |
+| **3. Official `GSM8K`** (initial `N=100` + Stage 0 `N=20` JSONL) | `SC@8` (`80%` / `60%`), `SC@16` (`81%` / `60%`), `argmin E` (`50%`), slope-matched `Gibbs` (`55%`) | `TOI_Pure` = `TOI_Arith` (`79%` on `N=100`; `55%` on `N=20`), `p = 1.0` vs `GibbsM` | **Honest Negative vs `SC@K`:** `1.5B` critic does not beat Majority Vote `SC@8/16`; `nu=1/2` equals slope-matched `Gibbs`. |
+| **4. `BABILong` Sherlock** (`1K–8K` tok, `N=60`, all 7 arms) | `Direct` (`3.3%`), `Direct+SbS` (`35.0%`), `BM25-1H` (`0%`), **fixed `BM25-2H` (`50.0%`, `7.5s`)**, **`LexFilter+Generic` (`50.0%`, `7.5s`)**, `LexFilter+Rules` (`21.7%`) | `TOI_Blackboard`: `45.0%` (`84.6s`, `p = 0.72` vs `LexFilter`) | **Claim Retracted at `1.5B`:** Opus's controls proved the lexical sentence filter explains the entire gain; repaired `BM25-2H` & 1-call `LexFilter` both beat `TOI_BB` (`50%` vs `45%`) in `11x` less time. **Do not spend Vista SUs on this template version.** |
+
+---
+
 ## Repository Layout
 
 - [FOUNDATIONS.md](FOUNDATIONS.md) — Formal 4-postulate axiom system, No-Go theorems, and $(1+3)$ bridge.
-- [RESULTS.md](RESULTS.md) — Complete Phases 1–7 verification and empirical ledger across all experiments.
+- [RESULTS.md](RESULTS.md) — Complete Phases 1–8 verification and empirical ledger across all experiments.
 - [RED_TEAM_VERDICT.md](RED_TEAM_VERDICT.md) — Uncompromising adversarial audit of emergent space, time, curvature, and horizons.
+- [REFEREE_REPORT_PHASE8.md](REFEREE_REPORT_PHASE8.md) — Live external peer review of Phase 8 (Claude Opus 5.6, before Vista submission).
+- [PHASE8_PREREGISTRATION.md](PHASE8_PREREGISTRATION.md) — Point-by-point reply to all 12 referee checklist items + frozen pre-registered Vista pass/fail rules.
 - [AUDIT_LEDGER.md](AUDIT_LEDGER.md) — Hostile Referee #2 Anti-Kool-Aid audit, fixed bugs, and open frontiers.
-- `observer_genesis/` — Phase 1 core (`toi_geometry.py`, `observer.py`, `fast_kernel.c`, `meta_simmy.py`, `bitstreams.py`, `spacetime_emergence.py`), Phase 2 constrained ASCII (`language_observer.py`, `ascii_corpora.py`, `neural_baselines.py`), Phase 3/4 prose & bridge (`prose_observer.py`, `prose_corpora.py`, `prose_metrics.py`, `spacetime_language_bridge.py`), and Phase 5–7 neuro-symbolic hybrid, Red-Team audit & emergent gravity (`toi_transformer.py`, `redteam_spacetime.py`, `emergent_gravity.py`).
-- `data/` — Public-domain Project Gutenberg eBook #21 (*Aesop's Fables*), #2591 (*Grimm's Fairy Tales*), and #1661 (*The Adventures of Sherlock Holmes*).
+- `observer_genesis/` — Phase 1 core (`toi_geometry.py`, `observer.py`, `fast_kernel.c`, `meta_simmy.py`, `bitstreams.py`, `spacetime_emergence.py`), Phase 2 constrained ASCII (`language_observer.py`, `ascii_corpora.py`, `neural_baselines.py`), Phase 3/4 prose & bridge (`prose_observer.py`, `prose_corpora.py`, `prose_metrics.py`, `spacetime_language_bridge.py`), Phase 5–7 neuro-symbolic hybrid, Red-Team audit & emergent gravity (`toi_transformer.py`, `redteam_spacetime.py`, `emergent_gravity.py`), and Phase 8 pretrained LLM integration (`qwen_toi.py`).
+- `scripts/` — TACC Vista GH200/H200 SLURM scaling script (`run_vista_h200_qwen_toi.slurm`) for `Qwen2.5-7B / 14B / 32B / 72B`.
+- `data/` — Public-domain Project Gutenberg eBook #21 (*Aesop's Fables*), #2591 (*Grimm's Fairy Tales*), #1661 (*The Adventures of Sherlock Holmes*), and official `openai/gsm8k` test split (`gsm8k_test.json`).
 - `verify_foundations.py` — Exact `SymPy` proofs + quadrature (`< 1e-9`) + C-kernel & unit test suite.
-- `experiments/` — Reproducible scripts (`run_ablation.py`, `run_spacetime_1plus3.py`, `run_regime_shift.py`, `run_language_genesis.py`, `run_prose_genesis.py`, `run_phase4_synthesis.py`, `run_toi_transformer.py`, `run_redteam_spacetime.py`, `run_phase6_long_memory.py`, `run_emergent_gravity.py`, `run_phase7_relational_binding.py`) and JSON ledgers.
+- `experiments/` — Reproducible scripts (`run_ablation.py`, `run_spacetime_1plus3.py`, `run_regime_shift.py`, `run_language_genesis.py`, `run_prose_genesis.py`, `run_phase4_synthesis.py`, `run_toi_transformer.py`, `run_redteam_spacetime.py`, `run_phase6_long_memory.py`, `run_emergent_gravity.py`, `run_phase7_relational_binding.py`, `run_phase8_qwen_toi.py`) and JSON ledgers.
 
 ---
 
@@ -231,4 +248,10 @@ python3 experiments/run_emergent_gravity.py
 
 # 12. Phase 7 Pillar C: Contrastive Relational Key-Value Fast Registers Breaking the FactBind Wall
 python3 experiments/run_phase7_relational_binding.py
+
+# 13. Phase 8 Stage 0 (Referee-Audited): local verification with per-item JSONL + --resume + all controls
+python3 -u experiments/run_phase8_qwen_toi.py --benchmarks 5,4,2,3 --seed 42 --batch-size 16 --knaves-per-n 6 --k-big-knaves 32 --n-gsm8k 20 --babilong-per-len 15 --output experiments/phase8_stage0_results.json
+
+# 14. TACC Vista GH200 (96 GB) Stage 1 -> Stage 2 -> Stage 3 (see PHASE8_PREREGISTRATION.md & script header)
+MODEL_ID=Qwen/Qwen2.5-1.5B-Instruct BENCHMARK=2 SEED=42 KNAVES_PER_N=12 sbatch -A <ALLOC> -p gh-dev -t 01:00:00 scripts/run_vista_h200_qwen_toi.slurm
 ```

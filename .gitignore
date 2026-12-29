@@ -13,3 +13,6 @@ venv/
 .DS_Store
 *.swp
 *~
+
+# Local HuggingFace model cache (never commit multi-GB weights)
+.hf_cache/

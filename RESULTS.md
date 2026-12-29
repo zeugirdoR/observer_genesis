@@ -379,3 +379,71 @@ See [RED_TEAM_VERDICT.md](RED_TEAM_VERDICT.md) for the complete hostile referee 
 - **Null Control & Exact Cipher Invariance:**
   - `RandomASCII_Null`: `merges = 0`, `pruned_ctx = 0`, `rel_gate = False`, `OOS = 5.0293`.
   - `Cipher LongChapter`: `OOS = 0.397972` vs plain `0.397972` (`|diff| = 5.68e-08`), `FactBind_Far = 87.5%` (`87.5%`), `FactBind_Ultra = 75.0%` (`75.0%`).
+
+
+---
+
+## 11. Phase 8 — Pretrained Open-Source `Qwen2.5-1.5B-Instruct` + Genuine `TOI` (`experiments/run_phase8_qwen_toi.py`, `phase8_qwen_toi_results.json`)
+
+**Model:** `Qwen/Qwen2.5-1.5B-Instruct` (`1,543,714,304` parameters, `bfloat16`, `151,936`-token BPE vocab, single RTX 4070 `8 GB` GPU; directly scalable to `7B / 14B / 32B / 72B` on TACC Vista GH200/H200 via `scripts/run_vista_h200_qwen_toi.slurm`).
+
+### Benchmark 1A & 1B — Exact Sparse Logit-Space `Qwen2.5 + Fast TOI Working Memory` (Zero Gradient Updates)
+
+- **1A — Memorized Classic Literature (*Sherlock Holmes* PG #1661, `147 KB`, `W = 512` tok — Honest Null Control):**
+  - Held-out validation calibration on train chapter 9: `val_slow = 0.8418 -> val_hybrid = 0.8418 b/B` (`betas = {0, 0, 0, 0, 0}`).
+  - Unseen test adventures (`147 KB`): `Qwen_SlowOnly_W512 = 0.8743 b/B` vs `Qwen_TOI_FastMem_W512 = 0.8743 b/B` (`+0.0000`); All-Entity `96.7% -> 90.0% -> 96.7% -> 80.0%`, Zero-Shot `96.7% -> 96.7% -> 90.0% -> 63.3%`. Because `Qwen2.5` already memorized 1892 *Sherlock Holmes* in pretraining, strict validation cleanly turns fast weights OFF rather than forcing fake gains.
+- **1B — Truly Unseen Post-Cutoff Chapters (`LongChapter_Memory_ASCII`, `0%` Pretraining Overlap, `43 KB` unseen OOV cast, `W = 256` tok):**
+  - Held-out train calibration: `val_slow = 1.0160 -> val_hybrid = 1.0086 b/B` (`betas = {short: 0.0, long: 0.5, oov: 1.2, trie: 1.8, rel: 0.08}`).
+  - Unseen OOV test chapters: **`1.0008 -> 0.9798 b/B` (`-0.0210 b/B` better OOS!)**.
+  - **Zero-Shot Unseen Entity Recall (`60–350B` $\to$ `420–740B` $\to$ `800–1500B` $\to$ `1600–3500B`, last two strictly beyond `W = 256` tok!):**
+    - `Qwen_SlowOnly_W256`: `100.0% (+17.63b)` $\to$ `95.7% (+12.46b)` $\to$ `43.8% (-0.59b)` $\to$ `56.7% (+0.77b)`
+    - **`Qwen_TOI_FastMem_W256`**: `100.0% (+17.86b)` $\to$ `95.7% (+13.13b)` $\to$ **`100.0% (+6.66b)`** $\to$ **`90.0% (+7.80b)`**
+
+### Benchmark 2 — Hard Multi-Agent Formal Logical Deduction (`Knights & Knaves`, `N = 3..6`, `48` Fresh Unique-Solution Puzzles, 100% Pure `Qwen2.5-1.5B` — Zero SAT Solver)
+
+| Level | `N` | `Qwen Greedy` | `Gibbs SC@8` | `Gibbs SC@16` *(2x budget)* | `Gibbs SoftVerify@8` | **`Qwen + TOI Droplet (nu=1/2)`** | Re-Evolved |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `N = 3` | `12` | `8.3%` | `16.7%` | `33.3%` | `58.3%` | **`66.7%`** | `6` |
+| `N = 4` | `12` | `8.3%` | `0.0%` | `0.0%` | `33.3%` | **`33.3%`** | `7` |
+| `N = 5` | `12` | `8.3%` | `8.3%` | `0.0%` | `16.7%` | **`16.7%`** | `8` |
+| `N = 6` | `12` | `0.0%` | `0.0%` | `0.0%` | `0.0%` | `0.0%` *(1.5B ceiling)* | `9` |
+| **OVERALL** | **`48`** | **`6.2%`** | **`6.2%`** | **`8.3%`** | **`27.1%`** | **`29.2%`** *(mean `4.1` extinct/puzzle)* | **`30`** |
+
+### Benchmark 3 — Official `GSM8K` Test Set (`N = 100`, `66` Contested `U >= 2`, `K = 8` vs `SC@16` — Honest Negative Finding vs `SC@K`)
+
+| Method | All (`N = 100`) | Contested (`U >= 2`, `n = 66`) | Notes |
+|---|---:|---:|---|
+| `Qwen2.5-1.5B Greedy` | `72.0%` (`72/100`) | `59.1%` (`39/66`) | Single pass |
+| `Qwen2.5-1.5B Gibbs SC@8` | `80.0%` (`80/100`) | `69.7%` (`46/66`) | Same `K=8` candidate pool |
+| **`Qwen2.5-1.5B Gibbs SC@16`** | **`81.0%`** (`81/100`) | **`71.2%`** (`47/66`) | Compute-matched `2x` samples |
+| `Qwen2.5-1.5B Gibbs SoftVerify@8` | `79.0%` (`79/100`) | `68.2%` (`45/66`) | Boltzmann-Gibbs `nu -> 0` over Critic+Debate |
+| `Qwen2.5-1.5B + TOI Droplet Pure@8` | `79.0%` (`79/100`) | `68.2%` (`45/66`) | `+7.0` over Greedy; `-1/-2` vs `SC@K` (`re_evolved=0`) |
+| `Qwen2.5-1.5B + TOI ArithHorizon@8` | `79.0%` (`79/100`) | `68.2%` (`45/66`) | Separated chain-internal AST check; errors were setup, not typos |
+
+### Benchmark 4 — Long-Context Multi-Hop World-State Tracking (`BABILong` Buried in Real *Sherlock Holmes*, `1K–8K` Tokens, `60` Examples)
+
+| Length | `N` | `Qwen Direct` | `BM25 1-Hop` | `BM25 2-Hop` | **`Qwen + TOI Blackboard`** | MDL Compression | Causal Extinction |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `1,024` tok | `15` | `6.7%` | `0.0%` | `20.0%` | **`60.0%`** | `47.6x` | `89.9%` |
+| `2,048` tok | `15` | `6.7%` | `0.0%` | `6.7%` | **`46.7%`** | `102.9x` | `95.1%` |
+| `4,096` tok | `15` | `0.0%` | `0.0%` | `0.0%` | **`46.7%`** | `197.2x` | `97.5%` |
+| `8,192` tok | `15` | `0.0%` | `0.0%` | `0.0%` | **`66.7%`** | **`390.0x`** | **`98.7%`** |
+| **OVERALL** | **`60`** | **`3.3%`** | **`0.0%`** | **`6.7%`** | **`55.0%`** | — | — |
+
+### Phase 8 Stage 0 Referee-Audited Revision (`experiments/phase8_stage0_results.json` + JSONL ledgers)
+
+Following `REFEREE_REPORT_PHASE8.md` (Claude Opus 5.6), all 12 checklist items were implemented and executed locally (`seed=42`, `--resume` verified in `0.0s` reload, exact slope-matched `beta = 2/r_H` verified to `< 1e-6`):
+
+- **Benchmark 1B (Strictly Causal `FastMem_W256` vs `W=1024` & `FullPrefix`):**
+  - `Qwen_SlowOnly_W256`: `1.0008 b/B` (`1.8s`); recall `100.0% -> 95.7% -> 43.8% -> 56.7%`
+  - `Qwen_TOI_FastMem_W256` *(strictly causal, 0 look-ahead)*: `0.9803 b/B` (`2.3s`, `-0.0205`); recall `100.0% -> 95.7% -> 100.0% (+6.58b) -> 90.0% (+7.72b)`
+  - **`Qwen_SlowOnly_W1024`**: **`0.3455 b/B` (`1.9s`, `-0.6554`)** — faster AND vastly lower OOS than `FastMem_W256`!
+  - `Qwen_SlowOnly_FullPrefix`: recall `100.0% (+19.83b / +20.99b)`; `ZeroLLM_AlreadySeen`: `100.0%` across all 4 bins.
+- **Benchmark 4 (`BABILong`, ALL 7 Arms, `N = 60`, `1K–8K` tok):**
+  - `Direct`: `3.3%` (`28.5s`) | `Direct+StepByStep`: `35.0%` (`166.6s`) | `BM25-1H`: `0.0%` (`5.4s`) | **Repaired `BM25-2H`**: **`50.0%`** (`60.0%` at `8K`, `7.5s`) | **`LexFilter+Generic` (1-call zero-LLM filter)**: **`50.0%`** (`60.0%` at `8K`, `7.5s`) | `LexFilter+Rules`: `21.7%` (`6.4s`) | `TOI_Blackboard`: `45.0%` (`84.6s`).
+  - Paired McNemar `TOI_Blackboard` vs `LexFilter+Generic`: **`-5.0` pts (`a_only=14, b_only=17, p = 0.7201`)** — lexical sentence filter explains 100% of the gain!
+- **Benchmark 2 (`Knights & Knaves`, Stage 0 `N = 24`, `6/level`, `K=8` vs `SC@32`, equal logic rules, `max_new_tokens=512`):**
+  - `Chance`: `7.2%` | `Greedy`: `4.2%` (`18/24` truncated!) | `SC@8`: `4.2%` (`122/192 = 63.5%` truncated, `27.6%` parse fail!) | `SC@16`: `4.2%` | `SC@32`: `4.2%` (`355,352` gen tok) | **`Critic-Only Random-K`**: **`29.2%`** (`50.0%` `N=3`, `66.7%` `N=4`, `0.0%` `N=5,6`; `97,651` gen tok) | `Critic-Only All-2^N` (`N<=4`): `41.7%` (`50.0%` `N=3`, `33.3%` `N=4`) | `argmin E` = `GibbsMatched (beta=1.1111)` = `TOI_Droplet (nu=1/2)`: **`16.7%`** (`159,467` gen tok; `16.7%` on `N=5` vs `0%` `CritRnd` & `SC@32`).
+  - Paired McNemar: `TOI` vs `SC@32` `+12.5` pts (`p=0.25`); `TOI` vs `Critic-Only Random-K` `-12.5` pts (`p=0.375`); **`TOI` vs `GibbsMatched` = `0.0` pts (`p = 1.0` across ALL 9 `beta` values `0.25..4.0`)**!
+- **Benchmark 3 (`GSM8K`, Stage 0 `N = 20` JSONL + `--resume` verified):**
+  - `Greedy`: `45.0%` | `SC@8`: `60.0%` | `SC@16`: `60.0%` | `argmin E`: `50.0%` | `GibbsMatched (beta=1.8182)` = `TOI_Pure` = `TOI_Arith`: `55.0%` (`p = 1.0` across all 9 `beta` values `0.25..4.0`; `0.0%` parse fail).
