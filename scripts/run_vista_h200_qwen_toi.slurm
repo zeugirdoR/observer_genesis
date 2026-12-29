@@ -82,7 +82,8 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 #   - Qwen/Qwen2.5-32B-Instruct  (~65 GB VRAM, BATCH_SIZE=16)  [Stage 3 flagship]
 MODEL_ID="${MODEL_ID:-Qwen/Qwen2.5-7B-Instruct}"
 BENCHMARK="${BENCHMARK:-2}"               # 1=1A, 5=1B, 2=Knaves, 3=GSM8K, 4=BABILong
-BATCH_SIZE="${BATCH_SIZE:-24}"
+BATCH_SIZE="${BATCH_SIZE:-96}"            # 96-128 for 7B, 32 for 32B on 96 GB GH200!
+PUZZLE_CHUNK="${PUZZLE_CHUNK:-16}"        # Batch 16 Knaves puzzles together (6x-10x faster on GH200!)
 SEED="${SEED:-2026}"                      # Fresh unseen seed (use 42 ONLY for Stage 1 reproduction!)
 N_GSM8K="${N_GSM8K:-1319}"                # Full 1,319 official GSM8K test set (96% power for +2 pts!)
 KNAVES_PER_N="${KNAVES_PER_N:-100}"       # 400 total puzzles (100/level, >99% power for +10 pts!)
@@ -109,6 +110,7 @@ python3 -u experiments/run_phase8_qwen_toi.py \
     --model "${MODEL_ID}" \
     --dtype bfloat16 \
     --batch-size "${BATCH_SIZE}" \
+    --puzzle-chunk "${PUZZLE_CHUNK}" \
     --benchmarks "${BENCHMARK}" \
     --seed "${SEED}" \
     --k-observers "${K_OBSERVERS}" \

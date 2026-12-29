@@ -303,9 +303,13 @@ def run_benchmark_2_knaves(
     seed: int,
     jsonl_path: Path,
     resume: bool,
+    puzzle_chunk: int = 1,
 ) -> dict:
     print("\n" + "=" * 116)
-    print(f"BENCHMARK 2: KNIGHTS & KNAVES (N=3..6, {per_n}/level, K={k_observers} vs SC@{k_big} + Critic-Only + Slope-Matched)")
+    print(
+        f"BENCHMARK 2: KNIGHTS & KNAVES (N=3..6, {per_n}/level, K={k_observers} vs SC@{k_big} + "
+        f"Critic-Only + Slope-Matched, chunk={puzzle_chunk})"
+    )
     print(f"  JSONL ledger: {jsonl_path} (resume={resume}, seed={seed})")
     print("=" * 116)
     t0 = time.time()
@@ -316,25 +320,35 @@ def run_benchmark_2_knaves(
     if not resume and jsonl_path.exists():
         jsonl_path.unlink()
 
-    records: List[dict] = []
-    for idx, pz in enumerate(puzzles):
-        if idx in existing:
-            rec = existing[idx]
-        else:
-            rec = solver.solve_puzzle(idx, pz, seed=seed + idx * 17)
-            _append_jsonl(jsonl_path, rec)
-        records.append(rec)
+    records_by_id: Dict[int, dict] = dict(existing)
+    pending_ids = [idx for idx in range(len(puzzles)) if idx not in records_by_id]
+    p_chunk = max(1, int(puzzle_chunk))
 
-        if (idx + 1) % max(1, per_n) == 0 or idx + 1 == len(puzzles):
-            n_cur = len(records)
-            acc = lambda k: sum(1 for r in records if r[k] == r["gold_key"]) / n_cur * 100.0
+    for b0 in range(0, len(pending_ids), p_chunk):
+        batch_ids = pending_ids[b0 : b0 + p_chunk]
+        batch_pzs = [puzzles[i] for i in batch_ids]
+        batch_seeds = [seed + i * 17 for i in batch_ids]
+        if len(batch_ids) == 1:
+            batch_recs = [solver.solve_puzzle(batch_ids[0], batch_pzs[0], seed=batch_seeds[0])]
+        else:
+            batch_recs = solver.solve_puzzles_batched(batch_ids, batch_pzs, batch_seeds)
+        for rec in batch_recs:
+            _append_jsonl(jsonl_path, rec)
+            records_by_id[int(rec["item_id"])] = rec
+
+        n_cur = len(records_by_id)
+        if n_cur % max(1, min(per_n, 20)) < p_chunk or n_cur == len(puzzles):
+            cur_list = [records_by_id[i] for i in sorted(records_by_id.keys())]
+            acc = lambda k: sum(1 for r in cur_list if r[k] == r["gold_key"]) / max(1, len(cur_list)) * 100.0
             print(
-                f"  [Progress {n_cur:3d}/{len(puzzles)}] "
+                f"  [Progress {n_cur:3d}/{len(puzzles)} | {time.time()-t0:6.1f}s] "
                 f"Gr={acc('greedy'):5.1f}% | SC@{k_observers}={acc('gibbs_sc_k'):5.1f}% | "
                 f"SC@16={acc('gibbs_sc_16'):5.1f}% | SC@{k_big}={acc('gibbs_sc_big'):5.1f}% | "
                 f"CritRnd={acc('critic_only_random_k'):5.1f}% | Argmin={acc('argmin_e'):5.1f}% | "
                 f"GibbsM={acc('gibbs_matched'):5.1f}% | TOI05={acc('toi_droplet_pure'):5.1f}%"
             )
+
+    records = [records_by_id[i] for i in range(len(puzzles))]
 
     methods = (
         "greedy",
@@ -661,6 +675,7 @@ def main() -> None:
     parser.add_argument("--dtype", type=str, default="bfloat16", help="bfloat16, float16, or float32")
     parser.add_argument("--device-map", type=str, default=None, help="Set 'auto' for multi-GPU")
     parser.add_argument("--batch-size", type=int, default=16, help="Max generation batch size")
+    parser.add_argument("--puzzle-chunk", type=int, default=1, help="Puzzles to batch simultaneously on Knaves (e.g. 8-16 on GH200!)")
     parser.add_argument("--k-observers", type=int, default=8, help="Competing TOI observers K")
     parser.add_argument("--k-big-gsm8k", type=int, default=16, help="Compute-matched SC baseline on GSM8K")
     parser.add_argument("--k-big-knaves", type=int, default=32, help="Compute-matched SC baseline on Knaves (32 matches re-evol)")
@@ -737,6 +752,7 @@ def main() -> None:
             seed=args.seed,
             jsonl_path=Path(f"{stem}_knaves.jsonl"),
             resume=args.resume,
+            puzzle_chunk=args.puzzle_chunk,
         )
         _save()
 
