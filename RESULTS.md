@@ -466,4 +466,15 @@ Following `REFEREE_REPORT_PHASE8.md` (Claude Opus 5.6), all 12 checklist items w
     - `TOI` (`3.18M` gen tok = `1.62M` `sc_k` + `1.56M` verify/re-evol) vs `SC@32` (`6.47M` gen tok — **>2× more tokens**): **`+34.8` pts** (`141` wins vs `2` losses, **`p < 10^-38`**)!
     - `TOI` vs `Critic-Only Random-K`: **`+5.5` pts overall** (`77` vs `55`, `p = 0.0672`), and on the non-exhaustive levels where `Random-8` cannot cover all states: **`+18.0` pts on `N=5` (`p = 0.0133`)**, **`+15.0` pts on `N=4+5` (`p = 0.0035`)**, and **`+9.7` pts across `N=4..6` (`p = 0.0113`)**!
     - **Rule 4 (`Droplet nu=1/2` vs `GibbsMatched` vs `argmin E`):** **`52.8% = 52.8% = 52.8%`** (`0` disagreements across all `400` puzzles, `p = 1.0` across the entire 9-point `beta` grid `0.25..4.0`)! Because the `7B` sentence-evaluator Critic is `94–99%` exact, every energy-minimizing rule selects the exact same consistent assignment.
-  - **Stage 3 (`gh` job `1288107`, `Qwen2.5-32B-Instruct`, `seed=2026`, `N=400`):** Queued on TACC Vista (`c611-122`).
+  - **Stage 3 (`gh` jobs `1288107` [4h] + `--resume` `1288382` [4h07m], `Qwen2.5-32B-Instruct`, `seed=2026`, `N=400`, `chunk=8`, `batch=24`, `experiments/phase8_vista_Qwen_Qwen2.5-32B-Instruct_seed2026_b2.json`):**
+
+| Level | `N` | `Chance` | `Greedy` | `SC@8` | `SC@16` | `SC@32` | `CritRnd (K=8)` | `CritAll (2^N)` | **`Argmin = GibbsM = TOI05`** | `TOI` vs `CritRnd` (`p`) | `TOI` vs `SC@32` (`p`) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| `N = 3` | `100` | `16.7%` | `42.0%` | `46.0%` | `50.0%` | `55.0%` | `100.0%` | **`100.0%`** | **`92.0%`** | `-8.0` (`0.0078`, `Rand-8` exhaustive!) | `+37.0` (`<10^-11`) |
+| `N = 4` | `100` | `7.1%` | `13.0%` | `16.0%` | `23.0%` | `28.0%` | `53.0%` | **`100.0%`** | **`61.0%`** | `+8.0` (`0.2800`) | `+33.0` (`<10^-9`) |
+| `N = 5` | `100` | `3.3%` | `5.0%` | `17.0%` | `19.0%` | `23.0%` | `26.0%` | — | **`47.0%`** | **`+21.0` (`0.0025`)** | **`+24.0` (`1e-6`)** |
+| `N = 6` | `100` | `1.6%` | `2.0%` | `4.0%` | `4.0%` | `1.0%` | `13.0%` | — | **`14.0%`** | `+1.0` (`1.0000`) | **`+13.0` (`0.00024`)** |
+| **ALL** | **`400`** | **`7.2%`** | **`15.5%`** | **`20.8%`** | **`24.0%`** | **`26.8%`** | **`48.0%`** | **`100.0%` (`200/200`)** | **`53.5%`** | **`+5.5` (`0.0487`)** *(on `N=4..6`: **`+10.0`, `p=0.0046`**)* | **`+26.8` (`<10^-30`)** |
+
+  - **32B Compute & Truncation Diagnostics:** `TOI` used **`2.83M` gen tokens** (`1.63M` `sc_k` + `1.21M` verify/re-evol) vs `SC@32`'s **`6.51M` gen tokens** (**`2.3×` fewer tokens** while winning by `+26.8` pts, `109` vs `2`!). Crucially, **`93.9%` of `32B`'s solver rollouts (`3,005/3,200` `sc_k`, `371/400` `greedy`) still hit the `512`-token ceiling**, identifying solver token length (not critic accuracy, which was `200/200 = 100.0%` on `N <= 4`) as the main bottleneck on `N = 6`.
+  - **Rule 4 Across All 824 Vista Puzzles (`1.5B` + `7B` + `32B`):** `Droplet (nu=1/2)` vs slope-matched `Gibbs` vs `argmin E` had **`0 / 824` disagreements (`p = 1.0` across every `beta ∈ [0.25, 4.0]`)** — conclusively establishing that on a `96–100%` exact verifier, the Critic + competing-observer proposals/re-evolution drive the entire gain, while $\nu = \tfrac{1}{2}$ Horizon Extinction is not separated from slope-matched Gibbs or `argmin E` in this low-noise regime.
