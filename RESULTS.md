@@ -478,3 +478,93 @@ Following `REFEREE_REPORT_PHASE8.md` (Claude Opus 5.6), all 12 checklist items w
 
   - **32B Compute & Truncation Diagnostics:** `TOI` used **`2.83M` gen tokens** (`1.63M` `sc_k` + `1.21M` verify/re-evol) vs `SC@32`'s **`6.51M` gen tokens** (**`2.3×` fewer tokens** while winning by `+26.8` pts, `109` vs `2`!). Crucially, **`93.9%` of `32B`'s solver rollouts (`3,005/3,200` `sc_k`, `371/400` `greedy`) still hit the `512`-token ceiling**, identifying solver token length (not critic accuracy, which was `200/200 = 100.0%` on `N <= 4`) as the main bottleneck on `N = 6`.
   - **Rule 4 Across All 824 Vista Puzzles (`1.5B` + `7B` + `32B`):** `Droplet (nu=1/2)` vs slope-matched `Gibbs` vs `argmin E` had **`0 / 824` disagreements (`p = 1.0` across every `beta ∈ [0.25, 4.0]`)** — conclusively establishing that on a `96–100%` exact verifier, the Critic + competing-observer proposals/re-evolution drive the entire gain, while $\nu = \tfrac{1}{2}$ Horizon Extinction is not separated from slope-matched Gibbs or `argmin E` in this low-noise regime.
+
+---
+
+## 10. Phase 9 Pillar D — Hardening Phases 1–7 Against ALL 7 External Audit Items (`REFEREE_REPORT_PHASE8.md` §8)
+
+Complete reproducible ledger: [`experiments/phase9d_audit_hardening_results.json`](experiments/phase9d_audit_hardening_results.json), [`experiments/run_phase9d_audit_hardening.py`](experiments/run_phase9d_audit_hardening.py), [`verify_foundations.py`](verify_foundations.py) (`7/7` PASS).
+
+### §8.1 Universal Compression Baselines (`gzip -9`, `bz2 -9`, `lzma -9`)
+
+| Corpus | Train Bytes | Pure TOI Total MDL (bits) | `gzip -9` (bits) | `bz2 -9` (bits) | `lzma -9` (bits) | `bz2 -9` OOS (b/B) |
+|---|---:|---:|---:|---:|---:|---:|
+| `AesopsFables_ASCII` | `153,551` | `401,083` | `468,720` | **`367,936`** | `413,952` | `2.1114` |
+| `GrimmsFairyTales_ASCII` | `420,102` | `975,459` | `1,130,712` | **`844,680`** | `952,896` | `1.8795` |
+| `NoisyNarrative_ASCII_3pct` | `162,530` | `263,738` | `192,720` | **`147,120`** | `157,568` | `0.6597` |
+| `SherlockHolmes_ASCII` | `411,316` | `977,902` | `1,233,304` | **`917,112`** | `1,040,096` | `1.9974` |
+
+- **Honest Assessment:** Opus §8.1 is confirmed verbatim: Burrows–Wheeler `bz2 -9` beats Pure TOI on raw training compression bits across all 4 corpora (while Pure TOI beats `gzip -9` on 3/4 and `lzma -9` on 2/4). Pure TOI's contribution over block compressors is being an explicit **generative, interpretable probabilistic theory** rather than winning raw lossless file compression.
+
+### §8.2 Parameter-Free Online Prequential Code Length (`AesopsFables_ASCII`, 6 Sequential Blocks — Zero 4-Bit/Param Charge!)
+
+Eliminates the flat 4-bit/parameter neural assumption by evaluating $L_{\text{preq}}(D) = \sum_{k=1}^6 L(D_k \mid M_{1..k-1})$ with identical online KT cold-start on Block 1:
+
+| Model | Total Prequential Bits $\downarrow$ | Overall Preq (b/B) | Post-Warmup Blocks 2–6 (b/B) |
+|---|---:|---:|---:|
+| `Byte_Unigram_M0` | `679,858.4` | `4.4276` | `4.4217` |
+| `GPT_nano_3L_SlowOnly` | `428,601.3` | `2.7913` | `2.4951` |
+| **`Pure_TOI_SoftProse`** | **`424,036.6`** | **`2.7615`** | **`2.4601`** |
+| **`TOI_SlowFast_Pruned`** | **`411,198.6`** | **`2.6779`** | **`2.3617`** *(beats `bz2 -9` `2.3962`!)* |
+| *`bz2 -9` (non-generative batch ref)* | *`367,936.0`* | *`2.3962`* | *(non-causal batch BWT)* |
+
+- **Result:** Even with **zero** parameter bit-rate penalty, `Pure_TOI_SoftProse` still beats `GPT_nano_3L` by `-4,565` prequential bits (`2.7615` vs `2.7913` b/B), and `TOI_SlowFast_Pruned` beats `GPT_nano_3L` by **`-17,403` bits (`2.6779` b/B)**!
+
+### §8.3, §8.4, §8.5, & §8.6 Geometric & Red-Team Hardening
+- **§8.3 Unified $d_{\text{state}}$ vs $d_{\text{space}}$ & Peak Scalar Curvature (`verify_foundations.py` Test `[7/7]`):** Symbolically proved in `SymPy` across $d_{\text{state}} = 1 \dots 5$ (for arbitrary $\beta_1, \dots, \beta_{d_{\text{state}}} > 0$) that the Droplet Hessian metric peak scalar curvature satisfies **$R(\hat\theta)\cdot u = d_{\text{state}}(1 + 4\nu - d_{\text{state}})$** ($u = 4(1-\nu)F_\nu$), vanishing **uniquely at $d_{\text{state}} = 3$** for $\nu = \tfrac{1}{2}$. Explicitly unified `d_state` (statistical parameter manifold dimension, e.g. `(1, 8)` on a 3-neighbor binary lookup table) vs `d_space` (lattice spatial dimension `3`) in `FOUNDATIONS.md`.
+- **§8.4 `_simplex_energy_breakdown` Transparency:** Isolated raw-bit `bare_data_energy` (`4009.9 -> 3670.2`, no preference for `d=3`) cleanly from explicit Theorem 6.1 geometric postulates (`attractive_hellinger_gate`, `postulate_uv_term` `0.00 -> 450,000.00`).
+- **§8.5 12-Seed `(1 - 2 p_i)^2` Row-Rescaling Control (`emergent_gravity.py`):** Across 12 independent scrambled 9×9 tori, endogenous flip-noise on uniform $J_0$ shifts core curvature from flat `-0.0133 ± 0.0025` to `+0.0112 ± 0.0030` (`12/12` seeds shifted `>+0.01`, metric stretch `1.408x`), while dividing row $i$ of $W_{\text{dir}}$ by `(1 - 2 p_i)^2` collapses curvature back to flat vacuum **`-0.0196 ± 0.0046`** (`12/12` seeds `|kappa| < 0.03`, stretch **`0.980x`**) — honestly confirming mathematical equivalence to receiver-side effective coupling rescaling.
+- **§8.6 Programmatic Red-Team Verdicts:** Replaced all 6 static verdict strings in `observer_genesis/redteam_spacetime.py` so **7/7 attacks** emit dynamically computed verdicts derived strictly from measured results.
+
+### §8.7 Fresh Multi-Seed `FactBind` Validation (Brand-New Unseen `seed = 2026`, `n = 128` Far + `n = 128` Ultra Pairs × 3 Training Seeds)
+
+Frozen `TOI_SlowFast_RelGate` (`M_rel`) evaluated with ZERO hyperparameter tuning on a 4× larger unseen test set (`256` pairs/seed = `768` total evaluations across training seeds `101, 102, 103`, `0` chapter overlap):
+
+| Model | Seed `101` (Far / Ultra) | Seed `102` (Far / Ultra) | Seed `103` (Far / Ultra) | **Pooled Mean ± SD (`n = 384` each)** | **95% Wilson CI (Far / Ultra)** |
+|---|---|---|---|---|---|
+| `GPT_nano_SlowOnly_384` | `53.9% / 52.3%` | `51.6% / 52.3%` | `46.1% / 51.6%` | `50.5% ± 3.3%` / `52.1% ± 0.4%` | `[45.5%, 55.5%]` / `[47.1%, 57.0%]` |
+| `TOI_FastBag_NoRelGate` | `48.4% / 48.4%` | `46.9% / 48.4%` | `49.2% / 54.7%` | `48.2% ± 1.0%` / `50.5% ± 2.9%` | `[43.2%, 53.2%]` / `[45.5%, 55.5%]` |
+| **`TOI_SlowFast_RelGate` (`M_rel`)** | **`82.8% / 67.2%`** *(p ≤ 1.2e-7)* | **`71.1% / 61.7%`** *(p ≤ 1.5e-5)* | **`82.0% / 73.4%`** *(p ≤ 1.2e-7)* | **`78.6% ± 5.3%` / `67.4% ± 4.8%`** | **`[74.3%, 82.4%]` / `[62.6%, 71.9%]`** |
+
+- **Result:** Generalizes cleanly across all 3 fresh training seeds on the 4× larger unseen test set (`p <= 1.5e-5` on every seed vs both `FastBag` and `GPT-nano`), while honestly recalibrating the earlier single-seed `n=32` estimate (`87.5% / 78.1%`) to its true population accuracy (`78.6% / 67.4%`).
+
+---
+
+## 11. Phase 9 Pillar A — Pre-Registered Self-Dual TOI ($\nu = 1/2$) Decoding & Noisy-Crowd Showdown on TACC Vista GH200 (`Qwen2.5-7B-Instruct`, `--seed 2026`)
+
+Pre-registered at `b0d0714` in [`PHASE9_PREREGISTRATION.md`](PHASE9_PREREGISTRATION.md) BEFORE running any Vista job. Ledgers: [`experiments/phase9a_vista_7B_a1_seed2026.json`](experiments/phase9a_vista_7B_a1_seed2026.json) (Job `1291475`, `1h13m47s`) and [`experiments/phase9a_vista_7B_a2_seed2026.json`](experiments/phase9a_vista_7B_a2_seed2026.json) (Job `1291476`, `57m48s`).
+
+### Experiment A1 — Exact Slope-Matched $\nu$-Droplet Decoding Over `152,064` Tokens (Official `GSM8K`, `N = 200`, `K = 8` = `1,600` Rollouts/Arm)
+
+Exact local-slope match $\left.\frac{d\log w}{d\Delta E}\right|_0 = -1/T$ verified to `< 3e-5` across all $\nu$, plus exact token-for-token support identity between Self-Dual `TOI_nu0.50` ($\Delta E < 2T$) and discontinuous hard-cliff `MinP_e2_HorizonMatch` ($p_{\min} = e^{-2} \approx 0.1353$):
+
+| Temperature | Decoder Arm | `pass@1` (`1,600` rollouts) | `SC@8` (`N = 200`) | `pass@8` (`N = 200`) | `ParseFail` | Mean Alive Tokens (`/152,064`) |
+|---|---|---:|---:|---:|---:|---:|
+| — | `Greedy` | `86.0%` | `86.0%` | `86.0%` | `0.0%` | `1.0` |
+| **`T = 1.0`** | `Gibbs_Softmax` ($\nu \to 0^+$) | `82.0%` | `90.5%` | `96.5%` | `0.0%` | `152,064.0` |
+| | `TopP_0.90` | `83.8%` | `93.0%` | `96.5%` | `0.0%` | `14.9` |
+| | `MinP_0.05` | `84.2%` | **`93.5%`** | `96.0%` | `0.0%` | `2.9` |
+| | `MinP_e2_HorizonMatch` *(cliff)* | `83.6%` | `92.5%` | `96.0%` | `0.0%` | `1.6` |
+| | **`TOI_nu0.50`** *(Self-Dual smooth)* | **`84.7%`** | `92.5%` | `96.0%` | `0.1%` | `1.6` (`99.999%` ext.) |
+| **`T = 1.4`** | `Gibbs_Softmax` ($\nu \to 0^+$) | `46.9%` | `67.0%` | `84.5%` | `0.0%` | `152,064.0` |
+| | `TopP_0.90` | `79.3%` | `91.0%` | `95.5%` | `0.0%` | `966.1` |
+| | `MinP_0.05` | `80.8%` | `92.0%` | `96.0%` | `0.0%` | `6.2` |
+| | `MinP_e2_HorizonMatch` *(cliff)* | `83.5%` | `91.5%` | **`97.5%`** | `0.0%` | `2.6` |
+| | `TOI_nu0.25` | `83.9%` | `92.0%` | `97.0%` | `0.0%` | `13.7` |
+| | **`TOI_nu0.50`** *(Self-Dual smooth)* | `83.8%` | **`93.0%`** *(+26.0 vs Gibbs, $p<10^{-14}$)* | `97.0%` | `0.0%` | `2.6` (`99.998%` ext.) |
+| | `TOI_nu0.75` | **`85.1%`** | **`93.0%`** | **`97.5%`** | `0.0%` | `1.6` |
+| **`T = 1.8`** | `Gibbs_Softmax` ($\nu \to 0^+$) | `1.3%` | `0.5%` | `7.5%` | `17.2%` | `152,064.0` |
+| | `TopP_0.90` | `4.5%` | `5.5%` | `21.5%` | `6.8%` | `69,229.7` |
+| | `MinP_0.05` | `76.2%` | `88.0%` | `93.0%` | `0.0%` | `12.6` |
+| | `MinP_e2_HorizonMatch` *(cliff)* | `80.8%` | `91.0%` | `96.0%` | `0.1%` | `4.3` |
+| | `TOI_nu0.25` | `80.7%` | `89.0%` | `95.0%` | `0.0%` | `35.9` |
+| | **`TOI_nu0.50`** *(Self-Dual smooth)* | `83.2%` | **`92.0%`** *(+91.5 vs Gibbs, +86.5 vs TopP!)* | `96.0%` | **`0.0%`** | `4.3` (`99.997%` ext.) |
+| | `TOI_nu0.75` | **`83.7%`** | **`93.5%`** | **`97.0%`** | **`0.0%`** | `2.0` (`99.999%` ext.) |
+
+- **Headline Takeaway (Rule A1-1 MASSIVE PASS; Rule A1-2 & A1-3 Honest Separation):** At exact matched local slope $\beta = 1/T$, **both Boltzmann–Gibbs (`0.5%`) and industry nucleus sampling `TopP_0.90` (`5.5%`, exploding to `69,230` alive tokens!) collapse at `T = 1.8`**, while Self-Dual `TOI_nu0.50` extinguishes `99.997%` of the vocabulary to exact `0` (`4.3` alive tokens) and holds **`SC@8 = 92.0%` (`183:0` vs Gibbs, `173:0` vs `TopP_0.90`, $p < 10^{-50}$)** with `0.0%` parse failures! Crucially, exact support-matched `MinP_e2` captures almost all of that cliff (`91.0% SC@8`), while `TOI_nu0.50`'s smooth quadratic taper adds a modest, consistent `pass@1` edge across all three temperatures (`+1.1`, `+0.3`, `+2.4` pts: `83.2%` vs `80.8%` at `T = 1.8`). `Qwen2.5-32B-Instruct` replication (`1291755`) is now running on Vista!
+
+### Experiment A2 — Noisy-Crowd `K = 32` Multi-Observer Extinction (Honest Boundary Law!)
+- On strictly held-out test sets (`dev`-calibrated, `test`-frozen):
+  - **`A2-GSM8K` (`92/160` contested, `90` solvable):** `Majority_SC32 = 94.4%`, `Argmin_E = 62.5%` (`e_critic`) / `86.9%` (`e_nll`). Because the 1-pass scalar critic is noisier than majority vote, dev calibration selects $\beta^* = 0.10$ for both rules (`TOI05 = Gibbs = 93.8%`, $p = 1.0$, both beating `Argmin_E` by `+6.9` to `+31.2` pts). Furthermore, forcing high $\beta = 2.0$ on the noisy critic hurts `TOI_nu0.50` (`78.8%`) MORE than `Gibbs` (`89.4%`, $p = 7.6 \times 10^{-5}$)!
+  - **`A2-KnavesHard` (`N = 4, 5`, `160/160` contested, `118` solvable):** `Majority_SC32 = 15.0%`, `Argmin_E = 4.4%` (`e_critic`) / `9.4%` (`e_nll`), dev-frozen `TOI05 = Gibbs = 15.0%` (`e_critic`) / `16.9%` (`e_nll`, $p = 1.0$; both beating `Argmin_E` by `+7.5` to `+10.6` pts, $p \le 0.012$).
+- **Unified Scientific Law (A1 + A2):** Compact-horizon TOI extinction is a **precision filter, not magic dust** — it produces a massive survival advantage (`+26` to `+91.5` pts!) when energies are faithful and the threat is an exponential tail over `10^5` garbage hypotheses (`A1`), and harms performance if aggressively applied to a noisy/miscalibrated scalar critic (`A2` at high $\beta$).

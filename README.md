@@ -1,7 +1,7 @@
 # `observer_genesis` — Emergence of an Epistemic Observer & $(1+3)$ Spacetime from the Theory of Ignorance (`TOI`)
 
 **Authors:** Carlos C. Rodríguez (`crod569@gmail.com`, [omega0.xyz](https://omega0.xyz)) & Antigravity  
-**Status:** Active Research Repository · Phases 1–8 Verified (`1+3` Bit-Observers · Constrained ASCII Theories · Soft-TOI Open Prose · 516 KB Grimm & Spacetime Bridge · 7-Attack Red-Team Audit · Multi-Chapter *Sherlock Holmes* · Emergent Curvature/Lensing/Horizons & Relational Fast Registers · **Pretrained `Qwen2.5-1.5B` + TOI & TACC Vista H200 Scaling**)
+**Status:** Active Research Repository · Phases 1–9 Verified (`7/7` SymPy/Unit Proofs · `1+3` Bit-Observers · Constrained ASCII · Soft-TOI Prose · 7-Attack Dynamic Red-Team · Multi-Chapter *Sherlock Holmes* · Emergent Curvature + 12-Seed Rescaling Control · Fresh Multi-Seed `FactBind` · **TACC Vista GH200 `Qwen2.5` `1.5B -> 7B -> 32B` Scaling & Exact Slope-Matched TOI $\nu$-Droplet Decoding**)
 
 ---
 
