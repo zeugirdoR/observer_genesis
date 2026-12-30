@@ -9,7 +9,9 @@ exact same `test_bytes`, reporting:
 
 from __future__ import annotations
 
+import bz2
 import gzip
+import lzma
 import math
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -62,6 +64,43 @@ def run_gzip_baseline(train_bytes: bytes, test_bytes: bytes) -> BaselineReport:
     oos_bpb = max(0.0, c_both - c_tr) / max(len(test_bytes), 1)
     return BaselineReport(
         name="gzip_LZ77_L9",
+        oos_bits_per_byte=oos_bpb,
+        train_data_bits=c_tr,
+        model_bits=0.0,
+        total_two_part_mdl_bits=c_tr,
+        num_parameters=0,
+        samples=[],
+    )
+
+
+def run_bz2_baseline(train_bytes: bytes, test_bytes: bytes) -> BaselineReport:
+    """Burrows-Wheeler (`bzip2 -9`) universal compression baseline (Opus Audit §8.1).
+
+    Reports exact compressed training size `8 * len(bz2.compress(train, 9))` and conditional
+    held-out OOS bits/byte `8 * (len(bz2(train+test, 9)) - len(bz2(train, 9))) / len(test)`.
+    Note: `bz2` is a non-generative block compressor (cannot sample prose or expose grammar).
+    """
+    c_tr = len(bz2.compress(train_bytes, compresslevel=9)) * 8.0
+    c_both = len(bz2.compress(train_bytes + test_bytes, compresslevel=9)) * 8.0
+    oos_bpb = max(0.0, c_both - c_tr) / max(len(test_bytes), 1)
+    return BaselineReport(
+        name="bz2_BWT_L9",
+        oos_bits_per_byte=oos_bpb,
+        train_data_bits=c_tr,
+        model_bits=0.0,
+        total_two_part_mdl_bits=c_tr,
+        num_parameters=0,
+        samples=[],
+    )
+
+
+def run_lzma_baseline(train_bytes: bytes, test_bytes: bytes) -> BaselineReport:
+    """LZMA2 (`xz` preset 9) strong universal compression baseline (Opus Audit §8.1)."""
+    c_tr = len(lzma.compress(train_bytes, preset=9)) * 8.0
+    c_both = len(lzma.compress(train_bytes + test_bytes, preset=9)) * 8.0
+    oos_bpb = max(0.0, c_both - c_tr) / max(len(test_bytes), 1)
+    return BaselineReport(
+        name="lzma_L9",
         oos_bits_per_byte=oos_bpb,
         train_data_bits=c_tr,
         model_bits=0.0,

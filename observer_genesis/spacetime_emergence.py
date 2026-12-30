@@ -148,6 +148,80 @@ class Track3EvolutionSummary:
     notes: str
 
 
+def _simplex_energy_breakdown(
+    d: int,
+    bits: np.ndarray,
+    r_H: float,
+    use_attractive_hellinger: bool,
+    use_uv_packing_stability: bool,
+    use_sta_chirality: bool,
+) -> Dict[str, object]:
+    """Transparently decompose dimension-d Hellinger simplex observer S^d_+(2) energy into:
+      (1) PURE DATA-DRIVEN MDL TERMS (no geometric postulates; bare TOI):
+          - `data_mdl`: exact Krichevsky-Trofimov + within-bucket residual bits on raw bitstream `bits`
+          - `vol_bits`: log2(Vol(S^d_+(2))) exact Hellinger Information-Metric volume
+          - `struct_bits`: 2.0 + log2(d + 1) dimension specification code length
+      (2) EXPLICIT THEOREM 6.1 GEOMETRIC POSTULATE TERMS (Opus Audit §8.4 transparency):
+          These terms are NOT derived from raw bits alone — they encode explicit geometric stability
+          postulates from Theorem 6.1 of `Spacetime_From_Ignorance.pdf`, and are cleanly isolated so
+          that ablations prove bare TOI is dimension-neutral while Theorem 6.1 closure enforces d=3:
+          - `attractive_hellinger`: hard admissibility gate Delta_Hell(d) = d(d-2)/8 > 0 (excludes d<=2!)
+          - `uv_packing_stability`: quadratic-curvature UV term curv_sq * r_H^{4 - D} (diverges for D>=5 as r_H -> 0!)
+          - `sta_chirality`: hard Clifford algebra gate Cl(1, d) pseudoscalar I_d^2 = -1, {gamma_mu, I_d} = 0 (d = 3 mod 4)
+    """
+    D = d + 1
+    k = d + 1
+    n_chunks = len(bits) // 4
+    chunks = bits[: n_chunks * 4].reshape(n_chunks, 4)
+    vals = (chunks[:, 0] << 3) | (chunks[:, 1] << 2) | (chunks[:, 2] << 1) | chunks[:, 3]
+    bucket = vals % k
+    counts = np.bincount(bucket, minlength=k)
+    bucket_sizes = np.bincount(np.arange(16) % k, minlength=k)
+    within_bits = float(np.sum(counts * np.log2(np.maximum(bucket_sizes, 1))))
+    data_mdl = float(simplex_kt_code_length_bits(counts) + within_bits)
+
+    vol_bits = float(math.log2(simplex_volume_hellinger(d)))
+    struct_bits = float(2.0 + math.log2(d + 1.0))
+    bare_data_energy = data_mdl + vol_bits + struct_bits
+
+    pincer = dimension_pincer_diagnostics(d)
+    excluded_by_postulate: Optional[str] = None
+    attractive_term = 0.0
+    uv_term = 0.0
+
+    if use_attractive_hellinger:
+        if pincer.embedded_hellinger_deficit <= 0.0:
+            excluded_by_postulate = "attractive_hellinger_gate (d(d-2)/8 <= 0)"
+        else:
+            attractive_term = -2.0 * pincer.embedded_hellinger_deficit * (r_H ** 2)
+
+    if use_uv_packing_stability:
+        curv_sq = (d * (d - 1) / 4.0) ** 2
+        uv_term = float(curv_sq * (r_H ** (4 - D)))
+
+    if use_sta_chirality and not pincer.sta_chiral_elliptic:
+        excluded_by_postulate = (
+            excluded_by_postulate + " + sta_chirality_gate"
+            if excluded_by_postulate
+            else "sta_chirality_gate (d mod 4 != 3)"
+        )
+
+    total_energy = math.inf if excluded_by_postulate is not None else float(bare_data_energy + attractive_term + uv_term)
+    return {
+        "d_state": d,
+        "D": D,
+        "r_H": float(r_H),
+        "data_mdl": data_mdl,
+        "vol_bits": vol_bits,
+        "struct_bits": struct_bits,
+        "bare_data_energy": bare_data_energy,
+        "postulate_attractive_term": attractive_term,
+        "postulate_uv_term": uv_term,
+        "excluded_by_postulate": excluded_by_postulate,
+        "total_energy": total_energy,
+    }
+
+
 def _simplex_energy_on_bits(
     d: int,
     bits: np.ndarray,
@@ -156,69 +230,24 @@ def _simplex_energy_on_bits(
     use_uv_packing_stability: bool,
     use_sta_chirality: bool,
 ) -> float:
-    """Evaluate a dimension-d Hellinger simplex observer S^d_+(2) on raw bitstream B.
+    """Evaluate total energy of a dimension-d Hellinger simplex observer S^d_+(2) on raw bitstream B.
 
-    A d-dimensional Hellinger simplex models (d+1) categorical observable outcomes
-    carved from B via sliding binary word hashing / (d+1)-bucket projection,
-    plus exact Information-Metric volume and (when enabled) the Theorem 6.1 geometric
-    closure terms from Spacetime_From_Ignorance.pdf (NEVER hardcoding the number 3 or 4!).
-
-    Crucial Anti-Kool-Aid check:
-      - `attractive_hellinger`: checks Delta_Hell(d) = R(S^d(2)) - d^2/8 = d(d-2)/8 > 0
-        derived from Theorem 5.2b (embedded Hellinger Droplet curvature deficit on S^d(2) subset S_2).
-      - `uv_packing_stability`: computes the actual Droplet packing UV quadratic-curvature term
-        Lambda_UV(D, r_H) = r_H^{4 - D} from Theorem 6.1d (which stays O(1) for D <= 4
-        and blows up as r_H -> 0 for D >= 5!), plus integer minimax analyticity check 2D/(D+4).
-      - `sta_chirality`: checks Clifford algebra C(1, d) pseudoscalar I_d^2 = -1 and {gamma_mu, I_d} = 0.
+    Delegates directly to `_simplex_energy_breakdown` so that pure data-driven MDL terms and
+    explicit Theorem 6.1 geometric stability postulates remain 100% transparent and inspectable.
+    Note (Opus Audit §8.4): `use_attractive_hellinger`, `use_uv_packing_stability`, and
+    `use_sta_chirality` are explicit geometric postulates that restrict d to 3 when combined;
+    bare TOI (`all False`) imposes NO preference for d = 3.
     """
-    D = d + 1
-    k = d + 1
-    # Map non-overlapping 4-bit chunks of B into k observable bins modulo k (minimal coarse-graining)
-    # Use a fixed common evaluation length so bits/bit are directly comparable across d!
-    n_chunks = len(bits) // 4
-    chunks = bits[: n_chunks * 4].reshape(n_chunks, 4)
-    vals = (chunks[:, 0] << 3) | (chunks[:, 1] << 2) | (chunks[:, 2] << 1) | chunks[:, 3]
-    # Count frequencies in k coarse-grained observable bins + compute KT code length + residual bits
-    bucket = vals % k
-    counts = np.bincount(bucket, minlength=k)
-    # To make bits-per-chunk apples-to-apples across different k, add conditional uniform cost
-    # of specifying which of the 16/k symbols fell inside each bucket:
-    bucket_sizes = np.bincount(np.arange(16) % k, minlength=k)
-    within_bits = float(np.sum(counts * np.log2(np.maximum(bucket_sizes, 1))))
-    data_mdl = simplex_kt_code_length_bits(counts) + within_bits
-
-    # Exact Hellinger Information-Metric Volume penalty: log2(Vol(S^d_+(2)))
-    vol_bits = math.log2(simplex_volume_hellinger(d))
-    # Dimension code length
-    struct_bits = 2.0 + math.log2(d + 1.0)
-
-    energy = data_mdl + vol_bits + struct_bits
-
-    # Theorem 6.1 geometric closure invariants (all derived from TOI geometry, zero hardcoded "d==3"!)
-    pincer = dimension_pincer_diagnostics(d)
-
-    if use_attractive_hellinger:
-        # On S^d(2) subset S_2, Droplet curvature deficit is -c_{d,1/2} * (R - d^2/8) * r_H^2.
-        # When Delta_Hell(d) <= 0 (repulsive or flat), the horizon fails to focus attractively -> extinction!
-        if pincer.embedded_hellinger_deficit <= 0.0:
-            return math.inf
-        # Attractive focusing energy lowers free energy proportionally to Delta_Hell(d) * r_H^2
-        energy -= 2.0 * pincer.embedded_hellinger_deficit * (r_H ** 2)
-
-    if use_uv_packing_stability:
-        # Theorem 6.1d: Droplet packing capacity N_nu(M; r_H) has O(r_H^{4-D} Curv^2) UV term.
-        # At D <= 4 (4 - D >= 0), quadratic curvature stays bounded as r_H -> 0;
-        # at D >= 5 (4 - D < 0), UV curvature packing diverges as r_H^{4 - D}!
-        curv_sq = (d * (d - 1) / 4.0) ** 2  # R(S^d(2))^2
-        uv_cost = curv_sq * (r_H ** (4 - D))
-        energy += uv_cost
-
-    if use_sta_chirality:
-        # Theorem 6.1c: Oriented (d+1)-volume phase in Cl(1, d) requires I_d^2 = -1 and {gamma_mu, I_d} = 0
-        if not pincer.sta_chiral_elliptic:
-            return math.inf
-
-    return float(energy)
+    return float(
+        _simplex_energy_breakdown(
+            d=d,
+            bits=bits,
+            r_H=r_H,
+            use_attractive_hellinger=use_attractive_hellinger,
+            use_uv_packing_stability=use_uv_packing_stability,
+            use_sta_chirality=use_sta_chirality,
+        )["total_energy"]
+    )
 
 
 def run_track3_spontaneous_1plus3_evolution(

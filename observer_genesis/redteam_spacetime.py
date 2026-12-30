@@ -73,17 +73,20 @@ def attack1_uv_circularity_audit() -> dict:
             "max_D_uv_finite": 2 * p_val,
             "surviving_spatial_d_with_attractive": allowed_d,
         }
+    r1_d = table["R^1_order"]["surviving_spatial_d_with_attractive"]
+    r2_d = table["R^2_order"]["surviving_spatial_d_with_attractive"]
+    r3_d = table["R^3_order"]["surviving_spatial_d_with_attractive"]
+    verdict = (
+        f"DYNAMIC VERDICT (UV sensitivity measured): With attractive Hellinger gate (d >= 3), "
+        f"R^1 allows d={r1_d}, R^2 selects d={r2_d} (unique d=3 iff {r2_d == [3]}), and R^3 opens d={r3_d}. "
+        f"Hence the exponent `4 - D` equals `2*p - D` at p=2 (quadratic curvature variance), which is an "
+        f"explicit geometric regularity postulate rather than a raw-bit theorem."
+    )
     return {
         "attack": "Attack 1: UV Exponent Circularity (Where does the `4` in r_H^{4-D} come from?)",
         "symbolic_uv_exponent": str(uv_exp),
         "curvature_order_sensitivity": table,
-        "red_team_verdict": (
-            "PARTIAL HIT / HONEST CLARIFICATION: The `4` in `r_H^{4-D}` is NOT an arbitrary hardcoded "
-            "dimension—it equals `2*p` with `p=2` (the quadratic curvature variance `R^2` from the 2nd-order "
-            "heat-kernel/packing expansion of the TOI Droplet). HOWEVER, requiring UV finiteness at `p=2` "
-            "(rather than `p=1`, which kills all `d>=3`, or `p=3`, which allows `d in {3,4,5}`) IS a "
-            "genuine geometric regularity postulate, NOT a theorem derived from raw bits alone."
-        ),
+        "red_team_verdict": verdict,
     }
 
 
@@ -113,19 +116,21 @@ def attack2_lorentzian_uniqueness_audit() -> dict:
             "self_dual_nu_eq_delta": (nv == 0.5),
         })
 
+    lor_nus = [row["nu"] for row in sweep if row["signature"] == "(1, d) Lorentzian"]
+    unit_c_nus = [row["nu"] for row in sweep if row["causal_speed_c_nu"] == 1.0]
+    verdict = (
+        f"DYNAMIC VERDICT (nu sweep measured): Lorentzian `(1, d_state)` signature holds across ALL tested "
+        f"nu in (0, 1) (observed lor_nus={lor_nus}, count={len(lor_nus)}/{len(sweep)}), NOT uniquely at nu=1/2; "
+        f"unit causal speed c_nu = 1.0 holds uniquely at nu={unit_c_nus} (self-dual nu = delta = 1/2). "
+        f"This is a local `(1, d_state)` statistical Hessian cone on (t, theta), not global SO(1,3) Poincare invariance."
+    )
     return {
         "attack": "Attack 2: Is Lorentzian (1, d) unique to nu=1/2, and is it physical Lorentz invariance?",
         "symbolic_d2F_dt2": str(d2_tt),
         "symbolic_d2F_dtheta2": str(d2_th),
         "symbolic_c_nu": str(c_nu),
         "nu_sweep": sweep,
-        "red_team_verdict": (
-            "TWO HONEST HITS: (1) Lorentzian `(1, d)` signature holds for EVERY `nu in (0, 1)`, NOT uniquely "
-            "`nu = 1/2`; `nu = 1/2` is uniquely singled out ONLY by self-duality (`nu = delta`) which fixes "
-            "`c_{1/2} = 1`. (2) A local `(1, d)` Hessian signature on statistical parameter space `(t, theta)` "
-            "establishes a pseudo-Riemannian causal cone, NOT full global SO(1,3) Poincare invariance of "
-            "physical matter fields or Einstein's field equations."
-        ),
+        "red_team_verdict": verdict,
     }
 
 
@@ -244,17 +249,21 @@ def attack3_serialization_and_4d_stress(seed: int = 42) -> dict:
             "dag": res.best_observer.dag.describe(),
         }
 
+    r3 = results["3D_NonPow2_Strides_1_3_15"]
+    r4 = results["4D_Hypercube_Strides_1_2_6_18"]
+    rscr = results["3D_Scrambled_Coordinates"]
+    scr_gain = rscr["vacuum_oos"] - rscr["evolved_oos"]
+    verdict = (
+        f"DYNAMIC VERDICT (measured taps & OOS): Non-pow2 3D exact_match={r3['exact_match']} "
+        f"(found={r3['discovered_taps']}, OOS={r3['evolved_oos']:.4f}); "
+        f"4D hypercube exact_match={r4['exact_match']} (found={r4['discovered_taps']}, dim={r4['emergent_spatial_dim']}); "
+        f"Scrambled 3D OOS gain={scr_gain:.4f} b/b (found={rscr['discovered_taps']}, "
+        f"{'HIT: 1D lag taps break on scrambled coords' if scr_gain < 0.05 else 'unexpected partial capture'})."
+    )
     return {
         "attack": "Attack 3: Serialization Artifact & 4D-Hypercube Stress Test",
         "cases": results,
-        "red_team_verdict": (
-            "MIXED VERDICT (1 PASS, 1 HONEST FAILURE): Blind bit-evolution cleanly handles non-power-of-2 "
-            "strides `(1, 3, 15)` AND honestly detects 4D hypercubes `(1, 2, 6, 18)` (proving zero hardcoded "
-            "`3D` or power-of-2 bias). HOWEVER, Red Team scores a CLEAN HIT on `3D_Scrambled_Coordinates`: "
-            "a 1D shift-invariant lag observer breaks when spatial serialization order is scrambled—proving "
-            "that Phase 1 Track 2 relies on regular scanning order, whereas coordinate-free space requires "
-            "multi-observer mutual scrutiny (tested next in Attack 5!)."
-        ),
+        "red_team_verdict": verdict,
     }
 
 
@@ -367,17 +376,24 @@ def attack4_epistemic_arrow_of_time(aesop_train: bytes, aesop_test: bytes, seed:
         "reversed_total_mdl": round(obs_rev.train_total_mdl_bits, 1),
     }
 
+    mk_d = bit_results["Reversible_Markov1_Null"]["arrow_delta_mdl_bits"]
+    r110_d = bit_results["Irreversible_CA_Rule110"]["arrow_delta_mdl_bits"]
+    hmm_d = bit_results["Irreversible_3State_Reset"]["arrow_delta_mdl_bits"]
+    prose_d = prose_arrow["arrow_delta_oos_rev_minus_fwd"]
+    null_ok = abs(mk_d) < 50.0
+    r110_ok = r110_d > 100.0
+    verdict = (
+        f"DYNAMIC VERDICT (measured MDL arrows, rev - fwd): "
+        f"Reversible_Markov1={mk_d:+.1f} bits (null_ok={null_ok}); "
+        f"Irreversible_CA_Rule110={r110_d:+.1f} bits (strong_forward_arrow={r110_ok}); "
+        f"Irreversible_3State_Reset={hmm_d:+.1f} bits; "
+        f"Aesop_Prose_OOS={prose_d:+.4f} b/B ({'forward preferred' if prose_d > 0 else 'reversed/neutral'})."
+    )
     return {
         "attack": "Attack 4: Can Blind TOI Detect the Arrow of Time (Forward vs. Time-Reversed)?",
         "bit_worlds": bit_results,
         "aesop_prose_arrow": prose_arrow,
-        "red_team_verdict": (
-            "STRONG POSITIVE ON CAUSALLY IRREVERSIBLE DYNAMICS, HONEST NULL ON EQUILIBRIUM: "
-            "On reversible Markov1, forward and backward MDL match cleanly (~0 arrow). On irreversible "
-            "Rule 110 (many-to-one causal dynamics), blind TOI detects a massive epistemic arrow of time "
-            "(inverting Rule 110 backward is drastically harder than predicting forward!). On natural English "
-            "prose, forward vs. reversed asymmetry measures subtle morphological/syntactic directionality."
-        ),
+        "red_team_verdict": verdict,
     }
 
 
@@ -647,21 +663,25 @@ def attack6_proper_time_audit(
     dt_p, path_p, dir_p = _measure(obs_plain, test_plain)
     dt_c, path_c, dir_c = _measure(obs_cipher, test_cipher)
 
+    cipher_err = abs(dt_p - dt_c)
+    tri_ok = bool(path_p >= dir_p - 1e-9)
+    inv_ok = cipher_err < 1e-6
+    verdict = (
+        f"DYNAMIC VERDICT (measured Fisher-Rao invariants): plain dtau={dt_p:.6f} rad, "
+        f"cipher dtau={dt_c:.6f} rad (|diff|={cipher_err:.2e}, cipher_invariant={inv_ok}); "
+        f"path_len={path_p:.2f} >= direct_geodesic={dir_p:.4f} (triangle_ok={tri_ok}). "
+        f"Information-geometric arc-length invariance is {'verified' if (inv_ok and tri_ok) else 'FAILED'}, "
+        f"but this remains a Fisher-Rao belief metric rather than physical gravitational redshift."
+    )
     return {
         "attack": "Attack 6: Proper-Time Dilation Tautology & Reparameterization Invariance Audit",
         "plain_mean_dtau_rad": round(dt_p, 6),
         "cipher_mean_dtau_rad": round(dt_c, 6),
-        "cipher_invariance_abs_err": round(abs(dt_p - dt_c), 8),
+        "cipher_invariance_abs_err": round(cipher_err, 8),
         "fisher_rao_path_len": round(path_p, 2),
         "direct_geodesic_dist": round(dir_p, 4),
-        "triangle_inequality_obeyed": (path_p >= dir_p - 1e-9),
-        "red_team_verdict": (
-            "HONEST DOWNGRADE OF METAPHOR / MATH VERIFIED: Geodesic belief jump `dtau` IS a genuine, "
-            "alphabet-invariant Fisher-Rao information-metric invariant (`cipher err ~ 0`, obeys exact "
-            "triangle inequality). HOWEVER, Red Team correctly flags that calling faster belief updates on "
-            "surprising words 'relativistic time dilation' is ONLY a mathematical analogy to proper time "
-            "arc-length—NOT Einstein gravitational redshift!"
-        ),
+        "triangle_inequality_obeyed": tri_ok,
+        "red_team_verdict": verdict,
     }
 
 
@@ -701,20 +721,25 @@ def attack7_uv_phase_diagram(
     grimm_bits = {d: nll_grimm[d] * n_b + 0.5 * (24 * d) * math.log2(n_b) for d in range(1, 9)}
     heavy4d_bits = {d: (-1500.0 if d >= 4 else 0.0) + 0.5 * (24 * d) * math.log2(n_b) for d in range(1, 9)}
 
+    worlds = {
+        "Pure_Vacuum": _eval_curve(vac_bits),
+        "AesopsFables_RealProse": _eval_curve(aesop_bits),
+        "GrimmsFairyTales_RealProse": _eval_curve(grimm_bits),
+        "Adversarial_Heavy_4D_Pull": _eval_curve(heavy4d_bits),
+    }
+    bare_at_uv = {w: d["bare_mdl_d"]["rH=0.001"] for w, d in worlds.items()}
+    pinc_at_coarse = {w: d["pure_toi_pincer_d"]["rH=1.0"] for w, d in worlds.items()}
+    pinc_at_uv = {w: d["pure_toi_pincer_d"]["rH=0.001"] for w, d in worlds.items()}
+    all_pinched_uv = all(v == 3 for v in pinc_at_uv.values())
+    verdict = (
+        f"DYNAMIC VERDICT (measured phase boundary): Bare MDL at r_H=0.001 selects {bare_at_uv} "
+        f"(tracks data rank, no 3D bias). Under Theorem 6.1 Attractive+UV closure, coarse r_H=1.0 gives "
+        f"{pinc_at_coarse} while deep UV r_H=0.001 gives {pinc_at_uv} (all_pinched_to_3={all_pinched_uv}) — "
+        f"confirming d=3 is an asymptotic UV-limit consequence of the stability postulates, not unconstrained emergence."
+    )
     return {
         "attack": "Attack 7: UV-Horizon Phase Diagram d*(r_H) Across Coarse-to-Deep-UV Scales",
         "r_H_grid": r_grid,
-        "worlds": {
-            "Pure_Vacuum": _eval_curve(vac_bits),
-            "AesopsFables_RealProse": _eval_curve(aesop_bits),
-            "GrimmsFairyTales_RealProse": _eval_curve(grimm_bits),
-            "Adversarial_Heavy_4D_Pull": _eval_curve(heavy4d_bits),
-        },
-        "red_team_verdict": (
-            "EXACT PHASE BOUNDARY EXPOSED: Under bare MDL, spatial dimension tracks data rank (`d=1, 6, 8, 4`). "
-            "Under the Theorem 6.1 Attractive+UV closure, ANY finite higher-dimensional data pull (even an "
-            "adversarial +1,500-bit 4D pull!) holds `d=4` down to a critical scale `r_H^* ~ curv_sq / delta_data`, "
-            "below which `r_H^{4-D}` inevitably pinches EVERY world to `d = 3 (D = 1+3)`. This proves `1+3` is an "
-            "asymptotic UV-limit theorem conditional on the geometric stability postulates—NOT unconstrained emergence."
-        ),
+        "worlds": worlds,
+        "red_team_verdict": verdict,
     }

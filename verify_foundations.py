@@ -1,15 +1,17 @@
 """Symbolic (SymPy) Verification & Unit Test Suite for observer_genesis.
 
 Verifies:
-  1. Exact symbolic Lorentzian (1, d) Sylvester split & causal speed c_nu = sqrt((1-nu)/nu)
+  1. Exact symbolic Lorentzian (1, d_state) Sylvester split & causal speed c_nu = sqrt((1-nu)/nu)
      + Three No-Go Boundaries (Gibbs nu->0, additive decoupling, premature normalization dt=0).
   2. Exact closed-form Droplet mass & barycenter antiderivatives against high-precision scipy.integrate.quad.
   3. Exact Theorem 6.1 (1+3) Dimension Pincer identities across d = 1..100.
   4. Exact C-kernel vs pure-Python equivalence on recurrent & feed-forward DAGs.
   5. Exact representation tests: Even Process (1 state bit, 2 gates -> h = 2/3 bit!),
      Rule 90 (2 taps, 1 XOR gate), and 3D Lattice ({1, 4, 16}).
-  6. Exact zero-variance peer conditional falsification: fires strongly on wrong models (M_0 on Markov1),
-     vanishes cleanly on true generating laws.
+  6. Exact zero-variance peer conditional falsification & KT/CIC equivalence.
+  7. Exact Hessian-metric peak scalar curvature identity R * u = d_state * (1 + 4*nu - d_state)
+     with u = 4*(1 - nu)*F_nu (verified symbolically for d_state = 1..5 with arbitrary beta_i > 0),
+     vanishing uniquely at d_state = 3 for self-dual nu = 1/2 (Opus Audit §8.3).
 """
 
 from __future__ import annotations
@@ -48,7 +50,7 @@ from observer_genesis.toi_geometry import (
 
 
 def verify_sympy_lorentzian_and_nogos() -> None:
-    print("[1/6] SymPy verification of (1, d) Lorentzian Split & Three No-Go Boundaries...")
+    print("[1/7] SymPy verification of (1, d_state) Lorentzian Split & Three No-Go Boundaries...")
     t, N, dt, dN, Q = sp.symbols("t N dt dN Q", real=True, positive=True)
     p, q = sp.symbols("p q", real=True, positive=True)
     nu = p / q
@@ -83,7 +85,7 @@ def verify_sympy_lorentzian_and_nogos() -> None:
 
 
 def verify_droplet_closed_form_integrals() -> None:
-    print("[2/6] Verifying closed-form Droplet mass & barycenter integrals vs scipy.integrate.quad...")
+    print("[2/7] Verifying closed-form Droplet mass & barycenter integrals vs scipy.integrate.quad...")
     test_cases = [(0, 0), (1, 0), (0, 5), (4, 4), (10, 90), (250, 250), (1000, 3)]
     for n0, n1 in test_cases:
         mass, p1_bary, dphi, extinct = droplet_1d_mass_and_barycenter(n0, n1)
@@ -109,7 +111,7 @@ def verify_droplet_closed_form_integrals() -> None:
 
 
 def verify_dimension_pincer_theorem61() -> None:
-    print("[3/6] Verifying Theorem 6.1 (1+3) Dimension Pincer across d = 1..100...")
+    print("[3/7] Verifying Theorem 6.1 (1+3) Dimension Pincer across d = 1..100...")
     passing_full = []
     passing_att_uv = []
     for d in range(1, 101):
@@ -130,7 +132,7 @@ def verify_dimension_pincer_theorem61() -> None:
 
 
 def verify_c_kernel_and_representations() -> None:
-    print("[4/6] Verifying C kernel compilation, Python equivalence, and canonical DAG representations...")
+    print("[4/7] Verifying C kernel compilation, Python equivalence, and canonical DAG representations...")
     lib = _load_fast_kernel()
     assert lib is not None, "gcc C accelerator failed to compile/load!"
 
@@ -184,7 +186,7 @@ def verify_c_kernel_and_representations() -> None:
 
 
 def verify_peer_falsification_and_blackboard() -> None:
-    print("[5/6] Verifying peer conditional falsification & Meta-Simmy Blackboard Two-Part MDL...")
+    print("[5/7] Verifying peer conditional falsification & Meta-Simmy Blackboard Two-Part MDL...")
     mk = make_markov1(n=3000, p01=0.88, p10=0.88, seed=11)
     vac = BitObserver(ObserverDAG.vacuum(), eval_start=32).fit(mk.bits)
     lag1_dag = ObserverDAG(taps=(1,), n_state=0, gates=(), obs_wires=(0,), next_state_wires=())
@@ -220,7 +222,7 @@ def verify_peer_falsification_and_blackboard() -> None:
 
 
 def verify_kt_cic_equivalence() -> None:
-    print("[6/6] Verifying exact KT code length matches CIC asymptotic expansion on S^1_+(2)...")
+    print("[6/7] Verifying exact KT code length matches CIC asymptotic expansion on S^1_+(2)...")
     n = 2000
     n1 = 1400
     n0 = n - n1
@@ -232,6 +234,105 @@ def verify_kt_cic_equivalence() -> None:
     print(f"  PASS: Exact KT={kt:.4f} bits vs CIC asymptotic={cic_asymp:.4f} bits (diff={abs(kt-cic_asymp):.5f}).")
 
 
+def verify_peak_scalar_curvature_identity() -> None:
+    """Test [7/7] (Opus Audit §8.3): Exact peak scalar curvature of the Droplet Hessian metric.
+
+    For F_nu(t, theta) = nu * (t * (1 - 0.5 * sum_{i=1}^{d_state} beta_i * theta_i^2))^{1/nu}
+    endowed with Hessian pseudo-Riemannian metric g_{ab} = d_a d_b F_nu on (t, theta_1, ..., theta_{d_state}),
+    the exact Ricci scalar at the empirical peak theta = 0 satisfies:
+        R(0) * u = d_state * (1 + 4*nu - d_state),   where u = 4 * (1 - nu) * F_nu(t, 0)
+    identically for ALL positive precisions beta_1, ..., beta_{d_state} > 0!
+    At self-dual nu = 1/2, R(0) * u = d_state * (3 - d_state), vanishing uniquely at d_state = 3.
+
+    Note on terminology (Opus §8.3): d_state = dim(M_G) is the statistical parameter manifold
+    dimension (distinct from physical lattice spatial dimension d_space, e.g. a 3D binary lattice
+    has d_space = 3 spatial generators while its unconstrained 2^3-state Bernoulli DAG has d_state = 8).
+    """
+    print("[7/7] SymPy verification of Hessian-metric peak scalar curvature R*u = d_state*(1 + 4*nu - d_state)...")
+    t, nu = sp.symbols("t nu", positive=True)
+    zero_dims_at_half = []
+    for d in range(1, 6):
+        th = sp.symbols(f"th1:{d+1}", real=True)
+        b = sp.symbols(f"b1:{d+1}", positive=True)
+        N_fn = 1 - sum(b[i] * th[i] ** 2 for i in range(d)) / 2
+        F = nu * (t * N_fn) ** (1 / nu)
+        coords = [t] + list(th)
+        n = d + 1
+        subs0 = {x: 0 for x in th}
+
+        # Exact metric g = Hessian(F) and its first & second derivatives at theta = 0
+        g = sp.hessian(F, coords)
+        g0 = g.subs(subs0)
+        # g0 is strictly diagonal at theta = 0 -> fast exact diagonal inverse
+        ginv_diag = [sp.simplify(1 / g0[a, a]) for a in range(n)]
+        for a in range(n):
+            for c in range(n):
+                if a != c:
+                    assert sp.simplify(g0[a, c]) == 0
+
+        # Only store non-zero first & second derivatives at theta = 0
+        dg = [
+            [[sp.simplify(sp.diff(g[a, c], coords[k]).subs(subs0)) for k in range(n)] for c in range(n)]
+            for a in range(n)
+        ]
+        d2g = [
+            [
+                [[sp.simplify(sp.diff(g[a, c], coords[k], coords[l]).subs(subs0)) for l in range(n)] for k in range(n)]
+                for c in range(n)
+            ]
+            for a in range(n)
+        ]
+
+        # Christoffel symbols Gamma^m_{ij} at peak (using diagonal ginv0)
+        Gam = [
+            [
+                [
+                    sp.simplify(sp.Rational(1, 2) * ginv_diag[m] * (dg[j][m][i] + dg[i][m][j] - dg[i][j][m]))
+                    for j in range(n)
+                ]
+                for i in range(n)
+            ]
+            for m in range(n)
+        ]
+        # Derivative of inverse metric at peak: d_a g^{mk} = -g^{mm} g^{kk} d_a g_{mk}
+        dginv = [
+            [
+                [sp.simplify(-ginv_diag[m] * ginv_diag[k] * dg[m][k][a]) for k in range(n)]
+                for m in range(n)
+            ]
+            for a in range(n)
+        ]
+
+        # Compute diagonal Ricci R_{jj} directly (since ginv0 is diagonal, R = sum_j g^{jj} R_{jj}!)
+        R_scalar = sp.Integer(0)
+        for j in range(n):
+            Rjj = sp.Integer(0)
+            for m in range(n):
+                # d_m Gam^m_{jj} - d_j Gam^m_{jm}
+                dm_Gam_mjj = sp.Rational(1, 2) * (
+                    sum(dginv[m][m][k] * (2 * dg[j][k][j] - dg[j][j][k]) for k in range(n))
+                    + ginv_diag[m] * (2 * d2g[j][m][j][m] - d2g[j][j][m][m])
+                )
+                dj_Gam_mjm = sp.Rational(1, 2) * (
+                    sum(dginv[j][m][k] * (dg[m][k][j] + dg[j][k][m] - dg[j][m][k]) for k in range(n))
+                    + ginv_diag[m] * (d2g[m][m][j][j] + d2g[j][m][m][j] - d2g[j][m][m][j])
+                )
+                Rjj += dm_Gam_mjj - dj_Gam_mjm
+                for k in range(n):
+                    Rjj += Gam[m][m][k] * Gam[k][j][j] - Gam[m][j][k] * Gam[k][j][m]
+            R_scalar += ginv_diag[j] * Rjj
+
+        u = 4 * (1 - nu) * F.subs(subs0)
+        Ru = sp.simplify(R_scalar * u)
+        expected = d * (1 + 4 * nu - d)
+        assert sp.simplify(Ru - expected) == 0, f"Mismatch at d={d}: got {Ru}, expected {expected}"
+        if sp.simplify(Ru.subs(nu, sp.Rational(1, 2))) == 0:
+            zero_dims_at_half.append(d)
+
+    assert zero_dims_at_half == [3], f"Expected unique peak Ricci-flat d_state=[3] at nu=1/2, got {zero_dims_at_half}"
+    print("  PASS: Exact R*u = d_state*(1 + 4*nu - d_state) proven symbolically for d_state=1..5 (all beta_i > 0); unique R=0 at d_state=3 for nu=1/2.")
+
+
 if __name__ == "__main__":
     verify_sympy_lorentzian_and_nogos()
     verify_droplet_closed_form_integrals()
@@ -239,4 +340,5 @@ if __name__ == "__main__":
     verify_c_kernel_and_representations()
     verify_peer_falsification_and_blackboard()
     verify_kt_cic_equivalence()
-    print("\nALL 6 SYMBOLIC & UNIT VERIFICATION SUITES PASSED!")
+    verify_peak_scalar_curvature_identity()
+    print("\nALL 7 SYMBOLIC & UNIT VERIFICATION SUITES PASSED!")
