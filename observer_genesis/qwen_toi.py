@@ -336,6 +336,9 @@ class QwenBackend:
             self.model.generation_config.temperature = None
             self.model.generation_config.top_p = None
             self.model.generation_config.top_k = None
+            # Neutralize HF model default repetition_penalty (1.05 on Qwen2.5-7B/32B, 1.1 on 1.5B)
+            # so raw logits match the model's true energies (per Opus 5.6 NOTE_FOR_ANTIGRAVITY.md).
+            self.model.generation_config.repetition_penalty = 1.0
 
         self.vocab_size = int(self.model.config.vocab_size)
         self.num_parameters = int(sum(p.numel() for p in self.model.parameters()))
@@ -418,6 +421,7 @@ class QwenBackend:
                 "attention_mask": attention_mask,
                 "max_new_tokens": int(max_new_tokens),
                 "do_sample": do_sample,
+                "repetition_penalty": 1.0,
                 "pad_token_id": pad_id,
                 "eos_token_id": eos_id,
                 "use_cache": True,

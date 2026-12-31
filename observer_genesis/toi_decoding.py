@@ -240,7 +240,7 @@ def generate_with_processor_batched(
     backend: QwenBackend,
     prompts: Sequence[str],
     processor: Optional[_SupportTrackingProcessor],
-    max_new_tokens: int = 384,
+    max_new_tokens: int = 768,
     seed: Optional[int] = None,
     batch_size: Optional[int] = None,
 ) -> Tuple[List[str], List[dict], dict]:
@@ -286,6 +286,7 @@ def generate_with_processor_batched(
             "attention_mask": attention_mask,
             "max_new_tokens": int(max_new_tokens),
             "do_sample": do_sample,
+            "repetition_penalty": 1.0,
             "pad_token_id": pad_id,
             "eos_token_id": eos_id,
             "use_cache": True,
@@ -458,7 +459,7 @@ def run_experiment_a1_decoding(
     problems: Sequence[dict],
     k_samples: int = 8,
     temperatures: Sequence[float] = (1.0, 1.4, 1.8),
-    max_new_tokens: int = 384,
+    max_new_tokens: int = 768,
     seed: int = 2026,
     jsonl_path: Optional[Path] = None,
     resume: bool = False,
@@ -558,9 +559,10 @@ def run_experiment_a1_decoding(
         sc = float(np.mean([it["sc_ok"] for it in items_out]))
         pk = float(np.mean([it["pass_at_k"] for it in items_out]))
         pf = tot_parse_fail / float(n * k_arm)
+        tr = tot_trunc / float(n * k_arm)
         print(
             f"  [A1 {arm_idx+1:2d}/{len(specs)}] {arm_name:24s} | pass@1={100*p1:5.1f}% | SC@{k_arm}={100*sc:5.1f}% | "
-            f"pass@{k_arm}={100*pk:5.1f}% | parseFail={100*pf:4.1f}% | alive={supp['mean_alive_tokens']:7.1f} tok | "
+            f"pass@{k_arm}={100*pk:5.1f}% | parseFail={100*pf:4.1f}% | trunc={100*tr:4.1f}% | alive={supp['mean_alive_tokens']:7.1f} tok | "
             f"{arm_rec['elapsed_s']:5.1f}s"
         )
 
@@ -770,7 +772,7 @@ def run_experiment_a2_noisy_crowd(
     n_test: int = 160,
     k_crowd: int = 32,
     sample_temp: float = 1.35,
-    max_new_tokens: int = 384,
+    max_new_tokens: int = 768,
     seed: int = 2026,
     jsonl_path: Optional[Path] = None,
     resume: bool = False,

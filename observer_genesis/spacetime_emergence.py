@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -31,6 +31,7 @@ from .bitstreams import (
     make_spatial_lattice_2d,
     make_spatial_lattice_3d,
 )
+from .infovol import choose_chunking, chunk_values, exact_bits_from_counts, integer_price_bits
 from .meta_simmy import EvolutionConfig, GenesisResult, run_observer_genesis
 from .toi_geometry import (
     dimension_pincer_diagnostics,
@@ -155,12 +156,19 @@ def _simplex_energy_breakdown(
     use_attractive_hellinger: bool,
     use_uv_packing_stability: bool,
     use_sta_chirality: bool,
+    chunk_bits: Optional[int] = None,
+    chunk_phase: int = 0,
 ) -> Dict[str, object]:
     """Transparently decompose dimension-d Hellinger simplex observer S^d_+(2) energy into:
-      (1) PURE DATA-DRIVEN MDL TERMS (no geometric postulates; bare TOI):
-          - `data_mdl`: exact Krichevsky-Trofimov + within-bucket residual bits on raw bitstream `bits`
-          - `vol_bits`: log2(Vol(S^d_+(2))) exact Hellinger Information-Metric volume
-          - `struct_bits`: 2.0 + log2(d + 1) dimension specification code length
+      (1) PURE DATA-DRIVEN EXACT-VOLUME MDL TERMS (no geometric postulates; bare TOI):
+          - Chunking `(n*, phase*)` is chosen by exact Information Volume (`infovol.choose_chunking`,
+            Rodriguez 2005) when `chunk_bits is None` — eliminating the old hardcoded 4-bit cut
+            that gave `d = 7` even for an i.i.d. biased coin!
+          - `data_mdl`: exact volume-uniform integral `-log2 P_vol(x | k = d + 1)` plus within-bucket
+            and boundary-bit code lengths. Note: `exact_bits_from_counts` ALREADY equals the exact
+            volume-uniform integral `(1/V) * int p_theta(x) dV`, so `vol_bits` is reported purely
+            as a diagnostic (fixing the double-counted `+ vol_bits` bug flagged in `INFOVOL_CHUNKING.md`!).
+          - `struct_bits`: universal integer price of specifying `d` (`integer_price_bits(d)`).
       (2) EXPLICIT THEOREM 6.1 GEOMETRIC POSTULATE TERMS (Opus Audit §8.4 transparency):
           These terms are NOT derived from raw bits alone — they encode explicit geometric stability
           postulates from Theorem 6.1 of `Spacetime_From_Ignorance.pdf`, and are cleanly isolated so
@@ -171,18 +179,31 @@ def _simplex_energy_breakdown(
     """
     D = d + 1
     k = d + 1
-    n_chunks = len(bits) // 4
-    chunks = bits[: n_chunks * 4].reshape(n_chunks, 4)
-    vals = (chunks[:, 0] << 3) | (chunks[:, 1] << 2) | (chunks[:, 2] << 1) | chunks[:, 3]
-    bucket = vals % k
-    counts = np.bincount(bucket, minlength=k)
-    bucket_sizes = np.bincount(np.arange(16) % k, minlength=k)
-    within_bits = float(np.sum(counts * np.log2(np.maximum(bucket_sizes, 1))))
-    data_mdl = float(simplex_kt_code_length_bits(counts) + within_bits)
+    if chunk_bits is None:
+        best_ch, _ = choose_chunking(bits, sizes=range(1, 13), search_phase=True)
+        n_ch, ph_ch = int(best_ch.n), int(best_ch.phase)
+    else:
+        n_ch, ph_ch = int(chunk_bits), int(chunk_phase)
 
+    vals = chunk_values(bits, n_ch, ph_ch)
+    alphabet_n = 1 << n_ch
+    outside_bits = float(len(bits) - len(vals) * n_ch)
+    if k <= alphabet_n:
+        bucket = vals % k
+        counts = np.bincount(bucket, minlength=k)
+        bucket_sizes = np.bincount(np.arange(alphabet_n) % k, minlength=k)
+        within_bits = float(np.sum(counts * np.log2(np.maximum(bucket_sizes, 1))))
+    else:
+        # Candidate simplex has MORE categories than the exact-volume chunk alphabet:
+        # extra categories have 0 counts, so the exact volume integral penalizes hallucinated dimensions!
+        counts = np.bincount(vals, minlength=k)
+        within_bits = 0.0
+    data_mdl = float(exact_bits_from_counts(counts, float(k)) + within_bits + outside_bits)
+
+    # Diagnostic only: exact volume log2(Vol(S^d_+(2))) is ALREADY inside `exact_bits_from_counts`!
     vol_bits = float(math.log2(simplex_volume_hellinger(d)))
-    struct_bits = float(2.0 + math.log2(d + 1.0))
-    bare_data_energy = data_mdl + vol_bits + struct_bits
+    struct_bits = float(integer_price_bits(d))
+    bare_data_energy = data_mdl + struct_bits
 
     pincer = dimension_pincer_diagnostics(d)
     excluded_by_postulate: Optional[str] = None
@@ -211,7 +232,10 @@ def _simplex_energy_breakdown(
         "d_state": d,
         "D": D,
         "r_H": float(r_H),
+        "chunk_bits": n_ch,
+        "chunk_phase": ph_ch,
         "data_mdl": data_mdl,
+        "vol_bits_inside_kt": vol_bits,
         "vol_bits": vol_bits,
         "struct_bits": struct_bits,
         "bare_data_energy": bare_data_energy,
@@ -229,11 +253,13 @@ def _simplex_energy_on_bits(
     use_attractive_hellinger: bool,
     use_uv_packing_stability: bool,
     use_sta_chirality: bool,
+    chunk_bits: Optional[int] = None,
+    chunk_phase: int = 0,
 ) -> float:
     """Evaluate total energy of a dimension-d Hellinger simplex observer S^d_+(2) on raw bitstream B.
 
-    Delegates directly to `_simplex_energy_breakdown` so that pure data-driven MDL terms and
-    explicit Theorem 6.1 geometric stability postulates remain 100% transparent and inspectable.
+    Delegates directly to `_simplex_energy_breakdown` so that pure data-driven exact-volume MDL terms
+    and explicit Theorem 6.1 geometric stability postulates remain 100% transparent and inspectable.
     Note (Opus Audit §8.4): `use_attractive_hellinger`, `use_uv_packing_stability`, and
     `use_sta_chirality` are explicit geometric postulates that restrict d to 3 when combined;
     bare TOI (`all False`) imposes NO preference for d = 3.
@@ -246,6 +272,8 @@ def _simplex_energy_on_bits(
             use_attractive_hellinger=use_attractive_hellinger,
             use_uv_packing_stability=use_uv_packing_stability,
             use_sta_chirality=use_sta_chirality,
+            chunk_bits=chunk_bits,
+            chunk_phase=chunk_phase,
         )["total_energy"]
     )
 
@@ -298,6 +326,10 @@ def run_track3_spontaneous_1plus3_evolution(
         ),
     ]
 
+    # Discover exact-volume chunking (n*, phase*) ONCE from raw bits via Rodriguez (2005) exact integral!
+    best_ch, _ = choose_chunking(bits, sizes=range(1, 13), search_phase=True)
+    n_ch, ph_ch = int(best_ch.n), int(best_ch.phase)
+
     summaries: List[Track3EvolutionSummary] = []
 
     for r_idx, (r_name, flags, note) in enumerate(regimes):
@@ -325,6 +357,8 @@ def run_track3_spontaneous_1plus3_evolution(
                         use_attractive_hellinger=flags["attractive"],
                         use_uv_packing_stability=flags["uv"],
                         use_sta_chirality=flags["chiral"],
+                        chunk_bits=n_ch,
+                        chunk_phase=ph_ch,
                     )
                     for d in dims
                 ],
@@ -367,10 +401,12 @@ def run_track3_spontaneous_1plus3_evolution(
                     cand_d = int(np.clip(parent_d + step, 1, 8))
                 # Droplet Metropolis check on candidate mutation
                 e_p = _simplex_energy_on_bits(
-                    parent_d, bits, r_H, flags["attractive"], flags["uv"], flags["chiral"]
+                    parent_d, bits, r_H, flags["attractive"], flags["uv"], flags["chiral"],
+                    chunk_bits=n_ch, chunk_phase=ph_ch,
                 )
                 e_c = _simplex_energy_on_bits(
-                    cand_d, bits, r_H, flags["attractive"], flags["uv"], flags["chiral"]
+                    cand_d, bits, r_H, flags["attractive"], flags["uv"], flags["chiral"],
+                    chunk_bits=n_ch, chunk_phase=ph_ch,
                 )
                 if not math.isfinite(e_c):
                     new_dims.append(parent_d)

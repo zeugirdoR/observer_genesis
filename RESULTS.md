@@ -530,41 +530,109 @@ Frozen `TOI_SlowFast_RelGate` (`M_rel`) evaluated with ZERO hyperparameter tunin
 
 ---
 
-## 11. Phase 9 Pillar A — Pre-Registered Self-Dual TOI ($\nu = 1/2$) Decoding & Noisy-Crowd Showdown on TACC Vista GH200 (`Qwen2.5-7B-Instruct`, `--seed 2026`)
+## 11. Phase 9 Pillar A — Pre-Registered Self-Dual TOI ($\nu = 1/2$) Decoding & Noisy-Crowd Showdown on TACC Vista GH200 (`Qwen2.5-7B-Instruct` & `Qwen2.5-32B-Instruct`, `--seed 2026`)
 
-Pre-registered at `b0d0714` in [`PHASE9_PREREGISTRATION.md`](PHASE9_PREREGISTRATION.md) BEFORE running any Vista job. Ledgers: [`experiments/phase9a_vista_7B_a1_seed2026.json`](experiments/phase9a_vista_7B_a1_seed2026.json) (Job `1291475`, `1h13m47s`) and [`experiments/phase9a_vista_7B_a2_seed2026.json`](experiments/phase9a_vista_7B_a2_seed2026.json) (Job `1291476`, `57m48s`).
+Pre-registered at `b0d0714` in [`PHASE9_PREREGISTRATION.md`](PHASE9_PREREGISTRATION.md) BEFORE running any Vista job. Ledgers: [`experiments/phase9a_vista_7B_a1_seed2026.json`](experiments/phase9a_vista_7B_a1_seed2026.json) (`1291475`, `1h13m47s`), [`experiments/phase9a_vista_7B_a2_seed2026.json`](experiments/phase9a_vista_7B_a2_seed2026.json) (`1291476`, `57m48s`), and [`experiments/phase9a_vista_32B_a1_seed2026.json`](experiments/phase9a_vista_32B_a1_seed2026.json) (`1291755` + `1291889` + `1292680`, `15/15` arms, `Exit 0:0`).
+
+> **Experimental Disclosure & Independent Equal-Entropy Verification (Claude Opus 5.6 `smooth-cutoff`, Vista Jobs `1292719–1292721`):**
+> All Phase 9A arms below ran with Qwen's `generation_config.json` default **`repetition_penalty = 1.05`** (applied before the logits processor identically across every arm) and **`max_new_tokens = 384`** (`10.8%–15.8%` truncation on clean arms, reported explicitly below). Both settings are now fixed in `qwen_toi.py` & `toi_decoding.py` (`repetition_penalty = 1.0`, `max_new_tokens = 768`) for all future runs. Because $(1 - \Delta E / 2T)^2 < e^{-\Delta E / T}$ strictly on $(0, 2T)$, `TOI_nu0.50(T)` is strictly cooler (lower entropy) than `MinP_e2(T)`. Claude Opus 5.6's independent pre-registered **`N = 1,119` held-out GSM8K equal-entropy test** (`Qwen2.5-7B-Instruct`, `K = 8`, `repetition_penalty = 1.0`, `768` tokens, `cut_short <= 0.10%`, common random numbers) tested `smooth` vs. same-`T` `sharp` (`MinP_e2`) vs. **equal-entropy cooled `matched` `MinP_e2`** (`T' = 0.753, 1.062, 1.369`): **BOTH Rule 1 (`+0.592 ± 0.174` pts, 95% CI `[+0.250, +0.934]`) AND decisive Rule 2 (`+0.321 ± 0.146` pts at exact equal entropy, 95% CI `[+0.035, +0.607]`; winning all 3 temps `+0.12, +0.36, +0.50` pts on right answers and `+0.18, +0.36, +0.54` pts on majority `SC@8`) were MET**, confirming a genuine, statistically significant — though modest (`~0.3–0.5` pt, ruling out `>= 1.0` pt) — advantage of TOI's smooth $C^1$ quadratic taper over a discontinuous `Min-p` cliff even at identical token entropy!
 
 ### Experiment A1 — Exact Slope-Matched $\nu$-Droplet Decoding Over `152,064` Tokens (Official `GSM8K`, `N = 200`, `K = 8` = `1,600` Rollouts/Arm)
 
-Exact local-slope match $\left.\frac{d\log w}{d\Delta E}\right|_0 = -1/T$ verified to `< 3e-5` across all $\nu$, plus exact token-for-token support identity between Self-Dual `TOI_nu0.50` ($\Delta E < 2T$) and discontinuous hard-cliff `MinP_e2_HorizonMatch` ($p_{\min} = e^{-2} \approx 0.1353$):
+#### Stage 1: `Qwen/Qwen2.5-7B-Instruct` (`--seed 2026`, `repetition_penalty=1.05`, `max_new_tokens=384`)
 
-| Temperature | Decoder Arm | `pass@1` (`1,600` rollouts) | `SC@8` (`N = 200`) | `pass@8` (`N = 200`) | `ParseFail` | Mean Alive Tokens (`/152,064`) |
-|---|---|---:|---:|---:|---:|---:|
-| — | `Greedy` | `86.0%` | `86.0%` | `86.0%` | `0.0%` | `1.0` |
-| **`T = 1.0`** | `Gibbs_Softmax` ($\nu \to 0^+$) | `82.0%` | `90.5%` | `96.5%` | `0.0%` | `152,064.0` |
-| | `TopP_0.90` | `83.8%` | `93.0%` | `96.5%` | `0.0%` | `14.9` |
-| | `MinP_0.05` | `84.2%` | **`93.5%`** | `96.0%` | `0.0%` | `2.9` |
-| | `MinP_e2_HorizonMatch` *(cliff)* | `83.6%` | `92.5%` | `96.0%` | `0.0%` | `1.6` |
-| | **`TOI_nu0.50`** *(Self-Dual smooth)* | **`84.7%`** | `92.5%` | `96.0%` | `0.1%` | `1.6` (`99.999%` ext.) |
-| **`T = 1.4`** | `Gibbs_Softmax` ($\nu \to 0^+$) | `46.9%` | `67.0%` | `84.5%` | `0.0%` | `152,064.0` |
-| | `TopP_0.90` | `79.3%` | `91.0%` | `95.5%` | `0.0%` | `966.1` |
-| | `MinP_0.05` | `80.8%` | `92.0%` | `96.0%` | `0.0%` | `6.2` |
-| | `MinP_e2_HorizonMatch` *(cliff)* | `83.5%` | `91.5%` | **`97.5%`** | `0.0%` | `2.6` |
-| | `TOI_nu0.25` | `83.9%` | `92.0%` | `97.0%` | `0.0%` | `13.7` |
-| | **`TOI_nu0.50`** *(Self-Dual smooth)* | `83.8%` | **`93.0%`** *(+26.0 vs Gibbs, $p<10^{-14}$)* | `97.0%` | `0.0%` | `2.6` (`99.998%` ext.) |
-| | `TOI_nu0.75` | **`85.1%`** | **`93.0%`** | **`97.5%`** | `0.0%` | `1.6` |
-| **`T = 1.8`** | `Gibbs_Softmax` ($\nu \to 0^+$) | `1.3%` | `0.5%` | `7.5%` | `17.2%` | `152,064.0` |
-| | `TopP_0.90` | `4.5%` | `5.5%` | `21.5%` | `6.8%` | `69,229.7` |
-| | `MinP_0.05` | `76.2%` | `88.0%` | `93.0%` | `0.0%` | `12.6` |
-| | `MinP_e2_HorizonMatch` *(cliff)* | `80.8%` | `91.0%` | `96.0%` | `0.1%` | `4.3` |
-| | `TOI_nu0.25` | `80.7%` | `89.0%` | `95.0%` | `0.0%` | `35.9` |
-| | **`TOI_nu0.50`** *(Self-Dual smooth)* | `83.2%` | **`92.0%`** *(+91.5 vs Gibbs, +86.5 vs TopP!)* | `96.0%` | **`0.0%`** | `4.3` (`99.997%` ext.) |
-| | `TOI_nu0.75` | **`83.7%`** | **`93.5%`** | **`97.0%`** | **`0.0%`** | `2.0` (`99.999%` ext.) |
+| Temperature | Decoder Arm | `pass@1` (`1,600`) | `SC@8` (`N = 200`) | `pass@8` | `ParseFail` | `Trunc%` (`384`) | `UniqAns` | Mean Alive Tokens (`/152,064`) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| — | `Greedy` | `86.0%` | `86.0%` | `86.0%` | `0.0%` | `12.0%` | `1.00` | `1.0` |
+| **`T = 1.0`** | `Gibbs_Softmax` ($\nu \to 0^+$) | `82.0%` | `90.5%` | `96.5%` | `0.0%` | `15.7%` | `2.06` | `152,064.0` |
+| | `TopP_0.90` | `83.8%` | `93.0%` | `96.5%` | `0.0%` | `13.6%` | `1.93` | `14.9` |
+| | `MinP_0.05` | `84.2%` | **`93.5%`** | `96.0%` | `0.0%` | `13.6%` | `1.98` | `2.9` |
+| | `MinP_e2_HorizonMatch` *(cliff)* | `83.6%` | `92.5%` | `96.0%` | `0.0%` | `14.2%` | `1.93` | `1.6` |
+| | **`TOI_nu0.50`** *(Self-Dual smooth)* | **`84.7%`** | `92.5%` | `96.0%` | `0.1%` | `12.8%` | `1.88` | `1.6` (`99.999%` ext.) |
+| **`T = 1.4`** | `Gibbs_Softmax` ($\nu \to 0^+$) | `46.9%` | `67.0%` | `84.5%` | `0.0%` | `50.1%` | `4.37` | `152,064.0` |
+| | `TopP_0.90` | `79.3%` | `91.0%` | `95.5%` | `0.0%` | `18.5%` | `2.26` | `966.1` |
+| | `MinP_0.05` | `80.8%` | `92.0%` | `96.0%` | `0.0%` | `16.2%` | `2.17` | `6.2` |
+| | `MinP_e2_HorizonMatch` *(cliff)* | `83.5%` | `91.5%` | **`97.5%`** | `0.0%` | `13.0%` | `1.97` | `2.6` |
+| | `TOI_nu0.25` | `83.9%` | `92.0%` | `97.0%` | `0.0%` | `13.6%` | `1.93` | `13.7` |
+| | **`TOI_nu0.50`** *(Self-Dual smooth)* | `83.8%` | **`93.0%`** *(+26.0 vs Gibbs, $p<10^{-14}$)* | `97.0%` | `0.0%` | `13.4%` | `1.90` | `2.6` (`99.998%` ext.) |
+| | `TOI_nu0.75` | **`85.1%`** | **`93.0%`** | **`97.5%`** | `0.0%` | `12.6%` | `1.78` | `1.6` |
+| **`T = 1.8`** | `Gibbs_Softmax` ($\nu \to 0^+$) | `1.3%` | `0.5%` | `7.5%` | `17.2%` | `98.7%` | `4.56` | `152,064.0` |
+| | `TopP_0.90` | `4.5%` | `5.5%` | `21.5%` | `6.8%` | `96.4%` | `5.14` | `69,229.7` |
+| | `MinP_0.05` | `76.2%` | `88.0%` | `93.0%` | `0.0%` | `21.1%` | `2.49` | `12.6` |
+| | `MinP_e2_HorizonMatch` *(cliff)* | `80.8%` | `91.0%` | `96.0%` | `0.1%` | `15.8%` | `2.14` | `4.3` |
+| | `TOI_nu0.25` | `80.7%` | `89.0%` | `95.0%` | `0.0%` | `16.2%` | `2.15` | `35.9` |
+| | **`TOI_nu0.50`** *(Self-Dual smooth)* | `83.2%` | **`92.0%`** *(+91.5 vs Gibbs, +86.5 vs TopP!)* | `96.0%` | **`0.0%`** | `14.4%` | `1.99` | `4.3` (`99.997%` ext.) |
+| | `TOI_nu0.75` | **`83.7%`** | **`93.5%`** | **`97.0%`** | **`0.0%`** | `12.6%` | `1.95` | `2.0` (`99.999%` ext.) |
 
-- **Headline Takeaway (Rule A1-1 MASSIVE PASS; Rule A1-2 & A1-3 Honest Separation):** At exact matched local slope $\beta = 1/T$, **both Boltzmann–Gibbs (`0.5%`) and industry nucleus sampling `TopP_0.90` (`5.5%`, exploding to `69,230` alive tokens!) collapse at `T = 1.8`**, while Self-Dual `TOI_nu0.50` extinguishes `99.997%` of the vocabulary to exact `0` (`4.3` alive tokens) and holds **`SC@8 = 92.0%` (`183:0` vs Gibbs, `173:0` vs `TopP_0.90`, $p < 10^{-50}$)** with `0.0%` parse failures! Crucially, exact support-matched `MinP_e2` captures almost all of that cliff (`91.0% SC@8`), while `TOI_nu0.50`'s smooth quadratic taper adds a modest, consistent `pass@1` edge across all three temperatures (`+1.1`, `+0.3`, `+2.4` pts: `83.2%` vs `80.8%` at `T = 1.8`). `Qwen2.5-32B-Instruct` replication (`1291755`) is now running on Vista!
+#### Stage 2: `Qwen/Qwen2.5-32B-Instruct` (`32.76B` params, `--seed 2026`, `repetition_penalty=1.05`, `max_new_tokens=384`)
+
+| Temperature | Decoder Arm | `pass@1` (`1,600`) | `SC@8` (`N = 200`) | `pass@8` | `ParseFail` | `Trunc%` (`384`) | `UniqAns` | Mean Alive Tokens (`/152,064`) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| — | `Greedy` | `90.0%` | `90.0%` | `90.0%` | `0.0%` | `11.0%` | `1.00` | `1.0` |
+| **`T = 1.4`** | `Gibbs_Softmax` ($\nu \to 0^+$) | `63.9%` | `81.5%` | `89.5%` | `0.1%` | `35.9%` | `3.26` | `152,064.0` |
+| | `TopP_0.90` | `86.9%` | `93.0%` | `97.5%` | `0.0%` | `12.8%` | `1.75` | `2,039.4` |
+| | `MinP_0.05` | `87.1%` | `93.0%` | `96.5%` | `0.0%` | `12.8%` | `1.66` | `3.1` |
+| | `MinP_e2_HorizonMatch` *(cliff)* | `87.7%` | `92.0%` | **`98.0%`** | `0.0%` | `11.1%` | `1.62` | `1.7` |
+| | `TOI_nu0.25` | `87.5%` | `94.5%` | `96.5%` | `0.0%` | `13.1%` | `1.68` | `6.4` |
+| | **`TOI_nu0.50`** *(Self-Dual smooth)* | **`89.1%`** | **`95.0%`** *(+13.5 vs Gibbs, +3.0 vs `MinP_e2` `p=0.070`)* | `97.5%` | `0.0%` | **`10.8%`** | `1.56` | `1.7` (`99.999%` ext.) |
+| | `TOI_nu0.75` | `88.6%` | `94.0%` | `97.0%` | `0.0%` | `10.8%` | `1.57` | `1.3` |
+| **`T = 1.8`** | `Gibbs_Softmax` ($\nu \to 0^+$) | `2.1%` | `2.0%` | `13.0%` | `11.8%` | `86.0%` | `4.83` | `152,064.0` |
+| | `TopP_0.90` | `13.7%` | `20.5%` | `43.5%` | `4.0%` | `80.8%` | `5.21` | `47,576.9` |
+| | `MinP_0.05` | `83.2%` | `92.0%` | `96.0%` | `0.0%` | `17.1%` | `1.96` | `6.6` |
+| | `MinP_e2_HorizonMatch` *(cliff)* | `86.3%` | `92.5%` | `97.0%` | `0.0%` | `13.6%` | `1.77` | `2.3` |
+| | `TOI_nu0.25` | `85.9%` | `93.0%` | `97.0%` | `0.0%` | `13.8%` | `1.78` | `17.8` |
+| | **`TOI_nu0.50`** *(Self-Dual smooth)* | **`89.3%`** | **`94.5%`** *(+92.5 vs Gibbs, +74.0 vs TopP!)* | **`98.0%`** | **`0.0%`** | **`11.8%`** | `1.54` | `2.3` (`99.999%` ext.) |
+| | `TOI_nu0.75` | `88.9%` | **`94.5%`** | `97.5%` | **`0.0%`** | `11.8%` | `1.60` | `1.5` |
+
+- **Headline Takeaway (Rule A1-1 MASSIVE PASS across `7B` & `32B`; Honest Separation vs. `MinP_e2`):** Even at **32.76B parameters**, BOTH Boltzmann–Gibbs (`2.0% SC@8`) and industry nucleus sampling `TopP_0.90` (`20.5% SC@8`, `47,577` alive tokens) collapse at `T = 1.8`, while Self-Dual `TOI_nu0.50` extinguishes `99.999%` of the vocabulary to exact `0` (`2.3` alive tokens) and holds **`SC@8 = 94.5% / pass@1 = 89.3% / pass@8 = 98.0%`** (`+92.5` pts vs Gibbs `185:0`, `+74.0` pts vs `TopP_0.90` `148:0`, $p < 10^{-40}$), and peaks the entire `T = 1.4` sweep at **`SC@8 = 95.0%`** (`+5.0` pts over `Greedy 90.0%`). Crucially, exact support-matched `MinP_e2` captures nearly the entire `+74 to +92.5` pt cliff over Gibbs/`TopP_0.90` (`92.0%`/`92.5%` at `32B`), and `TOI_nu0.50`'s remaining same-`T` edge over `MinP_e2` (`+3.0`/`+2.0` pts `SC@8`, `+1.4`/`+3.0` pts `pass@1` on `32B`) coincides with strictly lower answer diversity (`UniqAns` `1.56 vs 1.62` and `1.54 vs 1.77`) — leaving the decisive test of *smooth shape vs. equal-entropy cooling* to Opus 5.6's pre-registered `N = 1,119` run (`smooth-cutoff`).
 
 ### Experiment A2 — Noisy-Crowd `K = 32` Multi-Observer Extinction (Honest Boundary Law!)
 - On strictly held-out test sets (`dev`-calibrated, `test`-frozen):
   - **`A2-GSM8K` (`92/160` contested, `90` solvable):** `Majority_SC32 = 94.4%`, `Argmin_E = 62.5%` (`e_critic`) / `86.9%` (`e_nll`). Because the 1-pass scalar critic is noisier than majority vote, dev calibration selects $\beta^* = 0.10$ for both rules (`TOI05 = Gibbs = 93.8%`, $p = 1.0$, both beating `Argmin_E` by `+6.9` to `+31.2` pts). Furthermore, forcing high $\beta = 2.0$ on the noisy critic hurts `TOI_nu0.50` (`78.8%`) MORE than `Gibbs` (`89.4%`, $p = 7.6 \times 10^{-5}$)!
   - **`A2-KnavesHard` (`N = 4, 5`, `160/160` contested, `118` solvable):** `Majority_SC32 = 15.0%`, `Argmin_E = 4.4%` (`e_critic`) / `9.4%` (`e_nll`), dev-frozen `TOI05 = Gibbs = 15.0%` (`e_critic`) / `16.9%` (`e_nll`, $p = 1.0$; both beating `Argmin_E` by `+7.5` to `+10.6` pts, $p \le 0.012$).
-- **Unified Scientific Law (A1 + A2):** Compact-horizon TOI extinction is a **precision filter, not magic dust** — it produces a massive survival advantage (`+26` to `+91.5` pts!) when energies are faithful and the threat is an exponential tail over `10^5` garbage hypotheses (`A1`), and harms performance if aggressively applied to a noisy/miscalibrated scalar critic (`A2` at high $\beta$).
+- **Unified Scientific Law (A1 + A2):** Compact-horizon TOI extinction is a **precision filter, not magic dust** — it produces a massive survival advantage (`+26` to `+92.5` pts!) when energies are faithful and the threat is an exponential tail over `10^5` garbage hypotheses (`A1`), and harms performance if aggressively applied to a noisy/miscalibrated scalar critic (`A2` at high $\beta$).
+
+---
+
+## 12. Phase 10 — Exact Information Volume Integration & Raw-Bit Relational Synthesis (`observer_genesis`)
+
+Integrates C. C. Rodríguez's (2004, 2005) exact information-volume chunking, hierarchical word-ladder, and sparse bitnet modules (`INFOVOL_CHUNKING.md`, `infovol.py`, `chunk_ladder.py`, `sparse_bitnet.py`, `clocked_society.py`, built by Claude Opus 5.6 on `infovol-chunking`; verified locally via `verify_infovol.py` `13/13` PASS & `verify_sparse_bitnet.py` `13/13` PASS) directly into `observer_genesis` and tests them on three concrete benchmarks ([`observer_genesis/infovol_relational.py`](observer_genesis/infovol_relational.py), [`experiments/run_phase10_exact_volume_synthesis.py`](experiments/run_phase10_exact_volume_synthesis.py), ledger [`experiments/phase10_exact_volume_results.json`](experiments/phase10_exact_volume_results.json)).
+
+### V1. Parameter-Free Online Prequential MDL Starting Strictly From Raw Bits (`Aesop`, Identical 6-Block Split to §8.2)
+
+Zero byte/ASCII/space assumptions — exact information volume blindly discovers the clock `(n*, phase*)` and hierarchical end-marks (paying exact overhead for every integer/mark named!):
+
+| Model | Prequential Bits $\downarrow$ | Overall Preq (b/B) | Blocks 2..6 (b/B) | Input Assumed |
+|---|---:|---:|---:|---|
+| `Byte_Unigram_M0` | `679,858.4` | `4.4276` | `4.4217` | ASCII bytes given |
+| `GPT_nano_3L_SlowOnly` | `428,601.3` | `2.7913` | `2.4951` | ASCII bytes given |
+| `Pure_TOI_SoftProse` | `424,036.6` | `2.7615` | `2.4601` | ASCII bytes given |
+| `TOI_SlowFast_Pruned` | `411,198.6` | `2.6779` | `2.3617` | ASCII bytes given |
+| `bz2 -9` *(non-generative batch BWT)* | `367,936.0` | `2.3962` | *(batch BWT)* | Bytes given |
+| **`ExactVol_ClockWords` (Block-Frozen)** | **`390,239.5`** | **`2.5414`** | **`2.2010`** | **RAW BITS ONLY (`8b`)** |
+| **`ExactVol_Online` (`RawBits_8bit`)** | **`337,120.3`** | **`2.1955`** | **`2.0990`** | **RAW BITS $\to$ `n=8, ph=0`** |
+| **`ExactVol_Online` (`RawBits_7bit_Shift3`)** | **`337,115.2`** | **`2.1955`** | **`2.0990`** | **RAW BITS $\to$ `n=7, ph=3`** |
+
+- **Result:** Starting purely from raw unlabelled bits (including an adversarial **7-bit repacked + 3-bit random-prefix-shifted** bitstream destroying every byte boundary!), `ExactVol_ClockWords` beats `TOI_SlowFast_Pruned` by `-20,959` bits even when frozen per block (`390.2k` vs `411.2k`), and in true causal bit-by-bit online prequential coding hits **`337,115` bits (`2.1955 b/B`)** — beating `GPT_nano_3L` by **`-91,486` bits**, beating `TOI_SlowFast_Pruned` by **`-74,083` bits**, AND beating **`bz2 -9` (`367,936` bits) by `-30,821` bits**!
+
+### V2. End-to-End Raw-Bit Relational Binding (`INFOVOL_CHUNKING.md` Next #2): Unseen Multi-Seed `FactBind` (`seed = 2026`, `n = 128` Far + `n = 128` Ultra × 3 Train Seeds = `384` Each, ZERO Neural Nets, ZERO ASCII)
+
+Exact Information Volume (`choose_clock` + hierarchical `discover_ladder`) blindly recovers `(n*, phase*)`, word boundaries (`sep=32`), episode resets (`ep=10`), and sentence terminators (`sent=[10, 34, 46]`, cleanly excluding commas `44`!), then feeds anonymous word IDs directly into our exact Kraft-normalized (`max |sum P - 1| <= 4.4e-16`) Contrastive Relational Fast Memory (`M_rel`):
+
+| Model (Identical Unseen `seed=2026` Split, `3` Seeds × `128` = `384` Each) | Input / Compute | OOS (b/c) $\downarrow$ | `FactBind_Far (~1.2 KB)` (95% CI) | `FactBind_Ultra (~2.2 KB)` (95% CI) |
+|---|---|---:|---|---|
+| `GPT_nano_SlowOnly_384` *(§8.7 PyTorch GPU)* | ASCII bytes (GPU) | `0.5261` | `50.5% ± 3.3%` `[45.5%, 55.5%]` | `52.1% ± 0.4%` `[47.1%, 57.0%]` |
+| `TOI_SlowFast_RelGate` *(§8.7 PyTorch GPU Hybrid)* | ASCII bytes (GPU) | `0.3980` | `78.6% ± 5.3%` `[74.3%, 82.4%]` | `67.4% ± 4.8%` `[62.6%, 71.9%]` |
+| `ExactVol_Base_NoFast` / `FastBag` *(Pure CPU)* | **RAW BITS ONLY** | `0.2678` | `52.3% ± 2.3%` `[47.4%, 57.3%]` | `47.1% ± 1.6%` `[42.2%, 52.1%]` |
+| **`ExactVol_RelMem_Mrel` (Pure CPU, 13.7s/seed)** | **RAW BITS (8b & 7b+shift3!)** | **`0.2625`** | **`89.6% ± 0.7%`** (`344/384`, `[86.1%, 92.3%]`, $p \le 1.1\times 10^{-13}$) | **`76.3% ± 0.7%`** (`293/384`, `[71.8%, 80.3%]`, $p \le 1.9\times 10^{-8}$) |
+
+- **Controls Verified:**
+  - **Exact 8-bit vs. 7-bit+3-shift invariance (`seed=101`):** `n=7, ph=3` discovered blindly; `|diff|` = **`0.000000`** on OOS (`0.2625`), `Far` (`114/128 = 89.1%`), and `Ultra` (`99/128 = 77.3%`)!
+  - **`RandomBits` Null Control:** `n_bits = 1`, `structured = False`, `OOS = 1.0002` bits/bit (zero hallucinations).
+  - **Real Prose (*Sherlock Holmes*) Non-Regression:** Internal val calibration honestly sets `rel_pos = 0.0, rel_neg = 0.0` (`2.5153 -> 2.5153`, zero false regression).
+
+### V3. Exact-Volume Sparse Bitnet `(1+d)` Causal Lightcone Discovery & Fixed Track-3 Simplex Volume Audit
+- **Sparse Bitnets (`sparse_bitnet.grow_net`) on Track-2 Worlds (`0.2–2.0 ms` per world!):**
+  - Exact lag recovery in **under 2 ms**: `FairCoin` (`[]`, `1.7ms`), `BiasedCoin` (`[]`, `2.0ms`), `Markov1` (`[1]`, `0.2ms`), `CA_Rule90` (`[10, 12]`, `1.2ms`, `OOS = 0.1964`), `Spatial2D_W7` (`[1, 7]`, `1.2ms`), **`Spatial3D_Majority` (`[1, 4, 16]`, `0.3ms`, `d_sp = 3`)**, **`Spatial3D_Ising` (`[1, 4, 16]`, `0.5ms`, `d_sp = 3`)**!
+  - **Honest Complementarity Boundary:** On non-Markovian `EvenProcess` (infinite Markov order, needs recurrent state bit $s_t$) and pure 3-body `Spatial3D_XOR3` (zero 1-body and zero 2-body marginals, beyond pairwise `pairs=True` search), `sparse_bitnet` honestly hits its finite-order/pairwise wall (`[1..8]` at `0.6801` and `[]` at `1.0000`) — cleanly distinguishing where Phase 1's recurrent bit-transducer DAGs + peer scrutiny remain indispensable.
+- **Fixed Track-3 Simplex Energy (`observer_genesis/spacetime_emergence.py`):** Removed the double-counted `+ vol_bits` bug and hardcoded 4-bit chunking caught in `INFOVOL_CHUNKING.md`. Verified `FairCoin` and `BiasedCoin(0.85)` now both discover `exact_vol_chunk = 1` and select **`bare_best_d = 1` (`24/24` evolution)** rather than hallucinating `d = 7`, while `Struct4Bit` and `Rule110+Even` discover `chunk = 4` (`bare_best_d = 7`) and Theorem 6.1 Pincer still locks `24/24` onto `d = 3 (D = 1+3)`.

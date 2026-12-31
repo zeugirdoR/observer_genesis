@@ -42,13 +42,13 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--a1-n", type=int, default=200, help="Number of GSM8K problems for A1")
     p.add_argument("--a1-k", type=int, default=8, help="Samples per problem for A1")
     p.add_argument("--a1-temps", type=str, default="1.0,1.4,1.8", help="Comma-separated temperatures for A1")
-    p.add_argument("--a1-max-tokens", type=int, default=384, help="Max new tokens for A1")
+    p.add_argument("--a1-max-tokens", type=int, default=768, help="Max new tokens for A1")
     p.add_argument("--a2-dev", type=int, default=80, help="Dev problems for A2 beta calibration")
     p.add_argument("--a2-test", type=int, default=160, help="Held-out test problems for A2 frozen eval")
     p.add_argument("--a2-k", type=int, default=32, help="Crowd size K for A2")
     p.add_argument("--a2-temp", type=float, default=1.35, help="Crowd sampling temperature for A2 GSM8K")
     p.add_argument("--a2-knaves-temp", type=float, default=1.05, help="Crowd sampling temperature for A2 Hard Knaves")
-    p.add_argument("--a2-max-tokens", type=int, default=384, help="Max new tokens for A2")
+    p.add_argument("--a2-max-tokens", type=int, default=768, help="Max new tokens for A2")
     p.add_argument("--problem-chunk", type=int, default=4, help="Problems batched together in A2")
     p.add_argument("--seed", type=int, default=2026, help="Master RNG seed")
     p.add_argument("--out", type=str, default="experiments/phase9a_results.json", help="Output JSON ledger path")
@@ -61,14 +61,14 @@ def _print_a1_table(a1: dict) -> None:
     print(f"SUMMARY — {a1['experiment']} (N={a1['n_problems']}, K={a1['k_samples']}, seed={a1['seed']})")
     print("=" * 124)
     print(
-        f"  {'Arm':26s} | {'pass@1':>7s} | {'SC@K':>7s} | {'pass@K':>7s} | {'ParseFail':>9s} | "
+        f"  {'Arm':26s} | {'pass@1':>7s} | {'SC@K':>7s} | {'pass@K':>7s} | {'ParseFail':>9s} | {'Trunc%':>7s} | "
         f"{'UniqAns':>7s} | {'AliveTok':>8s} | {'Extinct%':>8s} | {'GenTok':>9s}"
     )
-    print("  " + "-" * 116)
+    print("  " + "-" * 126)
     for name, s in a1["arms"].items():
         print(
             f"  {name:26s} | {100*s['pass_at_1']:6.1f}% | {100*s['sc_at_k']:6.1f}% | {100*s['pass_at_k']:6.1f}% | "
-            f"{100*s['parse_fail_rate']:8.1f}% | {s['mean_unique_valid']:7.2f} | "
+            f"{100*s['parse_fail_rate']:8.1f}% | {100*s.get('trunc_rate', 0.0):6.1f}% | {s['mean_unique_valid']:7.2f} | "
             f"{s['mean_alive_tokens']:8.1f} | {s['mean_extinct_pct']:7.3f}% | {s['gen_tokens']:9,d}"
         )
     print("\n  Key Paired McNemar p-values (TOI_nu0.50 vs baselines):")
