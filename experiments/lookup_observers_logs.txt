@@ -1,0 +1,412 @@
+### fb4_101.txt
+   asks about the word 2 back, finds its last appearance, reads 2 words after it: saves 1723 bits, right 57% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 1077 bits, right 63% of the time
+   asks about the word 4 back, finds its last but one appearance, reads 4 words after it: saves 933 bits, right 59% of the time
+   asks about the most surprising of the last 8 words, finds its last appearance, reads the most surprising of the 6 words before it: saves 533 bits, right 1% of the time
+   asks about the word 12 back, finds its last but one appearance, reads 14 words before it: saves 498 bits, right 2% of the time
+   asks about the word 9 back, finds its last appearance, reads 6 words before it: saves 475 bits, right 3% of the time
+   asks about the word 13 back, finds its last appearance, reads 12 words after it: saves 422 bits, right 1% of the time
+   asks about the word 5 back, finds its last but one appearance, reads 8 words after it: saves 344 bits, right 2% of the time
+   asks about the word 5 back, finds its last appearance, reads 5 words after it: saves 270 bits, right 51% of the time
+   asks about the word 4 back, finds its last appearance, reads 9 words after it: saves 242 bits, right 3% of the time
+   asks about the word 8 back, finds its last appearance, reads 6 words before it: saves 215 bits, right 2% of the time
+   asks about the word 9 back, finds its last appearance, reads 4 words after it: saves 149 bits, right 2% of the time
+   asks about the word 4 back, finds its last appearance, reads 4 words after it: saves 62 bits, right 55% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 8 bits, right 63% of the time
+   asks about the word 10 back, finds its last but one appearance, reads 7 words after it: saves 5 bits, right 1% of the time
+   asks about the word 6 back, finds its last but one appearance, reads 7 words after it: saves 0 bits, right 1% of the time
+seed 101 8bit: letters of 8 bits from bit 0, words cut at ' ?I' (tried: {'\n ",.?ABCEFGHIJLMNSTUVWj': 2203, '\n ?AI': 3667, '\nAIWh': 158, '\nAIh': 150, ' ?AI': 4077, ' ?I': 4258}), 16 observers joined, price 11.5 bits, 67 s
+  test stories 2026
+   FactBind_Far(~1.2KB)   slow model alone   61 of 128 = 47.7%   known names 51.6%, new names 43.8%   margin -0.7 bits
+   FactBind_Far(~1.2KB)   with lookups      115 of 128 = 89.8%   known names 100.0%, new names 79.7%   margin +24.0 bits
+   FactBind_Ultra(~2.2KB) slow model alone   63 of 128 = 49.2%   known names 51.6%, new names 46.9%   margin -0.0 bits
+   FactBind_Ultra(~2.2KB) with lookups      126 of 128 = 98.4%   known names 100.0%, new names 96.9%   margin +27.0 bits
+   unseen stories: slow model 0.0448, with lookups 0.0375 bits per letter   (85 s)
+  test stories 9203
+   FactBind_Far(~1.2KB)   slow model alone   66 of 128 = 51.6%   known names 59.4%, new names 43.8%   margin -3.7 bits
+   FactBind_Far(~1.2KB)   with lookups      117 of 128 = 91.4%   known names 100.0%, new names 82.8%   margin +23.5 bits
+   FactBind_Ultra(~2.2KB) slow model alone   67 of 128 = 52.3%   known names 45.3%, new names 59.4%   margin +5.0 bits
+   FactBind_Ultra(~2.2KB) with lookups      127 of 128 = 99.2%   known names 100.0%, new names 98.4%   margin +31.6 bits
+   unseen stories: slow model 0.0436, with lookups 0.0364 bits per letter   (82 s)
+   FactBind_Far(~1.2KB): the place costs 3.27 bits alone and 0.02 with lookups; right most often: about the word 5 back, finds its last but one appearance, reads 8 words after it (64 of 64); about the word 6 back, finds its last but one appearance, reads 7 words after it (0 of 64)
+   FactBind_Ultra(~2.2KB): the place costs 3.42 bits alone and 3.42 with lookups; right most often: about the word 6 back, finds its last but one appearance, reads 7 words after it (0 of 64); about the word 10 back, finds its last but one appearance, reads 7 words after it (0 of 64)
+
+
+### fb4_102.txt
+   asks about the word 4 back, finds its last appearance, reads 4 words after it: saves 2245 bits, right 55% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 1601 bits, right 63% of the time
+   asks about the word 2 back, finds its last appearance, reads 2 words after it: saves 613 bits, right 57% of the time
+   asks about the most surprising of the last 8 words, finds its last appearance, reads the most surprising of the 6 words before it: saves 552 bits, right 1% of the time
+   asks about the word 14 back, finds its last but one appearance, reads 7 words before it: saves 497 bits, right 2% of the time
+   asks about the word 13 back, finds its last appearance, reads 12 words after it: saves 460 bits, right 1% of the time
+   asks about the word 5 back, finds its last appearance, reads 5 words after it: saves 458 bits, right 51% of the time
+   asks about the word 13 back, finds its last appearance, reads 3 words before it: saves 455 bits, right 2% of the time
+   asks about the word 5 back, finds its last but one appearance, reads 8 words after it: saves 380 bits, right 2% of the time
+   asks about the word 4 back, finds its last appearance, reads 9 words after it: saves 274 bits, right 3% of the time
+   asks about the word 4 back, finds its last but one appearance, reads 4 words after it: saves 274 bits, right 59% of the time
+   asks about the word 8 back, finds its last appearance, reads 6 words before it: saves 211 bits, right 2% of the time
+   asks about the word 9 back, finds its last but one appearance, reads 3 words after it: saves 200 bits, right 2% of the time
+   asks about the word 12 back, finds its last but one appearance, reads 11 words after it: saves 14 bits, right 1% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 12 bits, right 63% of the time
+   asks about the word 3 back, finds its last but one appearance, reads 3 words after it: saves 6 bits, right 59% of the time
+seed 102 8bit: letters of 8 bits from bit 0, words cut at ' ?I' (tried: {'\n ",.?ABCEFGHIJLMNSTUVWhj': 532, '\n ?AIh': 792, '\nAIWh': 212, '\nAIh': 219, '\n ?AI': 4468, ' ?AI': 4921, ' ?I': 5004}), 16 observers joined, price 11.5 bits, 75 s
+  test stories 2026
+   FactBind_Far(~1.2KB)   slow model alone   54 of 128 = 42.2%   known names 45.3%, new names 39.1%   margin -2.1 bits
+   FactBind_Far(~1.2KB)   with lookups      115 of 128 = 89.8%   known names 100.0%, new names 79.7%   margin +29.7 bits
+   FactBind_Ultra(~2.2KB) slow model alone   71 of 128 = 55.5%   known names 56.2%, new names 54.7%   margin +1.4 bits
+   FactBind_Ultra(~2.2KB) with lookups      123 of 128 = 96.1%   known names 100.0%, new names 92.2%   margin +28.0 bits
+   unseen stories: slow model 0.0528, with lookups 0.0422 bits per letter   (88 s)
+  test stories 9203
+   FactBind_Far(~1.2KB)   slow model alone   58 of 128 = 45.3%   known names 56.2%, new names 34.4%   margin -5.4 bits
+   FactBind_Far(~1.2KB)   with lookups      114 of 128 = 89.1%   known names 100.0%, new names 78.1%   margin +27.8 bits
+   FactBind_Ultra(~2.2KB) slow model alone   63 of 128 = 49.2%   known names 37.5%, new names 60.9%   margin +6.8 bits
+   FactBind_Ultra(~2.2KB) with lookups      126 of 128 = 98.4%   known names 100.0%, new names 96.9%   margin +32.0 bits
+   unseen stories: slow model 0.0516, with lookups 0.0407 bits per letter   (88 s)
+   FactBind_Far(~1.2KB): the place costs 3.67 bits alone and 0.03 with lookups; right most often: about the word 5 back, finds its last but one appearance, reads 8 words after it (64 of 64); about the word 3 back, finds its last but one appearance, reads 3 words after it (0 of 64)
+   FactBind_Ultra(~2.2KB): the place costs 4.40 bits alone and 4.41 with lookups; right most often: about the word 3 back, finds its last but one appearance, reads 3 words after it (0 of 64); about the word 1 back, finds its last appearance, reads 1 words after it (0 of 64)
+
+
+### fb4_103.txt
+   asks about the word 4 back, finds its last appearance, reads 4 words after it: saves 1567 bits, right 55% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 1140 bits, right 63% of the time
+   asks about the most surprising of the last 8 words, finds its last appearance, reads the most surprising of the 6 words before it: saves 543 bits, right 0% of the time
+   asks about the word 10 back, finds its last appearance, reads 6 words before it: saves 472 bits, right 2% of the time
+   asks about the word 14 back, finds its last appearance, reads 3 words before it: saves 448 bits, right 1% of the time
+   asks about the word 13 back, finds its last but one appearance, reads 3 words after it: saves 446 bits, right 2% of the time
+   asks about the word 2 back, finds its last appearance, reads 2 words after it: saves 418 bits, right 57% of the time
+   asks about the word 5 back, finds its last but one appearance, reads 8 words after it: saves 361 bits, right 1% of the time
+   asks about the word 5 back, finds its last appearance, reads 5 words after it: saves 248 bits, right 52% of the time
+   asks about the word 4 back, finds its last appearance, reads 9 words after it: saves 218 bits, right 2% of the time
+   asks about the word 12 back, finds its last appearance, reads 3 words after it: saves 210 bits, right 2% of the time
+   asks about the word 4 back, finds its last appearance, reads 5 words before it: saves 170 bits, right 2% of the time
+   asks about the word 4 back, finds its last but one appearance, reads 4 words after it: saves 62 bits, right 60% of the time
+   asks about the word 6 back, finds its last but one appearance, reads 10 words before it: saves 2 bits, right 2% of the time
+seed 103 8bit: letters of 8 bits from bit 0, words cut at '\n ?' (tried: {'\n ",.?ABCEFGHIJLMNSTUVWj': 2163, '\n .?': 2702, '".?Wh': 96, '".h': 115, '\n ?': 3716}), 14 observers joined, price 11.5 bits, 62 s
+  test stories 2026
+   FactBind_Far(~1.2KB)   slow model alone   61 of 128 = 47.7%   known names 51.6%, new names 43.8%   margin -1.3 bits
+   FactBind_Far(~1.2KB)   with lookups      121 of 128 = 94.5%   known names 100.0%, new names 89.1%   margin +32.8 bits
+   FactBind_Ultra(~2.2KB) slow model alone   73 of 128 = 57.0%   known names 60.9%, new names 53.1%   margin +1.6 bits
+   FactBind_Ultra(~2.2KB) with lookups      111 of 128 = 86.7%   known names 100.0%, new names 73.4%   margin +18.9 bits
+   unseen stories: slow model 0.0456, with lookups 0.0414 bits per letter   (79 s)
+  test stories 9203
+   FactBind_Far(~1.2KB)   slow model alone   51 of 128 = 39.8%   known names 42.2%, new names 37.5%   margin -3.8 bits
+   FactBind_Far(~1.2KB)   with lookups      121 of 128 = 94.5%   known names 100.0%, new names 89.1%   margin +29.7 bits
+   FactBind_Ultra(~2.2KB) slow model alone   75 of 128 = 58.6%   known names 54.7%, new names 62.5%   margin +5.5 bits
+   FactBind_Ultra(~2.2KB) with lookups      118 of 128 = 92.2%   known names 100.0%, new names 84.4%   margin +22.2 bits
+   unseen stories: slow model 0.0440, with lookups 0.0405 bits per letter   (78 s)
+   FactBind_Far(~1.2KB): the place costs 3.12 bits alone and 0.05 with lookups; right most often: about the word 5 back, finds its last but one appearance, reads 8 words after it (64 of 64); about the word 6 back, finds its last but one appearance, reads 10 words before it (0 of 64)
+   FactBind_Ultra(~2.2KB): the place costs 3.51 bits alone and 3.52 with lookups; right most often: about the word 6 back, finds its last but one appearance, reads 10 words before it (0 of 64); about the word 4 back, finds its last but one appearance, reads 4 words after it (0 of 64)
+
+
+### fb4_104.txt
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 1884 bits, right 63% of the time
+   asks about the word 4 back, finds its last but one appearance, reads 4 words after it: saves 1204 bits, right 59% of the time
+   asks about the word 2 back, finds its last appearance, reads 2 words after it: saves 729 bits, right 57% of the time
+   asks about the most surprising of the last 8 words, finds its last appearance, reads the most surprising of the 6 words before it: saves 550 bits, right 1% of the time
+   asks about the word 12 back, finds its last but one appearance, reads 14 words before it: saves 498 bits, right 2% of the time
+   asks about the word 9 back, finds its last appearance, reads 6 words before it: saves 478 bits, right 3% of the time
+   asks about the word 13 back, finds its last but one appearance, reads 3 words after it: saves 425 bits, right 2% of the time
+   asks about the word 5 back, finds its last but one appearance, reads 8 words after it: saves 366 bits, right 2% of the time
+   asks about the word 5 back, finds its last appearance, reads 5 words after it: saves 230 bits, right 51% of the time
+   asks about the word 4 back, finds its last appearance, reads 9 words after it: saves 217 bits, right 3% of the time
+   asks about the word 9 back, finds its last appearance, reads 4 words after it: saves 180 bits, right 2% of the time
+   asks about the word 8 back, finds its last appearance, reads 6 words before it: saves 164 bits, right 2% of the time
+   asks about the word 4 back, finds its last appearance, reads 4 words after it: saves 26 bits, right 55% of the time
+   asks about the word 5 back, finds its last but one appearance, reads 7 words after it: saves 8 bits, right 0% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 5 bits, right 63% of the time
+seed 104 8bit: letters of 8 bits from bit 0, words cut at ' ?' (tried: {'\n ",.?ABCEFGHIJLMNSTUVWj': 2198, '\n ?': 3771, '".?Wh': 155, '".h': 181, ' ?': 4360}), 15 observers joined, price 11.5 bits, 57 s
+  test stories 2026
+   FactBind_Far(~1.2KB)   slow model alone   55 of 128 = 43.0%   known names 48.4%, new names 37.5%   margin -1.4 bits
+   FactBind_Far(~1.2KB)   with lookups      115 of 128 = 89.8%   known names 100.0%, new names 79.7%   margin +22.4 bits
+   FactBind_Ultra(~2.2KB) slow model alone   72 of 128 = 56.2%   known names 54.7%, new names 57.8%   margin +1.0 bits
+   FactBind_Ultra(~2.2KB) with lookups      126 of 128 = 98.4%   known names 100.0%, new names 96.9%   margin +27.2 bits
+   unseen stories: slow model 0.0466, with lookups 0.0396 bits per letter   (72 s)
+  test stories 9203
+   FactBind_Far(~1.2KB)   slow model alone   54 of 128 = 42.2%   known names 46.9%, new names 37.5%   margin -4.4 bits
+   FactBind_Far(~1.2KB)   with lookups      115 of 128 = 89.8%   known names 100.0%, new names 79.7%   margin +21.9 bits
+   FactBind_Ultra(~2.2KB) slow model alone   70 of 128 = 54.7%   known names 48.4%, new names 60.9%   margin +5.4 bits
+   FactBind_Ultra(~2.2KB) with lookups      127 of 128 = 99.2%   known names 100.0%, new names 98.4%   margin +31.4 bits
+   unseen stories: slow model 0.0458, with lookups 0.0386 bits per letter   (72 s)
+   FactBind_Far(~1.2KB): the place costs 3.44 bits alone and 0.03 with lookups; right most often: about the word 5 back, finds its last but one appearance, reads 8 words after it (64 of 64); about the word 1 back, finds its last appearance, reads 1 words after it (0 of 64)
+   FactBind_Ultra(~2.2KB): the place costs 3.47 bits alone and 3.47 with lookups; right most often: about the word 1 back, finds its last appearance, reads 1 words after it (0 of 64); about the word 5 back, finds its last but one appearance, reads 7 words after it (0 of 64)
+
+
+### fb4_105.txt
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 1806 bits, right 63% of the time
+   asks about the word 4 back, finds its last appearance, reads 4 words after it: saves 1249 bits, right 55% of the time
+   asks about the word 2 back, finds its last appearance, reads 2 words after it: saves 627 bits, right 57% of the time
+   asks about the most surprising of the last 8 words, finds its last appearance, reads the most surprising of the 6 words before it: saves 593 bits, right 0% of the time
+   asks about the word 12 back, finds its last but one appearance, reads 14 words before it: saves 486 bits, right 2% of the time
+   asks about the word 9 back, finds its last appearance, reads 6 words before it: saves 471 bits, right 3% of the time
+   asks about the word 13 back, finds its last but one appearance, reads 3 words after it: saves 455 bits, right 2% of the time
+   asks about the word 5 back, finds its last but one appearance, reads 8 words after it: saves 346 bits, right 2% of the time
+   asks about the word 5 back, finds its last appearance, reads 5 words after it: saves 272 bits, right 52% of the time
+   asks about the word 6 back, finds its last appearance, reads 9 words before it: saves 237 bits, right 4% of the time
+   asks about the word 8 back, finds its last appearance, reads 6 words before it: saves 178 bits, right 2% of the time
+   asks about the word 9 back, finds its last appearance, reads 4 words after it: saves 178 bits, right 2% of the time
+   asks about the word 4 back, finds its last but one appearance, reads 4 words after it: saves 140 bits, right 59% of the time
+   asks about the word 5 back, finds its last but one appearance, reads 7 words after it: saves 41 bits, right 0% of the time
+   asks about the word 5 back, finds its last but one appearance, reads 10 words before it: saves 31 bits, right 3% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 10 bits, right 63% of the time
+seed 105 8bit: letters of 8 bits from bit 0, words cut at ' ?' (tried: {'\n ",.?ABCEFGHIJLMNSTUVWj': 2320, '\n .?': 2673, '\n.Wh': 150, '\n.h': 151, '\n ?': 3782, ' ?': 4267}), 16 observers joined, price 11.5 bits, 63 s
+  test stories 2026
+   FactBind_Far(~1.2KB)   slow model alone   63 of 128 = 49.2%   known names 57.8%, new names 40.6%   margin -1.4 bits
+   FactBind_Far(~1.2KB)   with lookups      116 of 128 = 90.6%   known names 100.0%, new names 81.2%   margin +22.1 bits
+   FactBind_Ultra(~2.2KB) slow model alone   62 of 128 = 48.4%   known names 45.3%, new names 51.6%   margin +0.9 bits
+   FactBind_Ultra(~2.2KB) with lookups      124 of 128 = 96.9%   known names 100.0%, new names 93.8%   margin +27.0 bits
+   unseen stories: slow model 0.0457, with lookups 0.0381 bits per letter   (78 s)
+  test stories 9203
+   FactBind_Far(~1.2KB)   slow model alone   57 of 128 = 44.5%   known names 51.6%, new names 37.5%   margin -4.8 bits
+   FactBind_Far(~1.2KB)   with lookups      115 of 128 = 89.8%   known names 100.0%, new names 79.7%   margin +21.8 bits
+   FactBind_Ultra(~2.2KB) slow model alone   77 of 128 = 60.2%   known names 57.8%, new names 62.5%   margin +6.2 bits
+   FactBind_Ultra(~2.2KB) with lookups      126 of 128 = 98.4%   known names 100.0%, new names 96.9%   margin +31.3 bits
+   unseen stories: slow model 0.0453, with lookups 0.0378 bits per letter   (79 s)
+   FactBind_Far(~1.2KB): the place costs 3.30 bits alone and 0.02 with lookups; right most often: about the word 5 back, finds its last but one appearance, reads 8 words after it (64 of 64); about the word 1 back, finds its last appearance, reads 1 words after it (0 of 64)
+   FactBind_Ultra(~2.2KB): the place costs 3.40 bits alone and 3.41 with lookups; right most often: about the word 1 back, finds its last appearance, reads 1 words after it (0 of 64); about the word 5 back, finds its last but one appearance, reads 10 words before it (0 of 64)
+
+
+### fc_0_aesop.txt
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 776 bits, right 7% of the time
+   asks about the word 1 back, finds its last but one appearance, reads 1 words after it: saves 235 bits, right 6% of the time
+   asks about the word 2 back, finds its last appearance, reads 2 words after it: saves 147 bits, right 3% of the time
+   asks about the word 2 back, finds its last but one appearance, reads 2 words after it: saves 87 bits, right 3% of the time
+   asks about the most surprising of the last 4 words, finds its last appearance, reads the most surprising of the 6 words after it: saves 58 bits, right 0% of the time
+   asks about the word 1 back, finds its last appearance, reads the second most surprising of the 12 words before it: saves 56 bits, right 0% of the time
+   asks about the word 1 back, finds its last but one appearance, reads the second most surprising of the 6 words before it: saves 38 bits, right 0% of the time
+   asks about the word 4 back, finds its last appearance, reads the second most surprising of the 12 words before it: saves 37 bits, right 0% of the time
+   asks about the word 3 back, finds its last appearance, reads the most surprising of the 6 words before it: saves 31 bits, right 0% of the time
+   asks about the word 10 back, finds its last appearance, reads the most surprising of the 12 words before it: saves 27 bits, right 0% of the time
+   asks about the word 5 back, finds its last appearance, reads the most surprising of the 6 words before it: saves 27 bits, right 0% of the time
+   asks about the word 13 back, finds its last but one appearance, reads the most surprising of the 6 words before it: saves 25 bits, right 0% of the time
+   asks about the second most surprising of the last 16 words, finds its last but one appearance, reads the second most surprising of the 6 words after it: saves 22 bits, right 0% of the time
+   asks about the word 8 back, finds its last appearance, reads the most surprising of the 12 words before it: saves 17 bits, right 0% of the time
+   asks about the word 5 back, finds its last appearance, reads the most surprising of the 6 words after it: saves 16 bits, right 0% of the time
+   asks about the word 11 back, finds its last but one appearance, reads the most surprising of the 6 words after it: saves 16 bits, right 0% of the time
+Aesop: words cut at ' "(),-.:;?Q', observers 2.1890 bits per letter, with 16 lookups, price paid, 2.1785
+
+
+### fc_0_random.txt
+coin flips: structure found: False, letters of 1 bits, 0 lookups
+
+
+### fc_101_7bit.txt
+   asks about the word 2 back, finds its last appearance, reads 2 words after it: saves 1723 bits, right 57% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 1077 bits, right 63% of the time
+   asks about the word 4 back, finds its last but one appearance, reads 4 words after it: saves 933 bits, right 59% of the time
+   asks about the most surprising of the last 8 words, finds its last appearance, reads the most surprising of the 6 words before it: saves 533 bits, right 1% of the time
+   asks about the word 12 back, finds its last but one appearance, reads 14 words before it: saves 498 bits, right 2% of the time
+   asks about the word 9 back, finds its last appearance, reads 6 words before it: saves 475 bits, right 3% of the time
+   asks about the word 13 back, finds its last appearance, reads 12 words after it: saves 422 bits, right 1% of the time
+   asks about the word 5 back, finds its last but one appearance, reads 8 words after it: saves 344 bits, right 2% of the time
+   asks about the word 5 back, finds its last appearance, reads 5 words after it: saves 270 bits, right 51% of the time
+   asks about the word 4 back, finds its last appearance, reads 9 words after it: saves 242 bits, right 3% of the time
+   asks about the word 8 back, finds its last appearance, reads 6 words before it: saves 215 bits, right 2% of the time
+   asks about the word 9 back, finds its last appearance, reads 4 words after it: saves 149 bits, right 2% of the time
+   asks about the word 4 back, finds its last appearance, reads 4 words after it: saves 62 bits, right 55% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 8 bits, right 63% of the time
+   asks about the word 10 back, finds its last but one appearance, reads 7 words after it: saves 5 bits, right 1% of the time
+   asks about the word 6 back, finds its last but one appearance, reads 7 words after it: saves 0 bits, right 1% of the time
+seed 101 7bit: letters of 7 bits from bit 3, words cut at ' ?I' (tried: {'\n ",.?ABCEFGHIJLMNSTUVWj': 2203, '\n ?AI': 3666, '\nAIWh': 158, '\nAIh': 150, ' ?AI': 4077, ' ?I': 4258}), 16 observers joined, price 11.5 bits, 64 s
+  test stories 9203
+   FactBind_Far(~1.2KB)   slow model alone   66 of 128 = 51.6%   known names 59.4%, new names 43.8%   margin -3.7 bits
+   FactBind_Far(~1.2KB)   with lookups      117 of 128 = 91.4%   known names 100.0%, new names 82.8%   margin +23.5 bits
+   FactBind_Ultra(~2.2KB) slow model alone   67 of 128 = 52.3%   known names 45.3%, new names 59.4%   margin +5.0 bits
+   FactBind_Ultra(~2.2KB) with lookups      127 of 128 = 99.2%   known names 100.0%, new names 98.4%   margin +31.6 bits
+   unseen stories: slow model 0.0436, with lookups 0.0364 bits per letter   (74 s)
+
+
+### fc_101_onlylast.txt
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 1748 bits, right 63% of the time
+   asks about the word 1 back, finds its last but one appearance, reads the most surprising of the 12 words after it: saves 15 bits, right 3% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 8 bits, right 63% of the time
+   asks about the word 1 back, finds its last but one appearance, reads 7 words before it: saves 1 bits, right 3% of the time
+seed 101 onlylast: letters of 8 bits from bit 0, words cut at ' ?' (tried: {'\n ",.?ABCEFGHIJLMNSTUVWj': 53, '\n ?AI': 1294, '\nAIWh': 63, '\nAIh': 63, ' ?AI': 1612, ' ?I': 1729, ' ?': 1766}), 4 observers joined, price 7.2 bits, 9 s
+  test stories 9203
+   FactBind_Far(~1.2KB)   slow model alone   66 of 128 = 51.6%   known names 59.4%, new names 43.8%   margin -3.7 bits
+   FactBind_Far(~1.2KB)   with lookups       54 of 128 = 42.2%   known names 59.4%, new names 25.0%   margin -8.7 bits
+   FactBind_Ultra(~2.2KB) slow model alone   67 of 128 = 52.3%   known names 45.3%, new names 59.4%   margin +5.0 bits
+   FactBind_Ultra(~2.2KB) with lookups       69 of 128 = 53.9%   known names 45.3%, new names 62.5%   margin +4.4 bits
+   unseen stories: slow model 0.0447, with lookups 0.0458 bits per letter   (38 s)
+
+
+### fc_101_shuffled.txt
+   asks about the word 14 back, finds its last appearance, reads the most surprising of the 12 words after it: saves 82 bits, right 0% of the time
+   asks about the word 9 back, finds its last appearance, reads 10 words after it: saves 4 bits, right 2% of the time
+   asks about the word 4 back, finds its last but one appearance, reads 5 words after it: saves 2 bits, right 2% of the time
+seed 101 shuffled: letters of 8 bits from bit 0, words cut at ' ?' (tried: {' ",?EFGHJMSTVj': 69, ' ?': 87}), 3 observers joined, price 11.5 bits, 41 s
+  test stories 9203
+   FactBind_Far(~1.2KB)   slow model alone   58 of 128 = 45.3%   known names 53.1%, new names 37.5%   margin -6.0 bits
+   FactBind_Far(~1.2KB)   with lookups       58 of 128 = 45.3%   known names 53.1%, new names 37.5%   margin -6.0 bits
+   FactBind_Ultra(~2.2KB) slow model alone   64 of 128 = 50.0%   known names 39.1%, new names 60.9%   margin +5.5 bits
+   FactBind_Ultra(~2.2KB) with lookups       64 of 128 = 50.0%   known names 39.1%, new names 60.9%   margin +5.2 bits
+   unseen stories: slow model 1.2428, with lookups 1.2429 bits per letter   (55 s)
+
+
+### fc_101_varied.txt
+   asks about the word 4 back, finds its last appearance, reads 4 words after it: saves 1855 bits, right 52% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 1200 bits, right 63% of the time
+   asks about the word 8 back, finds its last appearance, reads 6 words before it: saves 470 bits, right 2% of the time
+   asks about the word 4 back, finds its last appearance, reads 5 words before it: saves 470 bits, right 2% of the time
+   asks about the word 4 back, finds its last but one appearance, reads 4 words after it: saves 446 bits, right 56% of the time
+   asks about the word 5 back, finds its last appearance, reads 5 words after it: saves 278 bits, right 50% of the time
+   asks about the word 3 back, finds its last but one appearance, reads the most surprising of the 6 words after it: saves 93 bits, right 8% of the time
+   asks about the word 4 back, finds its last appearance, reads the most surprising of the 6 words after it: saves 70 bits, right 8% of the time
+   asks about the word 10 back, finds its last appearance, reads the most surprising of the 12 words before it: saves 61 bits, right 0% of the time
+   asks about the word 5 back, finds its last appearance, reads the most surprising of the 6 words after it: saves 52 bits, right 8% of the time
+   asks about the word 2 back, finds its last appearance, reads 2 words after it: saves 50 bits, right 55% of the time
+   asks about the word 4 back, finds its last but one appearance, reads the most surprising of the 6 words after it: saves 41 bits, right 9% of the time
+   asks about the word 10 back, finds its last appearance, reads the second most surprising of the 12 words before it: saves 39 bits, right 0% of the time
+   asks about the word 4 back, finds its last but one appearance, reads the second most surprising of the 6 words after it: saves 38 bits, right 12% of the time
+   asks about the word 14 back, finds its last but one appearance, reads 4 words after it: saves 26 bits, right 2% of the time
+   asks about the word 2 back, finds its last appearance, reads 5 words after it: saves 26 bits, right 2% of the time
+seed 101 varied: letters of 8 bits from bit 0, words cut at '\n ?EGJ' (tried: {'\n ",.?ABCEFGHIJLMNSTUVWhj': 290, '\n .?EGJh': 337, '\n.EGJVWh': 177, '\n.EGJVh': 178, '\n .?EGJ': 3031, '\n ?EGJ': 3988}), 16 observers joined, price 11.5 bits, 69 s
+  test stories 9203
+   FactBind_Far(~1.2KB)   slow model alone   64 of 128 = 50.0%   known names 62.5%, new names 37.5%   margin -4.4 bits
+   FactBind_Far(~1.2KB)   with lookups       64 of 128 = 50.0%   known names 100.0%, new names 0.0%   margin -19.6 bits
+   FactBind_Ultra(~2.2KB) slow model alone   70 of 128 = 54.7%   known names 50.0%, new names 59.4%   margin +6.9 bits
+   FactBind_Ultra(~2.2KB) with lookups       76 of 128 = 59.4%   known names 53.1%, new names 65.6%   margin +10.4 bits
+   unseen stories: slow model 0.0611, with lookups 0.0520 bits per letter   (80 s)
+
+
+### fc_101_variedtest.txt
+   asks about the word 2 back, finds its last appearance, reads 2 words after it: saves 1723 bits, right 57% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 1077 bits, right 63% of the time
+   asks about the word 4 back, finds its last but one appearance, reads 4 words after it: saves 933 bits, right 59% of the time
+   asks about the most surprising of the last 8 words, finds its last appearance, reads the most surprising of the 6 words before it: saves 533 bits, right 1% of the time
+   asks about the word 12 back, finds its last but one appearance, reads 14 words before it: saves 498 bits, right 2% of the time
+   asks about the word 9 back, finds its last appearance, reads 6 words before it: saves 475 bits, right 3% of the time
+   asks about the word 13 back, finds its last appearance, reads 12 words after it: saves 422 bits, right 1% of the time
+   asks about the word 5 back, finds its last but one appearance, reads 8 words after it: saves 344 bits, right 2% of the time
+   asks about the word 5 back, finds its last appearance, reads 5 words after it: saves 270 bits, right 51% of the time
+   asks about the word 4 back, finds its last appearance, reads 9 words after it: saves 242 bits, right 3% of the time
+   asks about the word 8 back, finds its last appearance, reads 6 words before it: saves 215 bits, right 2% of the time
+   asks about the word 9 back, finds its last appearance, reads 4 words after it: saves 149 bits, right 2% of the time
+   asks about the word 4 back, finds its last appearance, reads 4 words after it: saves 62 bits, right 55% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 8 bits, right 63% of the time
+   asks about the word 10 back, finds its last but one appearance, reads 7 words after it: saves 5 bits, right 1% of the time
+   asks about the word 6 back, finds its last but one appearance, reads 7 words after it: saves 0 bits, right 1% of the time
+seed 101 variedtest: letters of 8 bits from bit 0, words cut at ' ?I' (tried: {'\n ",.?ABCEFGHIJLMNSTUVWj': 2203, '\n ?AI': 3667, '\nAIWh': 158, '\nAIh': 150, ' ?AI': 4077, ' ?I': 4258}), 16 observers joined, price 11.5 bits, 62 s
+  test stories 9203
+   FactBind_Far(~1.2KB)   slow model alone   66 of 128 = 51.6%   known names 59.4%, new names 43.8%   margin -3.7 bits
+   FactBind_Far(~1.2KB)   with lookups       85 of 128 = 66.4%   known names 100.0%, new names 32.8%   margin -6.4 bits
+   FactBind_Ultra(~2.2KB) slow model alone   68 of 128 = 53.1%   known names 46.9%, new names 59.4%   margin +5.1 bits
+   FactBind_Ultra(~2.2KB) with lookups       89 of 128 = 69.5%   known names 64.1%, new names 75.0%   margin +13.4 bits
+   unseen stories: slow model 0.0436, with lookups 0.0364 bits per letter   (74 s)
+
+
+### fd_101_balanced.txt
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 1676 bits, right 63% of the time
+   asks about the word 4 back, finds its last but one appearance, reads 4 words after it: saves 1224 bits, right 59% of the time
+   asks about the word 2 back, finds its last appearance, reads 2 words after it: saves 759 bits, right 57% of the time
+   asks about the word 8 back, finds its last appearance, reads the most surprising of the 6 words before it: saves 613 bits, right 1% of the time
+   asks about the word 4 back, finds its last appearance, reads 3 words after it: saves 348 bits, right 1% of the time
+   asks about the word 5 back, finds its last appearance, reads 5 words after it: saves 283 bits, right 51% of the time
+   asks about the word 9 back, finds its last but one appearance, reads the most surprising of the 6 words after it: saves 232 bits, right 0% of the time
+   asks about the word 14 back, finds its last but one appearance, reads 7 words before it: saves 158 bits, right 2% of the time
+   asks about the word 3 back, finds its last appearance, reads 13 words after it: saves 120 bits, right 2% of the time
+   asks about the word 2 back, finds its last appearance, reads 2 words before it: saves 119 bits, right 2% of the time
+   asks about the word 6 back, finds its last appearance, reads 9 words before it: saves 61 bits, right 4% of the time
+   asks about the word 13 back, finds its last appearance, reads 9 words after it: saves 58 bits, right 2% of the time
+   asks about the word 5 back, finds its last appearance, reads 4 words after it: saves 58 bits, right 1% of the time
+   asks about the word 4 back, finds its last appearance, reads 4 words after it: saves 29 bits, right 55% of the time
+   asks about the word 9 back, finds its last appearance, reads 14 words after it: saves 22 bits, right 1% of the time
+   asks about the word 13 back, finds its last but one appearance, reads the most surprising of the 6 words after it: saves 16 bits, right 0% of the time
+words cut at ' ?'
+   far    slow model alone   59 of 128 = 46.1%   known names 43.8% (about the first person 57.6%, the second 29.0%), new names 48.4%   margin -0.3 bits
+   far    with lookups       97 of 128 = 75.8%   known names 78.1% (about the first person 75.8%, the second 80.6%), new names 73.4%   margin +19.6 bits
+   ultra  slow model alone   75 of 128 = 58.6%   known names 62.5% (about the first person 66.7%, the second 57.1%), new names 54.7%   margin +3.2 bits
+   ultra  with lookups      107 of 128 = 83.6%   known names 87.5% (about the first person 91.7%, the second 82.1%), new names 79.7%   margin +17.9 bits
+seed 101 balanced (62 s)
+
+
+### fd_101_balancedtest.txt
+   asks about the word 2 back, finds its last appearance, reads 2 words after it: saves 1723 bits, right 57% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 1077 bits, right 63% of the time
+   asks about the word 4 back, finds its last but one appearance, reads 4 words after it: saves 933 bits, right 59% of the time
+   asks about the most surprising of the last 8 words, finds its last appearance, reads the most surprising of the 6 words before it: saves 533 bits, right 1% of the time
+   asks about the word 12 back, finds its last but one appearance, reads 14 words before it: saves 498 bits, right 2% of the time
+   asks about the word 9 back, finds its last appearance, reads 6 words before it: saves 475 bits, right 3% of the time
+   asks about the word 13 back, finds its last appearance, reads 12 words after it: saves 422 bits, right 1% of the time
+   asks about the word 5 back, finds its last but one appearance, reads 8 words after it: saves 344 bits, right 2% of the time
+   asks about the word 5 back, finds its last appearance, reads 5 words after it: saves 270 bits, right 51% of the time
+   asks about the word 4 back, finds its last appearance, reads 9 words after it: saves 242 bits, right 3% of the time
+   asks about the word 8 back, finds its last appearance, reads 6 words before it: saves 215 bits, right 2% of the time
+   asks about the word 9 back, finds its last appearance, reads 4 words after it: saves 149 bits, right 2% of the time
+   asks about the word 4 back, finds its last appearance, reads 4 words after it: saves 62 bits, right 55% of the time
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 8 bits, right 63% of the time
+   asks about the word 10 back, finds its last but one appearance, reads 7 words after it: saves 5 bits, right 1% of the time
+   asks about the word 6 back, finds its last but one appearance, reads 7 words after it: saves 0 bits, right 1% of the time
+words cut at ' ?I'
+   far    slow model alone   65 of 128 = 50.8%   known names 51.6% (about the first person 60.6%, the second 41.9%), new names 50.0%   margin -0.3 bits
+   far    with lookups       80 of 128 = 62.5%   known names 67.2% (about the first person 78.8%, the second 54.8%), new names 57.8%   margin +8.4 bits
+   ultra  slow model alone   69 of 128 = 53.9%   known names 53.1% (about the first person 55.6%, the second 50.0%), new names 54.7%   margin +2.7 bits
+   ultra  with lookups       94 of 128 = 73.4%   known names 64.1% (about the first person 61.1%, the second 67.9%), new names 82.8%   margin +18.6 bits
+seed 101 balancedtest (68 s)
+
+
+### fd_101_handmade.txt
+   far    hand-made memory  107 of 128 = 83.6%   known names 87.5% (about the first person 87.9%, the second 87.1%), new names 79.7%   margin +18.3 bits
+   ultra  hand-made memory  106 of 128 = 82.8%   known names 84.4% (about the first person 86.1%, the second 82.1%), new names 81.2%   margin +21.6 bits
+seed 101 handmade (9 s)
+
+
+### fd_102_balanced.txt
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 1872 bits, right 63% of the time
+   asks about the word 4 back, finds its last appearance, reads 4 words after it: saves 1273 bits, right 55% of the time
+   asks about the word 2 back, finds its last appearance, reads 2 words after it: saves 576 bits, right 57% of the time
+   asks about the word 8 back, finds its last appearance, reads the most surprising of the 6 words before it: saves 554 bits, right 0% of the time
+   asks about the word 4 back, finds its last appearance, reads 3 words after it: saves 386 bits, right 1% of the time
+   asks about the word 5 back, finds its last appearance, reads 5 words after it: saves 278 bits, right 51% of the time
+   asks about the word 14 back, finds its last but one appearance, reads 7 words before it: saves 216 bits, right 2% of the time
+   asks about the word 9 back, finds its last but one appearance, reads the most surprising of the 6 words after it: saves 209 bits, right 0% of the time
+   asks about the word 13 back, finds its last appearance, reads 9 words after it: saves 171 bits, right 2% of the time
+   asks about the word 4 back, finds its last but one appearance, reads 4 words after it: saves 137 bits, right 59% of the time
+   asks about the word 2 back, finds its last appearance, reads 2 words before it: saves 114 bits, right 2% of the time
+   asks about the word 4 back, finds its last appearance, reads the most surprising of the 6 words before it: saves 77 bits, right 0% of the time
+   asks about the word 5 back, finds its last appearance, reads 4 words after it: saves 60 bits, right 1% of the time
+   asks about the word 13 back, finds its last but one appearance, reads 3 words after it: saves 55 bits, right 2% of the time
+   asks about the most surprising of the last 4 words, finds its last appearance, reads the most surprising of the 12 words after it: saves 34 bits, right 6% of the time
+   asks about the word 4 back, finds its last but one appearance, reads the most surprising of the 6 words before it: saves 25 bits, right 0% of the time
+words cut at ' ?'
+   far    slow model alone   63 of 128 = 49.2%   known names 46.9% (about the first person 57.6%, the second 35.5%), new names 51.6%   margin -0.2 bits
+   far    with lookups       87 of 128 = 68.0%   known names 73.4% (about the first person 75.8%, the second 71.0%), new names 62.5%   margin +15.8 bits
+   ultra  slow model alone   80 of 128 = 62.5%   known names 68.8% (about the first person 83.3%, the second 50.0%), new names 56.2%   margin +2.4 bits
+   ultra  with lookups      110 of 128 = 85.9%   known names 90.6% (about the first person 97.2%, the second 82.1%), new names 81.2%   margin +20.8 bits
+seed 102 balanced (68 s)
+
+
+### fd_102_handmade.txt
+   far    hand-made memory  116 of 128 = 90.6%   known names 93.8% (about the first person 93.9%, the second 93.5%), new names 87.5%   margin +24.7 bits
+   ultra  hand-made memory  109 of 128 = 85.2%   known names 82.8% (about the first person 86.1%, the second 78.6%), new names 87.5%   margin +27.7 bits
+seed 102 handmade (7 s)
+
+
+### fd_103_balanced.txt
+   asks about the word 1 back, finds its last appearance, reads 1 words after it: saves 1746 bits, right 63% of the time
+   asks about the word 4 back, finds its last appearance, reads 4 words after it: saves 1191 bits, right 55% of the time
+   asks about the word 8 back, finds its last appearance, reads the most surprising of the 6 words before it: saves 664 bits, right 1% of the time
+   asks about the word 2 back, finds its last appearance, reads 2 words after it: saves 588 bits, right 57% of the time
+   asks about the word 4 back, finds its last appearance, reads 3 words after it: saves 321 bits, right 1% of the time
+   asks about the word 5 back, finds its last appearance, reads 5 words after it: saves 303 bits, right 51% of the time
+   asks about the word 2 back, finds its last appearance, reads 2 words before it: saves 204 bits, right 2% of the time
+   asks about the word 9 back, finds its last appearance, reads the most surprising of the 12 words after it: saves 170 bits, right 3% of the time
+   asks about the word 13 back, finds its last but one appearance, reads the most surprising of the 6 words after it: saves 162 bits, right 0% of the time
+   asks about the word 14 back, finds its last but one appearance, reads 7 words before it: saves 136 bits, right 2% of the time
+   asks about the word 4 back, finds its last but one appearance, reads 4 words after it: saves 117 bits, right 59% of the time
+   asks about the word 13 back, finds its last appearance, reads 9 words after it: saves 52 bits, right 2% of the time
+   asks about the word 4 back, finds its last appearance, reads the most surprising of the 6 words before it: saves 50 bits, right 0% of the time
+   asks about the word 4 back, finds its last appearance, reads 8 words after it: saves 47 bits, right 2% of the time
+   asks about the word 6 back, finds its last appearance, reads 9 words before it: saves 40 bits, right 4% of the time
+   asks about the word 5 back, finds its last appearance, reads 4 words after it: saves 38 bits, right 1% of the time
+words cut at ' ?'
+   far    slow model alone   62 of 128 = 48.4%   known names 45.3% (about the first person 42.4%, the second 48.4%), new names 51.6%   margin +0.3 bits
+   far    with lookups       82 of 128 = 64.1%   known names 67.2% (about the first person 66.7%, the second 67.7%), new names 60.9%   margin +20.2 bits
+   ultra  slow model alone   70 of 128 = 54.7%   known names 54.7% (about the first person 52.8%, the second 57.1%), new names 54.7%   margin +1.4 bits
+   ultra  with lookups      110 of 128 = 85.9%   known names 93.8% (about the first person 91.7%, the second 96.4%), new names 78.1%   margin +18.1 bits
+seed 103 balanced (64 s)
+
+
+### fd_103_handmade.txt
+   far    hand-made memory  107 of 128 = 83.6%   known names 87.5% (about the first person 87.9%, the second 87.1%), new names 79.7%   margin +18.3 bits
+   ultra  hand-made memory  105 of 128 = 82.0%   known names 84.4% (about the first person 83.3%, the second 85.7%), new names 79.7%   margin +21.4 bits
+seed 103 handmade (7 s)
