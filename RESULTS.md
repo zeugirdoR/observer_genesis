@@ -534,8 +534,12 @@ Frozen `TOI_SlowFast_RelGate` (`M_rel`) evaluated with ZERO hyperparameter tunin
 
 Pre-registered at `b0d0714` in [`PHASE9_PREREGISTRATION.md`](PHASE9_PREREGISTRATION.md) BEFORE running any Vista job. Ledgers: [`experiments/phase9a_vista_7B_a1_seed2026.json`](experiments/phase9a_vista_7B_a1_seed2026.json) (`1291475`, `1h13m47s`), [`experiments/phase9a_vista_7B_a2_seed2026.json`](experiments/phase9a_vista_7B_a2_seed2026.json) (`1291476`, `57m48s`), and [`experiments/phase9a_vista_32B_a1_seed2026.json`](experiments/phase9a_vista_32B_a1_seed2026.json) (`1291755` + `1291889` + `1292680`, `15/15` arms, `Exit 0:0`).
 
-> **Experimental Disclosure & Independent Equal-Entropy Test (Claude Opus 5.6 `smooth-cutoff`, Vista Jobs `1292719–1292721`, [`NOTE_FOR_ANTIGRAVITY_2.md`](NOTE_FOR_ANTIGRAVITY_2.md)):**
-> All Phase 9A arms below ran with Qwen's `generation_config.json` default **`repetition_penalty = 1.05`** (applied before the logits processor identically across every arm) and **`max_new_tokens = 384`** (`10.8%–15.8%` truncation on clean arms, reported explicitly below). Both settings are now fixed in `qwen_toi.py` & `toi_decoding.py` (`repetition_penalty = 1.0`, `max_new_tokens = 768`) for all future runs. Because $(1 - \Delta E / 2T)^2 < e^{-\Delta E / T}$ strictly on $(0, 2T)$, `TOI_nu0.50(T)` is strictly cooler (lower entropy) than `MinP_e2(T)`. On GSM8K (`N = 1,119` held-out problems, `K = 8`, `repetition_penalty = 1.0`, `768` tokens) with `Qwen2.5-7B`, the smooth cutoff gave a third of a point more right answers than `min-p` cooled to the same entropy (`+0.321 ± 0.146` pts, `95% CI [+0.035, +0.607]`, meeting pre-registered Rules 1 & 2). **Four required caveats:** (1) matching *number of different answers* rather than entropy gives `+0.25` (`[-0.03, +0.55]`, includes zero, post-hoc); (2) the equal-entropy pass was borderline (~60% repeat probability); (3) majority-of-8 shows no clear difference (`[-0.13, +0.85]`) and `Greedy` (`91.33%`) was at least as good as `smooth` (`91.11%, 90.66%, 90.56%`) on single answers; and (4) this test does not single out $\nu = 1/2$ (no other smooth shape tested; `min-p` only at $e^{-2}$). The edge is small and needs a second task (`MATH`).
+> **Experimental Disclosure & Independent Equal-Entropy Tests (Claude Opus 5.6 `smooth-cutoff`, GSM8K Vista Jobs `1292719–1292721` + MATH 14-Job Repeat `93d7080`, [`NOTE_FOR_ANTIGRAVITY_2.md`](NOTE_FOR_ANTIGRAVITY_2.md), [`NOTE_FOR_ANTIGRAVITY_4.md`](NOTE_FOR_ANTIGRAVITY_4.md), `MATH_CUTOFF_RESULT.md`):**
+> All Phase 9A arms below ran with Qwen's `generation_config.json` default **`repetition_penalty = 1.05`** (applied before the logits processor identically across every arm) and **`max_new_tokens = 384`** (`10.8%–15.8%` truncation on clean arms, reported explicitly below). Both settings are now fixed in `qwen_toi.py` & `toi_decoding.py` (`repetition_penalty = 1.0`, `max_new_tokens = 768`) for all future runs. Because $(1 - \Delta E / 2T)^2 < e^{-\Delta E / T}$ strictly on $(0, 2T)$, `TOI_nu0.50(T)` is strictly cooler (lower entropy) than `MinP_e2(T)`.
+>
+> **Final Equal-Randomness Verdict (GSM8K `N = 1,119` + Pre-Registered MATH `N = 4,061`, `Qwen2.5-7B-Instruct`, `K = 8`, `repetition_penalty = 1.0`):** *At the same temperature, the smooth cutoff beats plain min-p by 1.2 to 1.5 points on MATH and by about 0.6 on GSM8K, but almost all of that comes from being less random. Against min-p cooled to the same randomness, the edge was +0.32 points on GSM8K (just met) and +0.20 on MATH (not met, interval −0.07 to +0.47): a quarter of a point at most, on one 7B model.*
+>
+> Specifically, on MATH (`4,061` numeric/fraction problems, `T = 1.4, 1.8`, up to `2,048` tokens, `MATH_CUTOFF_RESULT.md`), Rule 1 (equal entropy) gave **`+0.20` pts (`95% CI [-0.07, +0.47]`, NOT met)**, Rule 2 (equal number of different answers) gave **`+0.12` (`[-0.13, +0.36]`, NOT met)**, Vote-of-8 gave `-0.17` (`[-0.65, +0.32]`), and independent `math-verify` rescoring agreed on `99.86%` of all `194,928` answers with identical verdicts (`+0.19 [-0.08, +0.46]` and `+0.11 [-0.13, +0.35]`). Pooling GSM8K + MATH post-hoc gives `+0.25 [+0.06, +0.45]`, which was not a pre-registered rule. **By the pre-registered plan, we drop the claim that the smooth shape helps at decoding time.**
 
 ### Experiment A1 — Exact Slope-Matched $\nu$-Droplet Decoding Over `152,064` Tokens (Official `GSM8K`, `N = 200`, `K = 8` = `1,600` Rollouts/Arm)
 
@@ -584,7 +588,7 @@ Pre-registered at `b0d0714` in [`PHASE9_PREREGISTRATION.md`](PHASE9_PREREGISTRAT
 | | **`TOI_nu0.50`** *(Self-Dual smooth)* | **`89.3%`** | **`94.5%`** *(+92.5 vs Gibbs, +74.0 vs TopP!)* | **`98.0%`** | **`0.0%`** | **`11.8%`** | `1.54` | `2.3` (`99.999%` ext.) |
 | | `TOI_nu0.75` | `88.9%` | **`94.5%`** | `97.5%` | **`0.0%`** | `11.8%` | `1.60` | `1.5` |
 
-- **Headline Takeaway (Rule A1-1 MASSIVE PASS across `7B` & `32B`; Honest Separation vs. `MinP_e2`):** Even at **32.76B parameters**, BOTH Boltzmann–Gibbs (`2.0% SC@8`) and industry nucleus sampling `TopP_0.90` (`20.5% SC@8`, `47,577` alive tokens) collapse at `T = 1.8`, while Self-Dual `TOI_nu0.50` extinguishes `99.999%` of the vocabulary to exact `0` (`2.3` alive tokens) and holds **`SC@8 = 94.5% / pass@1 = 89.3% / pass@8 = 98.0%`** (`+92.5` pts vs Gibbs `185:0`, `+74.0` pts vs `TopP_0.90` `148:0`, $p < 10^{-40}$), and peaks the entire `T = 1.4` sweep at **`SC@8 = 95.0%`** (`+5.0` pts over `Greedy 90.0%`). TOI's self-dual point gives $p = e^{-2}$, about $0.135$, close to the $0.05$ to $0.1$ used in practice by `min-p`, and predicts a smooth edge that `min-p` lacks; exact support-matched `MinP_e2` captures nearly the entire `+74 to +92.5` pt cliff over Gibbs/`TopP_0.90` (`92.0%`/`92.5%` at `32B`), and `TOI_nu0.50`'s remaining same-`T` edge over `MinP_e2` (`+3.0`/`+2.0` pts `SC@8`, `+1.4`/`+3.0` pts `pass@1` on `32B`) coincides with strictly lower answer diversity (`UniqAns` `1.56 vs 1.62` and `1.54 vs 1.77`) — leaving the decisive test of *smooth shape vs. equal-entropy cooling* to Opus 5.6's pre-registered `N = 1,119` run (`smooth-cutoff`).
+- **Headline Takeaway (Rule A1-1 MASSIVE PASS across `7B` & `32B`; Honest Separation vs. `MinP_e2`):** Even at **32.76B parameters**, BOTH Boltzmann–Gibbs (`2.0% SC@8`) and industry nucleus sampling `TopP_0.90` (`20.5% SC@8`, `47,577` alive tokens) collapse at `T = 1.8`, while Self-Dual `TOI_nu0.50` extinguishes `99.999%` of the vocabulary to exact `0` (`2.3` alive tokens) and holds **`SC@8 = 94.5% / pass@1 = 89.3% / pass@8 = 98.0%`** (`+92.5` pts vs Gibbs `185:0`, `+74.0` pts vs `TopP_0.90` `148:0`, $p < 10^{-40}$), and peaks the entire `T = 1.4` sweep at **`SC@8 = 95.0%`** (`+5.0` pts over `Greedy 90.0%`). TOI's self-dual point gives $p = e^{-2}$, about $0.135$, close to the $0.05$ to $0.1$ used in practice by `min-p`, and predicts a smooth edge that `min-p` lacks; exact support-matched `MinP_e2` captures nearly the entire `+74 to +92.5` pt cliff over Gibbs/`TopP_0.90` (`92.0%`/`92.5%` at `32B`), and `TOI_nu0.50`'s remaining same-`T` edge over `MinP_e2` (`+3.0`/`+2.0` pts `SC@8`, `+1.4`/`+3.0` pts `pass@1` on `32B`) coincides with strictly lower answer diversity (`UniqAns` `1.56 vs 1.62` and `1.54 vs 1.77`). In Claude Opus 5.6's pre-registered equal-randomness follow-ups (`smooth-cutoff`), **at the same temperature, the smooth cutoff beats plain min-p by 1.2 to 1.5 points on MATH and by about 0.6 on GSM8K, but almost all of that comes from being less random. Against min-p cooled to the same randomness, the edge was +0.32 points on GSM8K (just met) and +0.20 on MATH (not met, interval −0.07 to +0.47): a quarter of a point at most, on one 7B model.** Accordingly, we drop the claim that the smooth shape helps at decoding time.
 - **Pre-Registered Prompt-Diversity Follow-Up (`smooth-cutoff` `DIVERSE_OBSERVERS_RESULT.md`, Vista jobs `1294506–1294507`, `Qwen2.5-7B-Instruct`, `N = 1,119` GSM8K, `K = 8`):** Giving the 8 observers different prompt priors (worked examples: `93.59%` vs. `93.34%` shared, `97.5% CI [-0.75, +1.25]`; solution methods: `93.43%` vs. `93.61%` shared, `[-1.06, +0.71]`) did **not** improve the vote over sharing one prior (Rule 1 not met) or over no prior (`93.74%`, Rule 2 not met), with error correlation essentially unchanged (`0.585` vs `0.592`; `0.534` vs `0.537`). Prompt rewording on fixed weights does not break shared blind spots.
 
 ### Experiment A2 — Noisy-Crowd `K = 32` Multi-Observer Extinction (Honest Boundary Law!)
@@ -638,3 +642,101 @@ Exact Information Volume (`choose_clock` + hierarchical `discover_ladder`) blind
   - Exact lag recovery in **under 2 ms**: `FairCoin` (`[]`, `1.7ms`), `BiasedCoin` (`[]`, `2.0ms`), `Markov1` (`[1]`, `0.2ms`), `CA_Rule90` (`[10, 12]`, `1.2ms`, `OOS = 0.1964`), `Spatial2D_W7` (`[1, 7]`, `1.2ms`), **`Spatial3D_Majority` (`[1, 4, 16]`, `0.3ms`, `d_sp = 3`)**, **`Spatial3D_Ising` (`[1, 4, 16]`, `0.5ms`, `d_sp = 3`)**!
   - **Honest Complementarity Boundary:** On non-Markovian `EvenProcess` (infinite Markov order, needs recurrent state bit $s_t$) and pure 3-body `Spatial3D_XOR3` (zero 1-body and zero 2-body marginals, beyond pairwise `pairs=True` search), `sparse_bitnet` honestly hits its finite-order/pairwise wall (`[1..8]` at `0.6801` and `[]` at `1.0000`) — cleanly distinguishing where Phase 1's recurrent bit-transducer DAGs + peer scrutiny remain indispensable.
 - **Fixed Track-3 Simplex Energy (`observer_genesis/spacetime_emergence.py`):** Removed the double-counted `+ vol_bits` bug and hardcoded 4-bit chunking caught in `INFOVOL_CHUNKING.md`. Verified `FairCoin` and `BiasedCoin(0.85)` now both discover `exact_vol_chunk = 1` and select **`bare_best_d = 1` (`24/24` evolution)** rather than hallucinating `d = 7`, while `Struct4Bit` and `Rule110+Even` discover `chunk = 4` (`bare_best_d = 7`) and Theorem 6.1 Pincer still locks `24/24` onto `d = 3 (D = 1+3)`.
+
+---
+
+## 13. Phase 11 — Scaling TOI Observers With Transformers: Route A (External Multi-Match Lookups) & Route B (Internal TOI $\nu = 1/2$ Attention)
+
+### Route A — Kraft-Exact Multi-Match TOI Lookup Observers Alongside Transformers (`observer_genesis/hybrid_lookup.py`, `hybrid_lookup_kernel.c`, `experiments/run_phase11_routeA_hybrid_lookup.py`, `experiments/phase11_routeA_results.json`)
+
+**Verification (`verify_hybrid_lookup.py` — `5/5` PASS):**
+1. **Exact Kraft Normalization (`EMPTY_ID = 0` for consecutive marks):** `max |sum q - 1| = 4.063e-14` across all tested regimes (fixing the consecutive-mark Kraft excess caught in [`NOTE_FOR_ANTIGRAVITY_3.md`](NOTE_FOR_ANTIGRAVITY_3.md)).
+2. **Exact Lossless Byte Accounting (*Aesop* `60,000 B`, `1,833` consecutive marks kept):** `< 1e-8` mismatch between stream word/mark coding and exact per-byte log-loss.
+3. **Causality Torture Test:** `22,464` single-token mutations across in-vocab words, OOV words, `bits`, and `marks` — **`0` future leaks**.
+4. **`RandomBits` Null Control:** `0` observers selected (no hallucinated lookups).
+5. **OpenMP C (`hybrid_lookup_kernel.c`) vs. Pure Python Parity:** `max |diff| = 3.331e-16` on `multi_toi`.
+
+#### A1. Kraft-Fixed *Aesop's Fables* (`ExactVol` & `GPT384`, `107,486 B` Eval)
+
+| Base Model | Variant | OOS (b/B) $\downarrow$ | Saved Bits vs Own Fit Base | Selected Observers |
+|---|---|---:|---:|---:|
+| `ExactVol` (`Full ref 2.2986`) | `ExactVol_SlowOnly (fit)` | `2.4627` | `0` | `0` |
+| | `ExactVol + Position (Kraft)` | `2.4145` | `+5,179` | `12` |
+| | `ExactVol + HybridTOI (Kraft)` | `2.3676` | `+10,223` | `12` |
+| | `ExactVol + RecencyCache` | `2.2636` | `+21,394` | `2` |
+| | **`ExactVol + Cache + HybridTOI`** | **`2.2331`** | **`+24,665`** | `4` |
+| `GPT384` (`Full 100%: 2.7856`) | `GPT384_Base (55% fit)` | `3.0475` | `0` | `0` |
+| | `GPT384 + HybridTOI (Kraft)` | `2.8194` | `+24,504` | `12` |
+| | `GPT384 + RecencyCache` | `2.5151` | `+57,204` | `2` |
+| | **`GPT384 + Cache + HybridTOI`** | **`2.4514`** | **`+64,041`** *(+6,837 over cache)* | `8` |
+
+#### A2. Unbiased `Fair` & Distance-`Varied` *FactBind* (`seed = 5821`, `128` Far + `128` Late Pairs Each)
+
+| Suite | Model | OOS (b/B) $\downarrow$ | Far Acc (Known / OOV) | Late Acc (Known / OOV) | Far / Late Mean Margin (bits) |
+|---|---|---:|---|---|---|
+| **`Fair`** | `GPT384_Full (100%)` | `0.1662` | `54.7%` (`53.1% / 56.2%`) | `55.5%` (`53.1% / 57.8%`) | `+5.37 / +10.51` |
+| | `GPT768_Full (100%)` | `0.3253` | `56.2%` (`60.9% / 51.6%`) | `50.8%` (`46.9% / 54.7%`) | `+6.38 / +5.68` |
+| | `GPT384 + RecencyCache` | `0.1834` | `37.5%` (`43.8% / 31.2%`) | `39.8%` (`40.6% / 39.1%`) | `-12.60 / -14.55` *(hurts!)* |
+| | **`GPT384 + HybridTOI`** | **`0.1648`** | **`94.5%` (`98.4% / 90.6%`)** | **`82.8%` (`92.2% / 73.4%`)** | **`+55.82 / +27.22`** |
+| | **`GPT768 + HybridTOI`** | `0.3695` | **`97.7%` (`98.4% / 96.9%`)** | **`84.4%` (`93.8% / 75.0%`)** | **`+66.14 / +32.27`** |
+| | `ExactVol + HybridTOI` | `0.0416` | `100.0%` (`100.0% / 100.0%`) | `65.6%` (`53.1% / 78.1%`) | `+45.14 / +24.05` |
+| **`Varied`** | `GPT384_Full (100%)` | `0.1801` | `58.6%` (`59.4% / 57.8%`) | `54.7%` (`53.1% / 56.2%`) | `+3.96 / +8.08` |
+| | `GPT768_Full (100%)` | `0.3883` | `58.6%` (`64.1% / 53.1%`) | `57.0%` (`56.2% / 57.8%`) | `+6.29 / +8.82` |
+| | `GPT384 + RecencyCache` | `0.1992` | `43.0%` (`48.4% / 37.5%`) | `45.3%` (`46.9% / 43.8%`) | `-11.73 / -10.59` *(hurts!)* |
+| | **`GPT384 + HybridTOI`** | **`0.1775`** | **`78.9%` (`79.7% / 78.1%`)** | **`70.3%` (`73.4% / 67.2%`)** | **`+37.08 / +17.49`** |
+| | `GPT768 + HybridTOI` | `0.3607` | `76.6%` (`87.5% / 65.6%`) | **`74.2%` (`79.7% / 68.8%`)** | `+32.63 / +21.72` |
+| | `ExactVol + HybridTOI` | `0.0531` | `92.2%` (`89.1% / 95.3%`) | `63.3%` (`56.2% / 70.3%`) | `+37.84 / +21.03` |
+
+#### A3 (*Sherlock Holmes*, `147 KB` Unseen) & A4 (Real Multi-File Python Code, `299,480 B` 8 Unseen Test Files)
+
+| Corpus | Base | `Full(100%)` b/B | `Base(75–78%)` b/B | `+RecencyCache` b/B (saved b) | `+HybridTOI` (NO cache) b/B (saved b) | **`+Cache+HybridTOI` b/B (saved b / +orthog over cache)** |
+|---|---|---:|---:|---|---|---|
+| **A3 *Sherlock*** | `GPT384` | `2.5076` | `2.6062` | `2.2918` (`+46,354`) | `2.4751` (`+19,327`) | **`2.2359` (`+54,598` / `+8,244` over cache)** |
+| | `GPT768` | `2.7827` | `2.9421` | `2.4157` (`+77,611`) | `2.7457` (`+28,951`) | **`2.3466` (`+87,785` / `+10,174` over cache)** |
+| **A4 Python Code** | `GPT384` | `2.5777` | `2.6977` | `2.1869` (`+152,970`) | **`2.1304` (`+169,875` — beats cache!)** | **`1.9960` (`+210,130` / `+57,160` over cache!)** |
+| | `GPT768` | `2.7233` | `2.8490` | `2.2669` (`+174,331`) | **`2.2098` (`+191,417` — beats cache!)** | **`2.0651` (`+234,743` / `+60,412` over cache!)** |
+
+- **Top Discovered Python Observer:** `(('back', 1, 0), ('toi', 1.5), ('at', 1, 0))` — Multi-Match TOI-weighted bigram copy of identifiers and recurring syntax across a source file (beating a pure recency cache by `+16,905` bits alone and adding `+57,160` orthogonal bits on top of cache, cutting `GPT384_Full` by **`-0.582 b/B`**!).
+
+---
+
+### Route B — Self-Dual TOI ($\nu = 1/2$) Smooth Finite-Horizon Attention Inside Transformers (`observer_genesis/toi_attention.py`, `experiments/run_phase11_routeB_toi_attention.py`, `experiments/phase11_routeB_results.json`)
+
+**Verification (`verify_toi_attention.py` — `5/5` PASS):** Exact normalization (`< 1e-13`), zero future leakage (`0.0`), exact support parity between `toi_nu050` and `minp_e2`, exact `float64` `torch.autograd.gradcheck` on `entmax15` and TOI ($\nu \in \{0.25, 0.50, 0.75\}$), end-to-end `TOIGPT` causality (`< 1e-6`), $N = 10..10{,}000$ dilution immunity, and finite non-zero gradients on learnable per-head $T_h$.
+
+#### B1a & B1b. Multi-Query Associative Recall Length Extrapolation (`L_train = 64` $\to$ `L_test = 2048` (`32×`), 3 Seeds, L1=RoPE / L2=NoPE, `d_model = 128`)
+
+| Regime | Attention Operator | `L = 64` | `L = 256` | `L = 512` | `L = 1024` | **`L = 2048` (`32×`)** | Alive Keys (`/2048`) | Zero% | `ms/step` |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **B1a Unconstrained $Q,K$** | `softmax` | `100.0%` | `100.0%` | `100.0%` | `100.0%` | `98.8% ± 1.7%` | `2048.0` | `0.0%` | `8.55` |
+| | `minp_e2` *(hard cliff)* | **`44.1% ± 38.7%`** | `42.6%` | `39.5%` | `39.8%` | `42.4% ± 37.7%` *(2/3 stalled)* | `158.5` | `72.0%` | `9.03` |
+| | `entmax15` *(sort)* | `100.0%` | `100.0%` | `100.0%` | `99.7%` | `99.7% ± 0.4%` | `26.9` | `95.4%` | `9.99` |
+| | `toi_nu050` *(fixed $T=1$)* | `100.0%` | `100.0%` | `100.0%` | `100.0%` | `99.7% ± 0.4%` | `309.8` | `54.7%` | `8.90` |
+| | **`toi_nu050_learnt`** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`100.0% ± 0.0%`** | `289.8` | `55.7%` | `9.09` |
+| | `toi_nu025` | `100.0%` | `100.0%` | `100.0%` | `99.9%` | `99.7% ± 0.4%` | `968.5` | `17.1%` | `14.38` |
+| | `toi_nu075` | `99.9%` | `99.6%` | `99.3%` | `99.1%` | `99.3% ± 0.9%` | `123.1` | `77.5%` | `13.07` |
+| **B1b Modern QK-Norm** *(bounded logits)* | **`softmax`** | `100.0%` | `100.0%` | `99.2%` | **`79.6% ± 5.0%`** | **`34.9% ± 10.4%`** *(collapse!)* | `2048.0` | `0.0%` | `12.90` |
+| | `minp_e2` *(hard cliff)* | `100.0%` | `100.0%` | `100.0%` | `99.9%` | `99.9% ± 0.2%` | `155.2` | `82.5%` | `15.62` |
+| | `entmax15` *(sort)* | `100.0%` | `100.0%` | `100.0%` | `100.0%` | **`100.0% ± 0.0%`** | `21.3` | `97.2%` | `12.70` |
+| | `toi_nu050` *(fixed $T=1$)* | `100.0%` | `100.0%` | `100.0%` | `100.0%` | `99.2% ± 0.6%` | `165.7` | `80.2%` | `10.71` |
+| | **`toi_nu050_learnt`** | **`100.0%`** | **`100.0%`** | `99.9%` | **`100.0%`** | **`99.9% ± 0.2%`** *(+65.0 pts!)* | `175.3` | `80.0%` | **`10.64`** |
+| | `toi_nu025` | `100.0%` | `100.0%` | `100.0%` | `99.6%` | `99.3% ± 0.9%` | `997.6` | `19.3%` | `11.05` |
+| | **`toi_nu075`** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`100.0% ± 0.0%`** | `49.8` | `92.5%` | `10.90` |
+
+#### B2 (*Aesop*, RoPE `block = 384`, 2 Seeds) & B3 (Real Multi-File Python Code, RoPE `block = 384`, 2 Seeds + Combined Route B + Route A Stack)
+
+| Attention Operator | B2 *Aesop* OOS b/B (2 seeds) | B2 Zero% (Alive `/384`) | B2 `ms/st` | B3 Python OOS b/B (2 seeds) | B3 Zero% (Alive `/384`) | B3 `ms/st` | B3 Combined `75% Base -> +Route A` (`seed=42`, `267 KB`) |
+|---|---:|---|---:|---:|---|---:|---|
+| **`softmax`** *(PyTorch SDPA)* | **`2.0273 ± 0.0128`** | `0.0%` (`384.0`) | **`40.6`** | **`2.1322 ± 0.0118`** | `0.0%` (`384.0`) | **`40.3`** | `2.1774 -> 1.7018` (`+126,954 b`) |
+| `minp_e2` *(hard cliff)* | `2.0354 ± 0.0087` | `97.9%` (`4.4`) | `70.3` | `2.1603 ± 0.0205` | `94.7%` (`15.1`) | `70.1` | — |
+| `entmax15` *(sort)* | `2.0514 ± 0.0018` | `96.7%` (`7.1`) | `121.8` | `2.1359 ± 0.0089` | `93.4%` (`15.8`) | `121.3` | `2.1898 -> 1.7152` (`+126,693 b`) |
+| `toi_nu050` *(fixed $T=1$)* | `2.0352 ± 0.0037` | `86.3%` (`40.3`) | `94.4` | `2.1443 ± 0.0116` | `77.8%` (`72.6`) | `94.7` | **`2.1544 -> 1.6892`** (`+124,189 b`) |
+| `toi_nu050_learnt` | `2.0417 ± 0.0008` | `87.4%` (`35.3`, `T=0.92`) | `98.2` | `2.1441 ± 0.0107` | `77.3%` (`74.5`, `T=0.99`) | `98.4` | `2.1606 -> 1.6931` (`+124,784 b`) |
+| `toi_nu025` | `2.0444 ± 0.0065` | `80.9%` (`55.3`) | `105.5` | `2.1388 ± 0.0041` | `68.3%` (`107.8`) | `105.5` | — |
+| `toi_nu075` | `2.0421 ± 0.0052` | `89.1%` (`34.0`) | `103.7` | `2.1504 ± 0.0043` | `82.8%` (`54.1`) | `103.8` | — |
+
+#### Honest Anti-Kool-Aid Caveats for Phase 11
+1. **Short-Context LM Parity (`B2`, `B3`):** Inside a fixed `384`-byte context window, standard fused `softmax` slightly leads every sparse attention operator (`~0.008–0.012 b/B` ahead of `toi_nu050`) and runs ~2.4× faster via PyTorch Flash/SDPA (matching Claude Opus 5.6's pre-registered prediction for `ATTENTION_TEST_PLAN.md` Test B). Sparse TOI's clear win is **long-context dilution immunity under bounded QK-Norm logits (`B1b`, `+65.0` pts at `32×` length)** and **smooth-edge gradient stability over hard-cliff `minp_e2` (`B1a`)** — NOT short-window perplexity.
+2. **Non-Uniqueness of $\nu = 1/2$ Inside Attention:** On `B1b`, `toi_nu075` (`100.0%`), `entmax15` (`100.0%`), and `toi_nu050_learnt` (`99.9%`) all resist dilution; on `B2`/`B3`, $\nu = 0.25, 0.50, 0.75$ lie within `0.012 b/B` of each other.
+3. **1-Seed Noise in the Combined Stack (`B3`):** On `seed = 42`, `toi_nu050 + Route A` (`1.6892 b/B`) edges `softmax + Route A` (`1.7018 b/B`), but that `0.0126 b/B` gap comes entirely from `seed = 42`'s base variance (`2.1544` vs `2.1774`; across 2 seeds, `softmax` averaged `2.1322` vs `toi_nu050` `2.1443`). The real result is that Route A's `-0.465 b/B` lookup gain stacks cleanly and orthogonally on top of sparse TOI attention.
+4. **Prose Cache Dominance (`A1`, `A3`) & Small Model Scale:** On literary prose (*Aesop*, *Sherlock*), a plain recency word cache explains most of the beyond-window compression gain (structural TOI lookups add a smaller orthogonal `+6.8k–10.2k` bit gain on top of cache, whereas on Python code and `FactBind`, structural TOI lookups beat the plain cache outright). All Phase 11 neural baselines are small byte-level `GPT-nano` models (`~185k–250k` params, `384–768` bytes); scaling to `10.9M` params on `14.4 MB` of novels is being tested independently by Claude Opus 5.6 (`ATTENTION_TEST_PLAN.md`, branch `attention-observers`).
