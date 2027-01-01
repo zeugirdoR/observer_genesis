@@ -1,0 +1,532 @@
+{
+  "A1_aesop_kraft_fixed": {
+    "exact_vol": {
+      "ExactVol_SlowOnly(fit)": {
+        "bpb": 2.4627072610069947,
+        "saved_bits": 0.0,
+        "n_obs": 0
+      },
+      "ExactVol+RecencyCache": {
+        "bpb": 2.2635858736482786,
+        "saved_bits": 21394.199221982533,
+        "n_obs": 2
+      },
+      "ExactVol+Position(Kraft)": {
+        "bpb": 2.4145059548466072,
+        "saved_bits": 5178.892937790515,
+        "n_obs": 12
+      },
+      "ExactVol+HybridTOI(Kraft)": {
+        "bpb": 2.367556990710724,
+        "saved_bits": 10223.23049144217,
+        "n_obs": 12
+      },
+      "ExactVol+Cache+HybridTOI": {
+        "bpb": 2.233144526088926,
+        "saved_bits": 24664.908927802055,
+        "n_obs": 4
+      }
+    },
+    "exact_vol_full_ref_bpb": 2.2985871995753318,
+    "gpt384": {
+      "GPT384_Full(B1-2)": {
+        "bpb": 2.7856485254134,
+        "saved_bits": 0.0,
+        "n_obs": 0
+      },
+      "GPT384_Base(55% fit)": {
+        "bpb": 3.047464288176979,
+        "saved_bits": 0.0,
+        "n_obs": 0
+      },
+      "GPT384+RecencyCache": {
+        "bpb": 2.5150507525834302,
+        "saved_bits": 57204.10750477767,
+        "n_obs": 2
+      },
+      "GPT384+HybridTOI(Kraft)": {
+        "bpb": 2.8193996993265125,
+        "saved_bits": 24503.943619860685,
+        "n_obs": 12
+      },
+      "GPT384+Cache+HybridTOI": {
+        "bpb": 2.451414892633259,
+        "saved_bits": 64041.33520540391,
+        "n_obs": 8
+      }
+    }
+  },
+  "A2_fair_varied_factbind": {
+    "fair": {
+      "GPT384_Full(100%)": {
+        "oos_bpb": 0.16624313565441579,
+        "n_obs": 0,
+        "far": {
+          "acc": 0.546875,
+          "known_acc": 0.53125,
+          "oov_acc": 0.5625,
+          "mean_margin_bits": 5.3705328501742144,
+          "hits": 70,
+          "n": 128
+        },
+        "late": {
+          "acc": 0.5546875,
+          "known_acc": 0.53125,
+          "oov_acc": 0.578125,
+          "mean_margin_bits": 10.508856395924969,
+          "hits": 71,
+          "n": 128
+        }
+      },
+      "GPT768_Full(100%)": {
+        "oos_bpb": 0.3252859276670336,
+        "n_obs": 0,
+        "far": {
+          "acc": 0.5625,
+          "known_acc": 0.609375,
+          "oov_acc": 0.515625,
+          "mean_margin_bits": 6.3842323757862305,
+          "hits": 72,
+          "n": 128
+        },
+        "late": {
+          "acc": 0.5078125,
+          "known_acc": 0.46875,
+          "oov_acc": 0.546875,
+          "mean_margin_bits": 5.679047640337855,
+          "hits": 65,
+          "n": 128
+        }
+      },
+      "GPT384_Base(75%)": {
+        "oos_bpb": 0.19976215144479012,
+        "n_obs": 0,
+        "far": {
+          "acc": 0.5703125,
+          "known_acc": 0.59375,
+          "oov_acc": 0.546875,
+          "mean_margin_bits": 5.622910503331276,
+          "hits": 73,
+          "n": 128
+        },
+        "late": {
+          "acc": 0.5234375,
+          "known_acc": 0.546875,
+          "oov_acc": 0.5,
+          "mean_margin_bits": 4.089017136577291,
+          "hits": 67,
+          "n": 128
+        }
+      },
+      "GPT384+RecencyCache": {
+        "oos_bpb": 0.1833767172999276,
+        "n_obs": 2,
+        "far": {
+          "acc": 0.375,
+          "known_acc": 0.4375,
+          "oov_acc": 0.3125,
+          "mean_margin_bits": -12.599116737359308,
+          "hits": 48,
+          "n": 128
+        },
+        "late": {
+          "acc": 0.3984375,
+          "known_acc": 0.40625,
+          "oov_acc": 0.390625,
+          "mean_margin_bits": -14.548781316202732,
+          "hits": 51,
+          "n": 128
+        }
+      },
+      "GPT384+HybridTOI": {
+        "oos_bpb": 0.16484333407983848,
+        "n_obs": 8,
+        "far": {
+          "acc": 0.9453125,
+          "known_acc": 0.984375,
+          "oov_acc": 0.90625,
+          "mean_margin_bits": 55.81605882613802,
+          "hits": 121,
+          "n": 128
+        },
+        "late": {
+          "acc": 0.828125,
+          "known_acc": 0.921875,
+          "oov_acc": 0.734375,
+          "mean_margin_bits": 27.21939043612037,
+          "hits": 106,
+          "n": 128
+        }
+      },
+      "GPT768+HybridTOI": {
+        "oos_bpb": 0.3694833392832395,
+        "n_obs": 12,
+        "far": {
+          "acc": 0.9765625,
+          "known_acc": 0.984375,
+          "oov_acc": 0.96875,
+          "mean_margin_bits": 66.13724934783686,
+          "hits": 125,
+          "n": 128
+        },
+        "late": {
+          "acc": 0.84375,
+          "known_acc": 0.9375,
+          "oov_acc": 0.75,
+          "mean_margin_bits": 32.27102075103261,
+          "hits": 108,
+          "n": 128
+        }
+      },
+      "ExactVol+HybridTOI": {
+        "oos_bpb": 0.04161836246524099,
+        "n_obs": 4,
+        "far": {
+          "acc": 1.0,
+          "known_acc": 1.0,
+          "oov_acc": 1.0,
+          "mean_margin_bits": 45.144451255075964,
+          "hits": 128,
+          "n": 128
+        },
+        "late": {
+          "acc": 0.65625,
+          "known_acc": 0.53125,
+          "oov_acc": 0.78125,
+          "mean_margin_bits": 24.04861858359517,
+          "hits": 84,
+          "n": 128
+        }
+      }
+    },
+    "varied": {
+      "GPT384_Full(100%)": {
+        "oos_bpb": 0.18011155262197903,
+        "n_obs": 0,
+        "far": {
+          "acc": 0.5859375,
+          "known_acc": 0.59375,
+          "oov_acc": 0.578125,
+          "mean_margin_bits": 3.9595860899091715,
+          "hits": 75,
+          "n": 128
+        },
+        "late": {
+          "acc": 0.546875,
+          "known_acc": 0.53125,
+          "oov_acc": 0.5625,
+          "mean_margin_bits": 8.076551296382044,
+          "hits": 70,
+          "n": 128
+        }
+      },
+      "GPT768_Full(100%)": {
+        "oos_bpb": 0.3882736379946077,
+        "n_obs": 0,
+        "far": {
+          "acc": 0.5859375,
+          "known_acc": 0.640625,
+          "oov_acc": 0.53125,
+          "mean_margin_bits": 6.292546169947108,
+          "hits": 75,
+          "n": 128
+        },
+        "late": {
+          "acc": 0.5703125,
+          "known_acc": 0.5625,
+          "oov_acc": 0.578125,
+          "mean_margin_bits": 8.815913054579145,
+          "hits": 73,
+          "n": 128
+        }
+      },
+      "GPT384_Base(75%)": {
+        "oos_bpb": 0.2108698283565302,
+        "n_obs": 0,
+        "far": {
+          "acc": 0.578125,
+          "known_acc": 0.640625,
+          "oov_acc": 0.515625,
+          "mean_margin_bits": 4.537329821160018,
+          "hits": 74,
+          "n": 128
+        },
+        "late": {
+          "acc": 0.578125,
+          "known_acc": 0.546875,
+          "oov_acc": 0.609375,
+          "mean_margin_bits": 10.973978087432261,
+          "hits": 74,
+          "n": 128
+        }
+      },
+      "GPT384+RecencyCache": {
+        "oos_bpb": 0.19920025752120496,
+        "n_obs": 2,
+        "far": {
+          "acc": 0.4296875,
+          "known_acc": 0.484375,
+          "oov_acc": 0.375,
+          "mean_margin_bits": -11.728463525611192,
+          "hits": 55,
+          "n": 128
+        },
+        "late": {
+          "acc": 0.453125,
+          "known_acc": 0.46875,
+          "oov_acc": 0.4375,
+          "mean_margin_bits": -10.588972735764523,
+          "hits": 58,
+          "n": 128
+        }
+      },
+      "GPT384+HybridTOI": {
+        "oos_bpb": 0.17749462714780168,
+        "n_obs": 7,
+        "far": {
+          "acc": 0.7890625,
+          "known_acc": 0.796875,
+          "oov_acc": 0.78125,
+          "mean_margin_bits": 37.077259955333375,
+          "hits": 101,
+          "n": 128
+        },
+        "late": {
+          "acc": 0.703125,
+          "known_acc": 0.734375,
+          "oov_acc": 0.671875,
+          "mean_margin_bits": 17.492892355283068,
+          "hits": 90,
+          "n": 128
+        }
+      },
+      "GPT768+HybridTOI": {
+        "oos_bpb": 0.36069096959558905,
+        "n_obs": 12,
+        "far": {
+          "acc": 0.765625,
+          "known_acc": 0.875,
+          "oov_acc": 0.65625,
+          "mean_margin_bits": 32.62568512412676,
+          "hits": 98,
+          "n": 128
+        },
+        "late": {
+          "acc": 0.7421875,
+          "known_acc": 0.796875,
+          "oov_acc": 0.6875,
+          "mean_margin_bits": 21.716669168671004,
+          "hits": 95,
+          "n": 128
+        }
+      },
+      "ExactVol+HybridTOI": {
+        "oos_bpb": 0.053071839104192116,
+        "n_obs": 4,
+        "far": {
+          "acc": 0.921875,
+          "known_acc": 0.890625,
+          "oov_acc": 0.953125,
+          "mean_margin_bits": 37.835703072819655,
+          "hits": 118,
+          "n": 128
+        },
+        "late": {
+          "acc": 0.6328125,
+          "known_acc": 0.5625,
+          "oov_acc": 0.703125,
+          "mean_margin_bits": 21.02992386106673,
+          "hits": 81,
+          "n": 128
+        }
+      }
+    }
+  },
+  "A3_sherlock_holmes": {
+    "GPT384_Full(100%)": {
+      "oos_bpb": 2.507614389429306,
+      "saved_bits_vs_own_base": 0.0,
+      "n_obs": 0,
+      "top_obs": []
+    },
+    "GPT768_Full(100%)": {
+      "oos_bpb": 2.78273824113479,
+      "saved_bits_vs_own_base": 0.0,
+      "n_obs": 0,
+      "top_obs": []
+    },
+    "GPT384_Base(78%)": {
+      "oos_bpb": 2.606248040817992,
+      "saved_bits_vs_own_base": 0.0,
+      "n_obs": 0,
+      "top_obs": []
+    },
+    "GPT384+RecencyCache": {
+      "oos_bpb": 2.291811374672902,
+      "saved_bits_vs_own_base": 46353.624449776835,
+      "n_obs": 2,
+      "top_obs": [
+        "(('doc_cache',), ('cache', 0.0), ('self',))",
+        "(('doc_cache',), ('cache', 0.02), ('self',))"
+      ]
+    },
+    "GPT384+HybridTOI": {
+      "oos_bpb": 2.4751450813835514,
+      "saved_bits_vs_own_base": 19326.936073906312,
+      "n_obs": 12,
+      "top_obs": [
+        "(('back', 1, 0), ('toi', 1.5), ('at', 1, 0))",
+        "(('back', 2, 0), ('toi', 1.5), ('at', 2, 0))",
+        "(('kind', 2, 1), ('toi', 1.5), ('prev', 13, 0))",
+        "(('kind', 2, 1), ('toi', 1.5), ('next', 6, 0))",
+        "(('kind', 8, 0), ('toi', 1.5), ('next', 6, 1))"
+      ]
+    },
+    "GPT384+Cache+HybridTOI": {
+      "oos_bpb": 2.2358855992084807,
+      "saved_bits_vs_own_base": 54598.09041719092,
+      "n_obs": 12,
+      "top_obs": [
+        "(('doc_cache',), ('cache', 0.0), ('self',))",
+        "(('back', 1, 0), ('toi', 1.5), ('at', 1, 0))",
+        "(('doc_cache',), ('cache', 0.02), ('self',))",
+        "(('back', 2, 0), ('toi', 1.5), ('at', 2, 0))",
+        "(('kind', 2, 0), ('toi', 1.5), ('prev', 2, 0))"
+      ]
+    },
+    "GPT768_Base(78%)": {
+      "oos_bpb": 2.9421232266870767,
+      "saved_bits_vs_own_base": 0.0,
+      "n_obs": 0,
+      "top_obs": []
+    },
+    "GPT768+RecencyCache": {
+      "oos_bpb": 2.415651823121175,
+      "saved_bits_vs_own_base": 77611.36137087806,
+      "n_obs": 2,
+      "top_obs": [
+        "(('doc_cache',), ('cache', 0.0), ('self',))",
+        "(('doc_cache',), ('cache', 0.02), ('self',))"
+      ]
+    },
+    "GPT768+HybridTOI": {
+      "oos_bpb": 2.745733528607018,
+      "saved_bits_vs_own_base": 28951.376511566108,
+      "n_obs": 12,
+      "top_obs": [
+        "(('back', 1, 0), ('toi', 1.5), ('at', 1, 0))",
+        "(('back', 2, 0), ('toi', 1.5), ('at', 2, 0))",
+        "(('kind', 2, 1), ('toi', 1.5), ('prev', 13, 0))",
+        "(('kind', 2, 1), ('toi', 1.5), ('next', 6, 0))",
+        "(('kind', 15, 1), ('toi', 1.5), ('next', 15, 0))"
+      ]
+    },
+    "GPT768+Cache+HybridTOI": {
+      "oos_bpb": 2.3466396279751267,
+      "saved_bits_vs_own_base": 87785.00115491828,
+      "n_obs": 12,
+      "top_obs": [
+        "(('doc_cache',), ('cache', 0.0), ('self',))",
+        "(('back', 1, 0), ('toi', 1.5), ('at', 1, 0))",
+        "(('doc_cache',), ('cache', 0.02), ('self',))",
+        "(('back', 2, 0), ('toi', 1.5), ('at', 2, 0))",
+        "(('kind', 2, 0), ('toi', 1.5), ('prev', 2, 0))"
+      ]
+    }
+  },
+  "A4_real_python_code": {
+    "GPT384_Full(100%)": {
+      "oos_bpb": 2.577654753687259,
+      "saved_bits_vs_own_base": 0.0,
+      "n_obs": 0,
+      "top_obs": []
+    },
+    "GPT768_Full(100%)": {
+      "oos_bpb": 2.7233312769244398,
+      "saved_bits_vs_own_base": 0.0,
+      "n_obs": 0,
+      "top_obs": []
+    },
+    "GPT384_Base(75%)": {
+      "oos_bpb": 2.6976608750076223,
+      "saved_bits_vs_own_base": 0.0,
+      "n_obs": 0,
+      "top_obs": []
+    },
+    "GPT384+RecencyCache": {
+      "oos_bpb": 2.186874017360597,
+      "saved_bits_vs_own_base": 152970.4481281311,
+      "n_obs": 3,
+      "top_obs": [
+        "(('doc_cache',), ('cache', 0.02), ('self',))",
+        "(('doc_cache',), ('cache', 0.0), ('self',))",
+        "(('doc_cache',), ('cache', 0.08), ('self',))"
+      ]
+    },
+    "GPT384+HybridTOI": {
+      "oos_bpb": 2.1304277359343646,
+      "saved_bits_vs_own_base": 169874.98048965924,
+      "n_obs": 12,
+      "top_obs": [
+        "(('back', 1, 0), ('toi', 1.5), ('at', 1, 0))",
+        "(('back', 2, 0), ('toi', 1.5), ('at', 2, 0))",
+        "(('kind', 7, 0), ('toi', 1.5), ('at', 1, 0))",
+        "(('back', 3, 0), ('toi', 1.5), ('at', 3, 0))",
+        "(('kind', 7, 1), ('toi', 1.5), ('at', 1, 0))"
+      ]
+    },
+    "GPT384+Cache+HybridTOI": {
+      "oos_bpb": 1.996010773146644,
+      "saved_bits_vs_own_base": 210130.17250532575,
+      "n_obs": 12,
+      "top_obs": [
+        "(('back', 1, 0), ('toi', 1.5), ('at', 1, 0))",
+        "(('doc_cache',), ('cache', 0.0), ('self',))",
+        "(('doc_cache',), ('cache', 0.02), ('self',))",
+        "(('back', 2, 0), ('toi', 1.5), ('at', 2, 0))",
+        "(('back', 1, 0), 1, ('at', 1, 0))"
+      ]
+    },
+    "GPT768_Base(75%)": {
+      "oos_bpb": 2.8489670700137237,
+      "saved_bits_vs_own_base": 0.0,
+      "n_obs": 0,
+      "top_obs": []
+    },
+    "GPT768+RecencyCache": {
+      "oos_bpb": 2.2668562647526365,
+      "saved_bits_vs_own_base": 174330.54395959037,
+      "n_obs": 3,
+      "top_obs": [
+        "(('doc_cache',), ('cache', 0.0), ('self',))",
+        "(('doc_cache',), ('cache', 0.02), ('self',))",
+        "(('doc_cache',), ('cache', 0.08), ('self',))"
+      ]
+    },
+    "GPT768+HybridTOI": {
+      "oos_bpb": 2.20980328626693,
+      "saved_bits_vs_own_base": 191416.7699564898,
+      "n_obs": 12,
+      "top_obs": [
+        "(('back', 1, 0), ('toi', 1.5), ('at', 1, 0))",
+        "(('back', 2, 0), ('toi', 1.5), ('at', 2, 0))",
+        "(('kind', 7, 0), ('toi', 1.5), ('at', 1, 0))",
+        "(('back', 3, 0), ('toi', 1.5), ('at', 3, 0))",
+        "(('kind', 7, 1), ('toi', 1.5), ('at', 1, 0))"
+      ]
+    },
+    "GPT768+Cache+HybridTOI": {
+      "oos_bpb": 2.0651321888983705,
+      "saved_bits_vs_own_base": 234742.87019642605,
+      "n_obs": 12,
+      "top_obs": [
+        "(('doc_cache',), ('cache', 0.0), ('self',))",
+        "(('back', 1, 0), ('toi', 1.5), ('at', 1, 0))",
+        "(('doc_cache',), ('cache', 0.02), ('self',))",
+        "(('back', 2, 0), ('toi', 1.5), ('at', 2, 0))",
+        "(('back', 1, 0), 1, ('at', 1, 0))"
+      ]
+    }
+  },
+  "elapsed_sec": 19528.1
+}
